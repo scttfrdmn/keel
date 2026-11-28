@@ -35,7 +35,7 @@ arm64 judged pairs re-derive the README's arm64 Strsm and L1 rows on current go1
 unrolling does not make the loop placement-robust, and the cause is re-opened rather than patched
 further.
 
-## Result, pollux (`b2f3b4b`; `pollux-l1-randlayout-{before,after}.txt`): placement-robust, and 33% faster than the old fast mode
+## Result, pollux (`dd78e0a`; `pollux-l1-randlayout-{before,after}.txt`): placement-robust, and 33% faster than the old fast mode
 
 There were 10 layouts × 2 rounds per arm: nine go1.27.4 `-randlayout` seeds plus go1.27.3 default.
 Cortex-X925 core 9, pueue measured slot.
