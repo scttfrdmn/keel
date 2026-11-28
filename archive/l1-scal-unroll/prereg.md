@@ -82,3 +82,33 @@ re-derivation pairs that follow clear it is unknown. Those runs, not this one, a
 filter produced 30 of 36 rows on seed 1 on all three hosts, and each host stopped within 4 minutes. That is the
 guard doing its job, at the cost of one short launch. The filter now names `Snrm2`, and a local positive control
 returns all 12 routine × size cells. The predictions above are unchanged.
+
+### Stage B result (`861845c`, `run-graviton-861845c.log`): ships
+
+Three judged-size hosts, go1.27.4, 288 rows each (6 routines × 2 sizes × 3 × 4 seeds × 2 arms), the
+full count. The fleet was verified down by a readable inventory.
+
+| Sscal (GFLOP/s, 4-seed range) | V1 | V2 | V3 |
+|---|---|---|---|
+| n=1M, O | 5.17 | 5.36–5.37 | 6.52 |
+| n=1M, **N** | **11.67–11.75** (+127%) | **10.80–10.84** (+101%) | **12.09–12.11** (+86%) |
+| n=65536, O | 5.17 | 5.21–5.37 | 6.30–6.55 |
+| n=65536, **N** | **11.76** (+127%) | **12.25** (+128%) | **14.54** (+122%) |
+
+1. ✓ **Robust:** N's spread is 0.0–0.7%.
+2. ✓ **Above O's best seed** everywhere, by 86–131%. O sat in the slow mode on all 4 seeds on all
+   three hosts. N at n=1M is also above the go1.27.3 fast mode the old baselines were taken in: V2
+   reads 10.8 against 9.39.
+3. **15 of 18 control cells within ±3%.** The three outside are all on V3, and both arms are
+   bimodal there across layouts, which is layout noise in routines this change does not touch:
+   - Sasum n=65536 reads −6.5%, with O and N spreading 13.9% and 14.1%;
+   - Saxpy n=65536 reads +7.1%, with O spreading 18.9% and N 1.0%;
+   - Saxpy n=1M reads +3.7%.
+
+   A median over a two-mode arm is not a level, so these are not treatment effects. Snrm2, first
+   measured here, is flat on all three hosts: ≤ 1.4% spread, N/O within ±0.2%.
+
+**New finding, not pre-registered.** On **V3 (Graviton 5), Sasum, Saxpy and Sdot are
+layout-sensitive too**. In the old binary, Sdot n=1M spreads 13.1%, Saxpy n=65536 18.9% and Sasum
+n=65536 13.9% across four seeds. On V1, V2 and pollux's X925 those routines are flat. So #210's
+placement sensitivity is not Sscal-only on Neoverse V3. That is recorded on #210 as the next scope.
