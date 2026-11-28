@@ -9,6 +9,13 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
+- **arm64 Sscal is unrolled four vectors per pass and no longer depends on code placement** (#210). Under go1.27.4 the
+  old one-vector loop ran 20-43% slower than under go1.27.3, with byte-identical instructions.
+  - **Cause:** its 48-byte loop spanned two or three 32-byte fetch blocks depending on where the linker put it
+    (nine `-randlayout` seeds, `archive/go1274-layout/`, T31).
+  - **Measured on the judged Gravitons**, go1.27.4 (`archive/l1-scal-unroll/`): Sscal n=1M +86% to +127%, with a
+    layout spread of ≤ 0.7%, against 25% before. That is also above the old go1.27.3 fast mode.
+  - The other L1 routines are unchanged.
 - **Strsm blocks at MB=128** (#37), up from 64.
   - **Measured on the published rows**, six judged-size hosts, net of both CIs (`archive/trsm-mb-b/`). Strsm at 8T:
     - Skylake-SP +22.1%;

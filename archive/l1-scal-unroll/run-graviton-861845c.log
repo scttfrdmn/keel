@@ -1,0 +1,1069 @@
+== built 22:59:49 N=861845c O=d49ae6b, go1.27.4
+== launch 22:59:49
+  region us-east-1, TTL 2h, market on-demand
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$4.64 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.8s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (1.9s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.4s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.7s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (300ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (628ms)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (3.0s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-08f9501618c345f3f
+  Public IP    44.200.13.130
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt3
+
+🌍 DNS: keel-gvt3.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt3.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt3  c7g.16xlarge  (Neoverse-V1, arm64, AMI ami-04512f58a86d569d1, on-demand)
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$15.31 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.7s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (2.0s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.3s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.7s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (296ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (1.6s)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (13.9s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-0bf826fec2b63a2a2
+  Public IP    34.227.87.60
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt4
+
+🌍 DNS: keel-gvt4.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt4.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt4  c8g.48xlarge  (Neoverse-V2, arm64, AMI ami-04512f58a86d569d1, on-demand)
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$16.69 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.7s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (2.0s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.3s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.7s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (613ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (647ms)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (13.5s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-06ea0c51d8ba59da2
+  Public IP    3.237.241.207
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt5
+
+🌍 DNS: keel-gvt5.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt5.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt5  c9g.48xlarge  (Neoverse-V3, arm64, AMI ami-04512f58a86d569d1, on-demand)
+  wrote .keel-hosts and ~/.ssh/config block
+  keel-gvt5 cloud-init settled
+  keel-gvt5 has tmux
+  keel-gvt4 cloud-init settled
+  keel-gvt4 has tmux
+  keel-gvt3 cloud-init settled
+  keel-gvt3 has tmux
+
+  NAME                 TYPE             ADDRESS          MARKET     TTL      LAUNCHED
+  keel-gvt5            c9g.48xlarge     3.237.241.207    on-demand  2h       2026-11-28T23:01:29Z
+  keel-gvt4            c8g.48xlarge     34.227.87.60     on-demand  2h       2026-11-28T23:00:47Z
+  keel-gvt3            c7g.16xlarge     44.200.13.130    on-demand  2h       2026-11-28T23:00:17Z
+
+  3 instance(s) billing. 'down' terminates every one.
+== keel-gvt3 read-back
+CPU part	: 0xd40
+64
+ 23:02:56 up 2 min,  1 user,  load average: 0.08, 0.08, 0.03
+== keel-gvt4 read-back
+CPU part	: 0xd4f
+192
+ 23:02:56 up 2 min,  1 user,  load average: 0.10, 0.08, 0.03
+== keel-gvt5 read-back
+CPU part	: 0xd84
+192
+ 23:02:56 up 1 min,  1 user,  load average: 0.29, 0.12, 0.04
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  159960	      7449 ns/op	70380.65 MB/s	        17.60 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  161708	      7447 ns/op	70406.29 MB/s	        17.60 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  160851	      7445 ns/op	70424.76 MB/s	        17.61 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7466	    158281 ns/op	52998.10 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7566	    158085 ns/op	53063.76 MB/s	        13.27 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7564	    158011 ns/op	53088.81 MB/s	        13.27 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   93716	     12805 ns/op	61417.51 MB/s	        10.24 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   93754	     12800 ns/op	61441.55 MB/s	        10.24 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   93799	     12801 ns/op	61434.02 MB/s	        10.24 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5858	    203524 ns/op	61825.08 MB/s	        10.30 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5880	    203523 ns/op	61825.44 MB/s	        10.30 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5883	    203550 ns/op	61817.38 MB/s	        10.30 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94654	     12673 ns/op	41370.00 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94698	     12674 ns/op	41367.46 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94684	     12673 ns/op	41370.22 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5878	    202918 ns/op	41339.98 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5904	    202900 ns/op	41343.56 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5904	    202903 ns/op	41343.00 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250660	      4782 ns/op	54817.97 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250645	      4782 ns/op	54823.79 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250812	      4782 ns/op	54823.69 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15649	     76681 ns/op	54698.16 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15646	     76694 ns/op	54689.10 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15648	     76652 ns/op	54718.66 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=65536        	  315859	      3798 ns/op	69021.69 MB/s	        34.51 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=65536        	  315338	      3799 ns/op	69012.46 MB/s	        34.51 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=65536        	  316454	      3799 ns/op	69004.51 MB/s	        34.50 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=1048576      	   14251	     84217 ns/op	49803.79 MB/s	        24.90 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=1048576      	   14264	     83978 ns/op	49945.22 MB/s	        24.97 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Snrm2/n=1048576      	   14305	     83641 ns/op	50146.40 MB/s	        25.07 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101415 ns/op	2584.87 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101401 ns/op	2585.21 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101976 ns/op	2570.64 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1628045 ns/op	2576.28 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1631191 ns/op	2571.31 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1629944 ns/op	2573.28 MB/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=65536         	  161142	      7383 ns/op	71008.70 MB/s	        17.75 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=65536         	  161896	      7380 ns/op	71038.17 MB/s	        17.76 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=65536         	  162834	      7384 ns/op	71001.05 MB/s	        17.75 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=1048576       	    7503	    158183 ns/op	53031.16 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=1048576       	    7546	    158125 ns/op	53050.40 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sdot/n=1048576       	    7573	    158206 ns/op	53023.28 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=65536        	   94513	     12693 ns/op	61959.55 MB/s	        10.33 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=65536        	   94543	     12692 ns/op	61961.83 MB/s	        10.33 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=65536        	   94548	     12694 ns/op	61952.77 MB/s	        10.33 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=1048576      	    5886	    203385 ns/op	61867.60 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=1048576      	    5892	    203417 ns/op	61857.57 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Saxpy/n=1048576      	    5886	    203425 ns/op	61855.18 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=65536        	  215127	      5573 ns/op	94079.79 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=65536        	  215167	      5573 ns/op	94082.48 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=65536        	  215194	      5572 ns/op	94088.76 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=1048576      	   13438	     89294 ns/op	93943.66 MB/s	        11.74 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=1048576      	   13438	     89295 ns/op	93943.16 MB/s	        11.74 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sscal/n=1048576      	   13440	     89283 ns/op	93955.06 MB/s	        11.74 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=65536        	  250486	      4783 ns/op	54805.44 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=65536        	  250620	      4783 ns/op	54804.42 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=65536        	  250783	      4783 ns/op	54812.62 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=1048576      	   15655	     76611 ns/op	54748.10 MB/s	        13.69 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=1048576      	   15660	     76640 ns/op	54727.45 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Sasum/n=1048576      	   15654	     76646 ns/op	54723.33 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=65536        	  314880	      3803 ns/op	68929.10 MB/s	        34.46 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=65536        	  317509	      3799 ns/op	68999.00 MB/s	        34.50 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=65536        	  315334	      3798 ns/op	69024.58 MB/s	        34.51 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=1048576      	   14239	     84217 ns/op	49803.53 MB/s	        24.90 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=1048576      	   14250	     84224 ns/op	49799.32 MB/s	        24.90 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Snrm2/n=1048576      	   14269	     84063 ns/op	49894.81 MB/s	        24.95 GFLOP/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=65536       	   10000	    101517 ns/op	2582.27 MB/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=65536       	   10000	    101477 ns/op	2583.28 MB/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=65536       	   10000	    101856 ns/op	2573.67 MB/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=1048576     	     735	   1629022 ns/op	2574.74 MB/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=1048576     	     735	   1627368 ns/op	2577.35 MB/s
+keel-gvt3 N s1 BenchmarkL1Isamax/n=1048576     	     735	   1630670 ns/op	2572.13 MB/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=65536         	  153764	      7778 ns/op	67408.50 MB/s	        16.85 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=65536         	  154479	      7740 ns/op	67733.59 MB/s	        16.93 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=65536         	  155280	      7701 ns/op	68083.92 MB/s	        17.02 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=1048576       	    7545	    158096 ns/op	53060.22 MB/s	        13.27 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=1048576       	    7576	    158157 ns/op	53039.72 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sdot/n=1048576       	    7534	    158103 ns/op	53057.97 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=65536        	   93562	     12819 ns/op	61347.11 MB/s	        10.22 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=65536        	   93654	     12815 ns/op	61367.51 MB/s	        10.23 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=65536        	   93595	     12820 ns/op	61344.50 MB/s	        10.22 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=1048576      	    5883	    203419 ns/op	61857.24 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=1048576      	    5882	    203407 ns/op	61860.74 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Saxpy/n=1048576      	    5882	    203429 ns/op	61854.18 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=65536        	  215088	      5573 ns/op	94072.42 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=65536        	  215266	      5574 ns/op	94066.80 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=65536        	  215251	      5573 ns/op	94071.08 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=1048576      	   13435	     89260 ns/op	93978.98 MB/s	        11.75 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=1048576      	   13441	     89260 ns/op	93979.15 MB/s	        11.75 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sscal/n=1048576      	   13442	     89241 ns/op	93999.43 MB/s	        11.75 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=65536        	  250633	      4782 ns/op	54820.52 MB/s	        13.71 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=65536        	  250854	      4782 ns/op	54822.13 MB/s	        13.71 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=65536        	  250891	      4782 ns/op	54822.46 MB/s	        13.71 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=1048576      	   15658	     76599 ns/op	54756.97 MB/s	        13.69 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=1048576      	   15666	     76597 ns/op	54757.72 MB/s	        13.69 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Sasum/n=1048576      	   15662	     76624 ns/op	54738.80 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=65536        	  314690	      3799 ns/op	69010.50 MB/s	        34.51 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=65536        	  314457	      3800 ns/op	68982.48 MB/s	        34.49 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=65536        	  315606	      3800 ns/op	68988.57 MB/s	        34.49 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=1048576      	   14281	     83670 ns/op	50129.29 MB/s	        25.06 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=1048576      	   14314	     83560 ns/op	50195.27 MB/s	        25.10 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Snrm2/n=1048576      	   14314	     83878 ns/op	50004.76 MB/s	        25.00 GFLOP/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=65536       	   10000	    101645 ns/op	2579.02 MB/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=65536       	   10000	    101428 ns/op	2584.54 MB/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=65536       	   10000	    101401 ns/op	2585.21 MB/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=1048576     	     735	   1630295 ns/op	2572.73 MB/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=1048576     	     734	   1627956 ns/op	2576.42 MB/s
+keel-gvt3 N s2 BenchmarkL1Isamax/n=1048576     	     735	   1630808 ns/op	2571.92 MB/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=65536         	  155962	      7621 ns/op	68793.99 MB/s	        17.20 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=65536         	  157075	      7606 ns/op	68928.58 MB/s	        17.23 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=65536         	  157681	      7623 ns/op	68777.65 MB/s	        17.19 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=1048576       	    7478	    158390 ns/op	52961.69 MB/s	        13.24 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=1048576       	    7545	    158404 ns/op	52957.16 MB/s	        13.24 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sdot/n=1048576       	    7536	    158318 ns/op	52985.92 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=65536        	   93610	     12820 ns/op	61342.41 MB/s	        10.22 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=65536        	   93654	     12822 ns/op	61332.79 MB/s	        10.22 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=65536        	   93518	     12829 ns/op	61300.86 MB/s	        10.22 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=1048576      	    5822	    203372 ns/op	61871.50 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=1048576      	    5878	    203388 ns/op	61866.52 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Saxpy/n=1048576      	    5887	    203387 ns/op	61866.89 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=65536        	   94636	     12675 ns/op	41363.38 MB/s	         5.170 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=65536        	   94674	     12674 ns/op	41367.38 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=65536        	   94648	     12675 ns/op	41364.52 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=1048576      	    5896	    202953 ns/op	41332.75 MB/s	         5.167 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=1048576      	    5900	    202926 ns/op	41338.26 MB/s	         5.167 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sscal/n=1048576      	    5896	    202899 ns/op	41343.76 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=65536        	  250651	      4781 ns/op	54827.68 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=65536        	  250639	      4781 ns/op	54831.86 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=65536        	  250855	      4783 ns/op	54804.11 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=1048576      	   15655	     76684 ns/op	54696.05 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=1048576      	   15651	     76724 ns/op	54667.31 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Sasum/n=1048576      	   15652	     76697 ns/op	54686.38 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=65536        	  316311	      3789 ns/op	69176.55 MB/s	        34.59 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=65536        	  317368	      3796 ns/op	69049.15 MB/s	        34.52 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=65536        	  317848	      3793 ns/op	69116.20 MB/s	        34.56 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=1048576      	   14294	     83936 ns/op	49970.46 MB/s	        24.99 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=1048576      	   14293	     84062 ns/op	49895.51 MB/s	        24.95 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Snrm2/n=1048576      	   14272	     84098 ns/op	49874.21 MB/s	        24.94 GFLOP/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=65536       	   10000	    101888 ns/op	2572.87 MB/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=65536       	   10000	    101628 ns/op	2579.44 MB/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=65536       	   10000	    101639 ns/op	2579.18 MB/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=1048576     	     735	   1629778 ns/op	2573.54 MB/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=1048576     	     735	   1631005 ns/op	2571.61 MB/s
+keel-gvt3 O s2 BenchmarkL1Isamax/n=1048576     	     735	   1628921 ns/op	2574.90 MB/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=65536         	  161142	      7423 ns/op	70632.33 MB/s	        17.66 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=65536         	  161709	      7420 ns/op	70654.92 MB/s	        17.66 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=65536         	  161755	      7419 ns/op	70667.04 MB/s	        17.67 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=1048576       	    7544	    158272 ns/op	53001.28 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=1048576       	    7567	    158250 ns/op	53008.54 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sdot/n=1048576       	    7567	    158250 ns/op	53008.74 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=65536        	   93115	     12880 ns/op	61058.15 MB/s	        10.18 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=65536        	   93205	     12881 ns/op	61056.00 MB/s	        10.18 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=65536        	   93216	     12883 ns/op	61044.40 MB/s	        10.17 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=1048576      	    5874	    203355 ns/op	61876.50 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=1048576      	    5889	    203322 ns/op	61886.54 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Saxpy/n=1048576      	    5888	    203313 ns/op	61889.43 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=65536        	   94641	     12674 ns/op	41367.39 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=65536        	   94665	     12673 ns/op	41369.66 MB/s	         5.171 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=65536        	   94675	     12672 ns/op	41373.31 MB/s	         5.172 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=1048576      	    5898	    202875 ns/op	41348.70 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=1048576      	    5904	    202897 ns/op	41344.07 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sscal/n=1048576      	    5905	    202907 ns/op	41342.08 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=65536        	  250624	      4783 ns/op	54803.32 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=65536        	  250772	      4783 ns/op	54806.89 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=65536        	  250720	      4784 ns/op	54801.66 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=1048576      	   15638	     76731 ns/op	54662.49 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=1048576      	   15632	     76769 ns/op	54635.67 MB/s	        13.66 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Sasum/n=1048576      	   15639	     76734 ns/op	54660.11 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=65536        	  314899	      3815 ns/op	68722.84 MB/s	        34.36 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=65536        	  314870	      3814 ns/op	68737.54 MB/s	        34.37 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=65536        	  313743	      3813 ns/op	68753.71 MB/s	        34.38 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=1048576      	   14325	     83704 ns/op	50108.79 MB/s	        25.05 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=1048576      	   14332	     83785 ns/op	50060.52 MB/s	        25.03 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Snrm2/n=1048576      	   14314	     83751 ns/op	50080.67 MB/s	        25.04 GFLOP/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=65536       	   10000	    101381 ns/op	2585.72 MB/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=65536       	   10000	    101389 ns/op	2585.53 MB/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=65536       	   10000	    101386 ns/op	2585.61 MB/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=1048576     	     735	   1631905 ns/op	2570.19 MB/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=1048576     	     735	   1626919 ns/op	2578.07 MB/s
+keel-gvt3 O s3 BenchmarkL1Isamax/n=1048576     	     735	   1631057 ns/op	2571.52 MB/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=65536         	  159186	      7468 ns/op	70209.14 MB/s	        17.55 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=65536         	  160738	      7468 ns/op	70203.89 MB/s	        17.55 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=65536         	  160923	      7475 ns/op	70142.85 MB/s	        17.54 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=1048576       	    7531	    158390 ns/op	52961.83 MB/s	        13.24 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=1048576       	    7562	    158312 ns/op	52987.78 MB/s	        13.25 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sdot/n=1048576       	    7560	    158390 ns/op	52961.59 MB/s	        13.24 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=65536        	   94149	     12743 ns/op	61715.75 MB/s	        10.29 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=65536        	   94154	     12742 ns/op	61719.83 MB/s	        10.29 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=65536        	   94161	     12740 ns/op	61729.98 MB/s	        10.29 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=1048576      	    5887	    203370 ns/op	61871.94 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=1048576      	    5893	    203398 ns/op	61863.46 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Saxpy/n=1048576      	    5882	    203440 ns/op	61850.81 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=65536        	  215077	      5575 ns/op	94049.84 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=65536        	  215146	      5574 ns/op	94057.67 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=65536        	  215202	      5574 ns/op	94053.24 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=1048576      	   13362	     89840 ns/op	93372.47 MB/s	        11.67 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=1048576      	   13362	     89829 ns/op	93384.48 MB/s	        11.67 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sscal/n=1048576      	   13363	     89837 ns/op	93375.52 MB/s	        11.67 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=65536        	  250564	      4784 ns/op	54796.64 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=65536        	  250732	      4783 ns/op	54802.86 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=65536        	  250749	      4784 ns/op	54796.28 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=1048576      	   15655	     76648 ns/op	54721.48 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=1048576      	   15662	     76659 ns/op	54713.70 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Sasum/n=1048576      	   15656	     76637 ns/op	54729.26 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=65536        	  314499	      3826 ns/op	68523.74 MB/s	        34.26 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=65536        	  312516	      3825 ns/op	68536.71 MB/s	        34.27 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=65536        	  312816	      3823 ns/op	68572.22 MB/s	        34.29 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=1048576      	   14281	     83741 ns/op	50086.72 MB/s	        25.04 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=1048576      	   14312	     83313 ns/op	50344.07 MB/s	        25.17 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Snrm2/n=1048576      	   14320	     83878 ns/op	50004.63 MB/s	        25.00 GFLOP/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=65536       	   10000	    101425 ns/op	2584.60 MB/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=65536       	   10000	    101442 ns/op	2584.17 MB/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=65536       	   10000	    101442 ns/op	2584.18 MB/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=1048576     	     735	   1630855 ns/op	2571.84 MB/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=1048576     	     735	   1629393 ns/op	2574.15 MB/s
+keel-gvt3 N s3 BenchmarkL1Isamax/n=1048576     	     735	   1629806 ns/op	2573.50 MB/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=65536         	  160834	      7425 ns/op	70613.61 MB/s	        17.65 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=65536         	  161078	      7420 ns/op	70657.81 MB/s	        17.66 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=65536         	  161278	      7426 ns/op	70599.89 MB/s	        17.65 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=1048576       	    7539	    158257 ns/op	53006.20 MB/s	        13.25 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=1048576       	    7556	    158266 ns/op	53003.23 MB/s	        13.25 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sdot/n=1048576       	    7564	    158200 ns/op	53025.40 MB/s	        13.26 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=65536        	   93591	     12818 ns/op	61352.37 MB/s	        10.23 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=65536        	   93499	     12820 ns/op	61345.93 MB/s	        10.22 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=65536        	   93727	     12826 ns/op	61316.00 MB/s	        10.22 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=1048576      	    5892	    203400 ns/op	61862.77 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=1048576      	    5887	    203357 ns/op	61875.99 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Saxpy/n=1048576      	    5889	    203355 ns/op	61876.64 MB/s	        10.31 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=65536        	  215127	      5573 ns/op	94077.29 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=65536        	  215264	      5573 ns/op	94078.93 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=65536        	  215210	      5573 ns/op	94077.22 MB/s	        11.76 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=1048576      	   13434	     89314 ns/op	93922.61 MB/s	        11.74 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=1048576      	   13441	     89282 ns/op	93956.05 MB/s	        11.74 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sscal/n=1048576      	   13432	     89265 ns/op	93974.27 MB/s	        11.75 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=65536        	  250626	      4782 ns/op	54814.99 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=65536        	  250689	      4782 ns/op	54822.62 MB/s	        13.71 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=65536        	  250750	      4782 ns/op	54816.08 MB/s	        13.70 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=1048576      	   15654	     76685 ns/op	54694.97 MB/s	        13.67 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=1048576      	   15649	     76646 ns/op	54723.21 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Sasum/n=1048576      	   15649	     76669 ns/op	54706.65 MB/s	        13.68 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=65536        	  310924	      3829 ns/op	68460.40 MB/s	        34.23 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=65536        	  315890	      3821 ns/op	68603.24 MB/s	        34.30 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=65536        	  313665	      3826 ns/op	68513.70 MB/s	        34.26 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=1048576      	   14268	     84013 ns/op	49924.47 MB/s	        24.96 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=1048576      	   14283	     83904 ns/op	49989.59 MB/s	        24.99 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Snrm2/n=1048576      	   14289	     83963 ns/op	49954.07 MB/s	        24.98 GFLOP/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=65536       	   10000	    101621 ns/op	2579.62 MB/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=65536       	   10000	    101838 ns/op	2574.12 MB/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=65536       	   10000	    101803 ns/op	2575.01 MB/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=1048576     	     736	   1629329 ns/op	2574.25 MB/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=1048576     	     736	   1630226 ns/op	2572.84 MB/s
+keel-gvt3 N s4 BenchmarkL1Isamax/n=1048576     	     735	   1627337 ns/op	2577.40 MB/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=65536         	  161930	      7391 ns/op	70938.02 MB/s	        17.73 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=65536         	  162386	      7389 ns/op	70958.50 MB/s	        17.74 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=65536         	  162712	      7392 ns/op	70928.68 MB/s	        17.73 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=1048576       	    7530	    158248 ns/op	53009.40 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=1048576       	    7555	    158204 ns/op	53023.83 MB/s	        13.26 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sdot/n=1048576       	    7545	    158277 ns/op	52999.49 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=65536        	   94407	     12696 ns/op	61941.66 MB/s	        10.32 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=65536        	   94440	     12698 ns/op	61934.82 MB/s	        10.32 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=65536        	   94504	     12692 ns/op	61964.86 MB/s	        10.33 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=1048576      	    5889	    203362 ns/op	61874.45 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=1048576      	    5886	    203357 ns/op	61876.05 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Saxpy/n=1048576      	    5877	    203359 ns/op	61875.29 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=65536        	   94642	     12677 ns/op	41358.24 MB/s	         5.170 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=65536        	   94629	     12677 ns/op	41358.54 MB/s	         5.170 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=65536        	   94638	     12678 ns/op	41355.22 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=1048576      	    5896	    202922 ns/op	41339.08 MB/s	         5.167 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=1048576      	    5896	    202914 ns/op	41340.73 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sscal/n=1048576      	    5900	    202941 ns/op	41335.24 MB/s	         5.167 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=65536        	  250617	      4781 ns/op	54831.44 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=65536        	  250856	      4781 ns/op	54832.89 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=65536        	  250903	      4781 ns/op	54834.37 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=1048576      	   15660	     76643 ns/op	54724.89 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=1048576      	   15652	     76658 ns/op	54714.69 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Sasum/n=1048576      	   15655	     76678 ns/op	54700.43 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=65536        	  312402	      3827 ns/op	68492.71 MB/s	        34.25 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=65536        	  312778	      3831 ns/op	68434.37 MB/s	        34.22 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=65536        	  312463	      3830 ns/op	68444.31 MB/s	        34.22 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=1048576      	   14228	     84020 ns/op	49920.17 MB/s	        24.96 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=1048576      	   14229	     84165 ns/op	49834.58 MB/s	        24.92 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Snrm2/n=1048576      	   14277	     83713 ns/op	50103.40 MB/s	        25.05 GFLOP/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=65536       	   10000	    101428 ns/op	2584.53 MB/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=65536       	   10000	    101438 ns/op	2584.27 MB/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=65536       	   10000	    101428 ns/op	2584.52 MB/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=1048576     	     735	   1628876 ns/op	2574.97 MB/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=1048576     	     734	   1629724 ns/op	2573.63 MB/s
+keel-gvt3 O s4 BenchmarkL1Isamax/n=1048576     	     734	   1631368 ns/op	2571.03 MB/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  181158	      6598 ns/op	79462.68 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  181863	      6595 ns/op	79495.55 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  182022	      6595 ns/op	79499.35 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    8023	    145549 ns/op	57634.28 MB/s	        14.41 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    8239	    144624 ns/op	58002.78 MB/s	        14.50 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    8257	    144711 ns/op	57968.02 MB/s	        14.49 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   94747	     12307 ns/op	63903.43 MB/s	        10.65 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   98230	     12214 ns/op	64390.22 MB/s	        10.73 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   98229	     12496 ns/op	62936.94 MB/s	        10.49 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    6055	    196143 ns/op	64151.79 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    5806	    196134 ns/op	64154.79 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    6127	    196035 ns/op	64187.01 MB/s	        10.70 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   95102	     12592 ns/op	41636.22 MB/s	         5.205 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   94942	     12533 ns/op	41830.97 MB/s	         5.229 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   94920	     12570 ns/op	41709.96 MB/s	         5.214 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6124	    195455 ns/op	42918.29 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6129	    195402 ns/op	42930.03 MB/s	         5.366 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6130	    195699 ns/op	42864.81 MB/s	         5.358 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  261106	      4593 ns/op	57069.46 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  261127	      4593 ns/op	57080.72 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  261043	      4596 ns/op	57031.93 MB/s	        14.26 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15344	     78210 ns/op	53628.42 MB/s	        13.41 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15348	     78270 ns/op	53587.49 MB/s	        13.40 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15343	     78235 ns/op	53611.60 MB/s	        13.40 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=65536        	  334574	      3582 ns/op	73177.04 MB/s	        36.59 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=65536        	  335090	      3580 ns/op	73221.81 MB/s	        36.61 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=65536        	  335005	      3581 ns/op	73208.53 MB/s	        36.60 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=1048576      	   15193	     78354 ns/op	53530.34 MB/s	        26.77 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=1048576      	   15286	     78256 ns/op	53596.95 MB/s	        26.80 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Snrm2/n=1048576      	   15397	     77569 ns/op	54072.16 MB/s	        27.04 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12294	     97574 ns/op	2686.61 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12297	     97581 ns/op	2686.42 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12298	     97568 ns/op	2686.77 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     766	   1563101 ns/op	2683.32 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     768	   1562671 ns/op	2684.06 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     766	   1562662 ns/op	2684.08 MB/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=65536         	  181033	      6597 ns/op	79476.51 MB/s	        19.87 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=65536         	  181840	      6593 ns/op	79519.70 MB/s	        19.88 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=65536         	  181933	      6592 ns/op	79528.18 MB/s	        19.88 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=1048576       	    8158	    145399 ns/op	57693.77 MB/s	        14.42 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=1048576       	    8287	    145030 ns/op	57840.52 MB/s	        14.46 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sdot/n=1048576       	    8270	    145006 ns/op	57849.91 MB/s	        14.46 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=65536        	   95346	     12296 ns/op	63957.99 MB/s	        10.66 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=65536        	   98265	     12207 ns/op	64422.18 MB/s	        10.74 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=65536        	   98256	     12207 ns/op	64426.28 MB/s	        10.74 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=1048576      	    6093	    196285 ns/op	64105.23 MB/s	        10.68 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=1048576      	    6115	    196047 ns/op	64183.24 MB/s	        10.70 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Saxpy/n=1048576      	    6117	    196079 ns/op	64172.66 MB/s	        10.70 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=65536        	  223888	      5351 ns/op	97982.00 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=65536        	  224323	      5352 ns/op	97966.00 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=65536        	  224227	      5349 ns/op	98016.41 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=1048576      	   12241	     97212 ns/op	86291.73 MB/s	        10.79 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=1048576      	   12339	     97055 ns/op	86431.55 MB/s	        10.80 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sscal/n=1048576      	   12337	     97088 ns/op	86402.34 MB/s	        10.80 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=65536        	  260652	      4590 ns/op	57110.10 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=65536        	  261367	      4593 ns/op	57080.60 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=65536        	  261307	      4589 ns/op	57119.38 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=1048576      	   15068	     78902 ns/op	53158.11 MB/s	        13.29 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=1048576      	   15195	     78786 ns/op	53236.44 MB/s	        13.31 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Sasum/n=1048576      	   15170	     78729 ns/op	53275.24 MB/s	        13.32 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=65536        	  333631	      3584 ns/op	73149.71 MB/s	        36.57 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=65536        	  334730	      3582 ns/op	73185.25 MB/s	        36.59 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=65536        	  335090	      3580 ns/op	73228.52 MB/s	        36.61 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=1048576      	   15174	     78520 ns/op	53416.91 MB/s	        26.71 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=1048576      	   15307	     77992 ns/op	53778.48 MB/s	        26.89 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Snrm2/n=1048576      	   15405	     78239 ns/op	53608.92 MB/s	        26.80 GFLOP/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=65536       	   12292	     97624 ns/op	2685.23 MB/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=65536       	   12291	     97572 ns/op	2686.66 MB/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=65536       	   12296	     97586 ns/op	2686.30 MB/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=1048576     	     768	   1562575 ns/op	2684.23 MB/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=1048576     	     768	   1562364 ns/op	2684.59 MB/s
+keel-gvt4 N s1 BenchmarkL1Isamax/n=1048576     	     766	   1562375 ns/op	2684.57 MB/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=65536         	  181183	      6597 ns/op	79473.78 MB/s	        19.87 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=65536         	  181027	      6595 ns/op	79498.01 MB/s	        19.87 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=65536         	  181797	      6593 ns/op	79527.28 MB/s	        19.88 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=1048576       	    8284	    144420 ns/op	58084.90 MB/s	        14.52 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=1048576       	    8342	    144566 ns/op	58026.14 MB/s	        14.51 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sdot/n=1048576       	    8310	    144180 ns/op	58181.64 MB/s	        14.55 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=65536        	   98205	     12219 ns/op	64359.12 MB/s	        10.73 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=65536        	   98247	     12428 ns/op	63280.58 MB/s	        10.55 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=65536        	   95259	     12279 ns/op	64044.32 MB/s	        10.67 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=1048576      	    6087	    196217 ns/op	64127.48 MB/s	        10.69 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=1048576      	    6111	    196545 ns/op	64020.36 MB/s	        10.67 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Saxpy/n=1048576      	    6090	    196636 ns/op	63990.74 MB/s	        10.67 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=65536        	  224175	      5351 ns/op	97981.63 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=65536        	  224275	      5349 ns/op	98019.12 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=65536        	  224229	      5349 ns/op	98016.07 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=1048576      	   12320	     97000 ns/op	86480.24 MB/s	        10.81 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=1048576      	   12351	     97008 ns/op	86473.53 MB/s	        10.81 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sscal/n=1048576      	   12363	     96936 ns/op	86537.18 MB/s	        10.82 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=65536        	  261133	      4591 ns/op	57099.59 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=65536        	  261138	      4590 ns/op	57113.39 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=65536        	  261271	      4590 ns/op	57109.18 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=1048576      	   14992	     79118 ns/op	53012.99 MB/s	        13.25 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=1048576      	   15148	     78833 ns/op	53205.12 MB/s	        13.30 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Sasum/n=1048576      	   15192	     78722 ns/op	53279.86 MB/s	        13.32 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=65536        	  334933	      3582 ns/op	73189.79 MB/s	        36.59 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=65536        	  334976	      3581 ns/op	73203.15 MB/s	        36.60 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=65536        	  335140	      3580 ns/op	73225.23 MB/s	        36.61 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=1048576      	   15049	     79292 ns/op	52896.74 MB/s	        26.45 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=1048576      	   15164	     78999 ns/op	53093.03 MB/s	        26.55 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Snrm2/n=1048576      	   15174	     78921 ns/op	53145.93 MB/s	        26.57 GFLOP/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=65536       	   12294	     97594 ns/op	2686.07 MB/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=65536       	   12298	     97576 ns/op	2686.57 MB/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=65536       	   12297	     97591 ns/op	2686.15 MB/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=1048576     	     766	   1562954 ns/op	2683.58 MB/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=1048576     	     766	   1562513 ns/op	2684.33 MB/s
+keel-gvt4 N s2 BenchmarkL1Isamax/n=1048576     	     768	   1562451 ns/op	2684.44 MB/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=65536         	  180999	      6597 ns/op	79471.62 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=65536         	  181694	      6595 ns/op	79496.46 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=65536         	  181782	      6593 ns/op	79517.85 MB/s	        19.88 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=1048576       	    8088	    146148 ns/op	57398.11 MB/s	        14.35 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=1048576       	    8200	    145453 ns/op	57672.15 MB/s	        14.42 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sdot/n=1048576       	    8236	    145505 ns/op	57651.55 MB/s	        14.41 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=65536        	   98100	     12231 ns/op	64296.61 MB/s	        10.72 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=65536        	   98146	     12227 ns/op	64318.79 MB/s	        10.72 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=65536        	   93670	     12592 ns/op	62454.97 MB/s	        10.41 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=1048576      	    6111	    196303 ns/op	64099.59 MB/s	        10.68 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=1048576      	    6111	    196080 ns/op	64172.36 MB/s	        10.70 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Saxpy/n=1048576      	    6117	    196174 ns/op	64141.60 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=65536        	   98238	     12215 ns/op	42920.54 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=65536        	   98259	     12210 ns/op	42940.86 MB/s	         5.368 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=65536        	   98296	     12211 ns/op	42935.65 MB/s	         5.367 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=1048576      	    6122	    195523 ns/op	42903.53 MB/s	         5.363 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=1048576      	    6127	    195521 ns/op	42903.92 MB/s	         5.363 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sscal/n=1048576      	    6132	    195430 ns/op	42923.82 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=65536        	  261040	      4593 ns/op	57073.36 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=65536        	  261123	      4593 ns/op	57070.07 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=65536        	  261319	      4595 ns/op	57047.01 MB/s	        14.26 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=1048576      	   14986	     79119 ns/op	53012.74 MB/s	        13.25 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=1048576      	   15162	     78868 ns/op	53181.07 MB/s	        13.30 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Sasum/n=1048576      	   15178	     78760 ns/op	53253.92 MB/s	        13.31 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=65536        	  334484	      3582 ns/op	73185.34 MB/s	        36.59 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=65536        	  335025	      3580 ns/op	73223.93 MB/s	        36.61 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=65536        	  335143	      3581 ns/op	73195.68 MB/s	        36.60 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=1048576      	   15186	     78600 ns/op	53362.39 MB/s	        26.68 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=1048576      	   15288	     78505 ns/op	53427.54 MB/s	        26.71 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Snrm2/n=1048576      	   15280	     78658 ns/op	53323.24 MB/s	        26.66 GFLOP/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=65536       	   12295	     97579 ns/op	2686.47 MB/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=65536       	   12296	     97596 ns/op	2686.00 MB/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=65536       	   12300	     97576 ns/op	2686.56 MB/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=1048576     	     766	   1562721 ns/op	2683.97 MB/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=1048576     	     766	   1562652 ns/op	2684.09 MB/s
+keel-gvt4 O s2 BenchmarkL1Isamax/n=1048576     	     768	   1562810 ns/op	2683.82 MB/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=65536         	  181126	      6603 ns/op	79397.35 MB/s	        19.85 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=65536         	  181677	      6605 ns/op	79376.50 MB/s	        19.84 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=65536         	  181842	      6604 ns/op	79386.43 MB/s	        19.85 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=1048576       	    8096	    146218 ns/op	57370.63 MB/s	        14.34 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=1048576       	    8054	    145390 ns/op	57697.18 MB/s	        14.42 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sdot/n=1048576       	    8224	    145430 ns/op	57681.47 MB/s	        14.42 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=65536        	   98198	     12545 ns/op	62690.29 MB/s	        10.45 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=65536        	   94893	     12668 ns/op	62078.82 MB/s	        10.35 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=65536        	   98264	     12204 ns/op	64440.26 MB/s	        10.74 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=1048576      	    6106	    196765 ns/op	63948.81 MB/s	        10.66 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=1048576      	    6115	    196153 ns/op	64148.41 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Saxpy/n=1048576      	    6115	    196138 ns/op	64153.29 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=65536        	   98223	     12207 ns/op	42951.38 MB/s	         5.369 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=65536        	   98234	     12387 ns/op	42324.93 MB/s	         5.291 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=65536        	   95360	     12626 ns/op	41525.56 MB/s	         5.191 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=1048576      	    6104	    195817 ns/op	42838.94 MB/s	         5.355 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=1048576      	    6129	    195428 ns/op	42924.26 MB/s	         5.366 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sscal/n=1048576      	    6128	    195387 ns/op	42933.28 MB/s	         5.367 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=65536        	  260904	      4601 ns/op	56973.13 MB/s	        14.24 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=65536        	  261140	      4592 ns/op	57092.93 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=65536        	  261338	      4592 ns/op	57093.19 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=1048576      	   14938	     79365 ns/op	52848.13 MB/s	        13.21 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=1048576      	   15118	     79027 ns/op	53074.11 MB/s	        13.27 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Sasum/n=1048576      	   15139	     79057 ns/op	53054.39 MB/s	        13.26 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=65536        	  334124	      3582 ns/op	73179.49 MB/s	        36.59 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=65536        	  335101	      3580 ns/op	73221.10 MB/s	        36.61 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=65536        	  335233	      3580 ns/op	73225.27 MB/s	        36.61 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=1048576      	   15139	     78826 ns/op	53209.41 MB/s	        26.60 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=1048576      	   15243	     78069 ns/op	53725.33 MB/s	        26.86 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Snrm2/n=1048576      	   15284	     78172 ns/op	53655.12 MB/s	        26.83 GFLOP/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=65536       	   12290	     97582 ns/op	2686.40 MB/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=65536       	   12298	     97579 ns/op	2686.48 MB/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=65536       	   12296	     97597 ns/op	2685.99 MB/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=1048576     	     766	   1562775 ns/op	2683.88 MB/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=1048576     	     766	   1562574 ns/op	2684.23 MB/s
+keel-gvt4 O s3 BenchmarkL1Isamax/n=1048576     	     766	   1562713 ns/op	2683.99 MB/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=65536         	  180885	      6607 ns/op	79355.71 MB/s	        19.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=65536         	  181563	      6607 ns/op	79348.34 MB/s	        19.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=65536         	  181594	      6607 ns/op	79352.56 MB/s	        19.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=1048576       	    8212	    144770 ns/op	57944.36 MB/s	        14.49 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=1048576       	    8276	    144403 ns/op	58091.69 MB/s	        14.52 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sdot/n=1048576       	    8269	    145124 ns/op	57803.02 MB/s	        14.45 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=65536        	   98161	     12210 ns/op	64406.56 MB/s	        10.73 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=65536        	   98268	     12393 ns/op	63459.44 MB/s	        10.58 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=65536        	   98271	     12209 ns/op	64411.60 MB/s	        10.74 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=1048576      	    6075	    196378 ns/op	64074.91 MB/s	        10.68 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=1048576      	    6090	    196952 ns/op	63888.16 MB/s	        10.65 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Saxpy/n=1048576      	    6091	    196570 ns/op	64012.45 MB/s	        10.67 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=65536        	  223960	      5350 ns/op	98006.91 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=65536        	  224182	      5349 ns/op	98021.02 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=65536        	  224334	      5349 ns/op	98022.29 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=1048576      	   12301	     96966 ns/op	86510.80 MB/s	        10.81 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=1048576      	   12375	     96767 ns/op	86688.50 MB/s	        10.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sscal/n=1048576      	   12386	     96735 ns/op	86717.50 MB/s	        10.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=65536        	  260989	      4592 ns/op	57086.31 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=65536        	  261038	      4592 ns/op	57090.36 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=65536        	  261342	      4592 ns/op	57091.89 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=1048576      	   15282	     78616 ns/op	53351.72 MB/s	        13.34 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=1048576      	   15214	     79148 ns/op	52993.49 MB/s	        13.25 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Sasum/n=1048576      	   15116	     78984 ns/op	53103.38 MB/s	        13.28 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=65536        	  333900	      3589 ns/op	73047.92 MB/s	        36.52 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=65536        	  334453	      3593 ns/op	72955.85 MB/s	        36.48 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=65536        	  333300	      3582 ns/op	73178.38 MB/s	        36.59 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=1048576      	   15442	     78133 ns/op	53681.38 MB/s	        26.84 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=1048576      	   15472	     77916 ns/op	53830.95 MB/s	        26.92 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Snrm2/n=1048576      	   15488	     77536 ns/op	54094.79 MB/s	        27.05 GFLOP/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=65536       	   12295	     97584 ns/op	2686.35 MB/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=65536       	   12295	     97603 ns/op	2685.82 MB/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=65536       	   12291	     97596 ns/op	2686.01 MB/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=1048576     	     766	   1562536 ns/op	2684.29 MB/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=1048576     	     768	   1562466 ns/op	2684.41 MB/s
+keel-gvt4 N s3 BenchmarkL1Isamax/n=1048576     	     768	   1562442 ns/op	2684.45 MB/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=65536         	  180126	      6631 ns/op	79065.75 MB/s	        19.77 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=65536         	  180841	      6634 ns/op	79031.59 MB/s	        19.76 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=65536         	  180968	      6635 ns/op	79023.09 MB/s	        19.76 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=1048576       	    8151	    144874 ns/op	57902.95 MB/s	        14.48 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=1048576       	    8228	    144502 ns/op	58051.95 MB/s	        14.51 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sdot/n=1048576       	    8362	    144528 ns/op	58041.41 MB/s	        14.51 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=65536        	   98010	     12234 ns/op	64284.40 MB/s	        10.71 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=65536        	   98085	     12235 ns/op	64279.39 MB/s	        10.71 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=65536        	   93308	     12353 ns/op	63664.33 MB/s	        10.61 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=1048576      	    6098	    196153 ns/op	64148.39 MB/s	        10.69 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=1048576      	    5816	    196160 ns/op	64146.06 MB/s	        10.69 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Saxpy/n=1048576      	    6082	    197074 ns/op	63848.53 MB/s	        10.64 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=65536        	  224095	      5350 ns/op	97990.49 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=65536        	  224360	      5348 ns/op	98025.89 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=65536        	  224437	      5349 ns/op	98022.71 MB/s	        12.25 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=1048576      	   12356	     97117 ns/op	86376.30 MB/s	        10.80 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=1048576      	   12350	     96904 ns/op	86566.10 MB/s	        10.82 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sscal/n=1048576      	   12361	     96977 ns/op	86500.65 MB/s	        10.81 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=65536        	  260712	      4592 ns/op	57088.25 MB/s	        14.27 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=65536        	  261356	      4591 ns/op	57102.93 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=65536        	  261486	      4590 ns/op	57115.22 MB/s	        14.28 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=1048576      	   15308	     78364 ns/op	53523.66 MB/s	        13.38 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=1048576      	   15265	     78364 ns/op	53523.39 MB/s	        13.38 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Sasum/n=1048576      	   15286	     78468 ns/op	53452.57 MB/s	        13.36 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=65536        	  334812	      3581 ns/op	73195.74 MB/s	        36.60 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=65536        	  335089	      3580 ns/op	73224.67 MB/s	        36.61 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=65536        	  335182	      3579 ns/op	73242.01 MB/s	        36.62 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=1048576      	   15433	     77794 ns/op	53915.28 MB/s	        26.96 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=1048576      	   15403	     77993 ns/op	53777.88 MB/s	        26.89 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Snrm2/n=1048576      	   15417	     78225 ns/op	53618.63 MB/s	        26.81 GFLOP/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=65536       	   12292	     97592 ns/op	2686.12 MB/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=65536       	   12295	     97606 ns/op	2685.75 MB/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=65536       	   12294	     97582 ns/op	2686.39 MB/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=1048576     	     766	   1562842 ns/op	2683.77 MB/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=1048576     	     766	   1562482 ns/op	2684.39 MB/s
+keel-gvt4 N s4 BenchmarkL1Isamax/n=1048576     	     766	   1562986 ns/op	2683.52 MB/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=65536         	  181148	      6595 ns/op	79501.73 MB/s	        19.88 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=65536         	  181726	      6596 ns/op	79489.03 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=65536         	  181838	      6595 ns/op	79492.80 MB/s	        19.87 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=1048576       	    8156	    145720 ns/op	57566.64 MB/s	        14.39 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=1048576       	    8162	    145679 ns/op	57582.66 MB/s	        14.40 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sdot/n=1048576       	    8174	    145830 ns/op	57523.06 MB/s	        14.38 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=65536        	   98206	     12208 ns/op	64420.38 MB/s	        10.74 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=65536        	   95180	     12619 ns/op	62321.75 MB/s	        10.39 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=65536        	   98258	     12206 ns/op	64429.41 MB/s	        10.74 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=1048576      	    6085	    196369 ns/op	64077.84 MB/s	        10.68 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=1048576      	    6086	    196948 ns/op	63889.41 MB/s	        10.65 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Saxpy/n=1048576      	    6120	    196143 ns/op	64151.82 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=65536        	   93274	     12296 ns/op	42638.54 MB/s	         5.330 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=65536        	   98126	     12228 ns/op	42876.92 MB/s	         5.360 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=65536        	   98164	     12726 ns/op	41197.18 MB/s	         5.150 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=1048576      	    6128	    195455 ns/op	42918.47 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=1048576      	    6124	    195460 ns/op	42917.29 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sscal/n=1048576      	    6105	    195447 ns/op	42920.20 MB/s	         5.365 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=65536        	  261301	      4591 ns/op	57096.80 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=65536        	  261321	      4590 ns/op	57108.97 MB/s	        14.28 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=65536        	  261495	      4590 ns/op	57116.98 MB/s	        14.28 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=1048576      	   15045	     78921 ns/op	53145.89 MB/s	        13.29 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=1048576      	   15112	     78877 ns/op	53175.56 MB/s	        13.29 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Sasum/n=1048576      	   15186	     78889 ns/op	53167.36 MB/s	        13.29 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=65536        	  333945	      3581 ns/op	73197.66 MB/s	        36.60 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=65536        	  335398	      3579 ns/op	73237.89 MB/s	        36.62 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=65536        	  335373	      3580 ns/op	73224.14 MB/s	        36.61 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=1048576      	   15315	     77460 ns/op	54148.29 MB/s	        27.07 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=1048576      	   15429	     78207 ns/op	53630.73 MB/s	        26.82 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Snrm2/n=1048576      	   15338	     78268 ns/op	53588.82 MB/s	        26.79 GFLOP/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=65536       	   12295	     97596 ns/op	2686.02 MB/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=65536       	   12297	     97578 ns/op	2686.51 MB/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=65536       	   12291	     97580 ns/op	2686.45 MB/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=1048576     	     766	   1563255 ns/op	2683.06 MB/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=1048576     	     766	   1562648 ns/op	2684.10 MB/s
+keel-gvt4 O s4 BenchmarkL1Isamax/n=1048576     	     766	   1562843 ns/op	2683.77 MB/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  229480	      5210 ns/op	100635.47 MB/s	        25.16 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  230390	      5212 ns/op	100592.11 MB/s	        25.15 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  230450	      5210 ns/op	100621.45 MB/s	        25.16 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8552	    141640 ns/op	59224.88 MB/s	        14.81 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8463	    141776 ns/op	59168.01 MB/s	        14.79 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8457	    141890 ns/op	59120.44 MB/s	        14.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119844	     10011 ns/op	78557.61 MB/s	        13.09 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119802	     10010 ns/op	78568.01 MB/s	        13.09 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119880	     10008 ns/op	78579.46 MB/s	        13.10 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6963	    171593 ns/op	73329.86 MB/s	        12.22 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6973	    171705 ns/op	73282.32 MB/s	        12.21 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6996	    171517 ns/op	73362.26 MB/s	        12.23 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  119875	     10001 ns/op	52421.77 MB/s	         6.553 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  119912	     10005 ns/op	52403.56 MB/s	         6.550 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  119946	     10007 ns/op	52394.33 MB/s	         6.549 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7453	    160792 ns/op	52170.51 MB/s	         6.521 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7454	    160892 ns/op	52138.15 MB/s	         6.517 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7461	    160974 ns/op	52111.66 MB/s	         6.514 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  286939	      4176 ns/op	62780.14 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  287200	      4760 ns/op	55070.07 MB/s	        13.77 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  251799	      4757 ns/op	55105.28 MB/s	        13.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   16965	     70396 ns/op	59581.95 MB/s	        14.90 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   17050	     70422 ns/op	59559.19 MB/s	        14.89 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   17043	     70401 ns/op	59577.46 MB/s	        14.89 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=65536        	  381663	      3141 ns/op	83449.37 MB/s	        41.72 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=65536        	  382015	      3140 ns/op	83495.21 MB/s	        41.75 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=65536        	  382110	      3139 ns/op	83503.44 MB/s	        41.75 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=1048576      	   19914	     60321 ns/op	69533.13 MB/s	        34.77 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=1048576      	   19886	     60291 ns/op	69568.04 MB/s	        34.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Snrm2/n=1048576      	   19892	     60299 ns/op	69559.00 MB/s	        34.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15007	     79932 ns/op	3279.57 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15013	     79934 ns/op	3279.51 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15009	     79958 ns/op	3278.50 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     936	   1283834 ns/op	3267.01 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     933	   1283557 ns/op	3267.72 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     934	   1283172 ns/op	3268.70 MB/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=65536         	  229647	      5199 ns/op	100840.10 MB/s	        25.21 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=65536         	  230874	      5199 ns/op	100840.22 MB/s	        25.21 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=65536         	  230997	      5196 ns/op	100900.45 MB/s	        25.23 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=1048576       	    8904	    137261 ns/op	61114.47 MB/s	        15.28 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=1048576       	    8732	    137276 ns/op	61107.43 MB/s	        15.28 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sdot/n=1048576       	    8752	    137413 ns/op	61046.88 MB/s	        15.26 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=65536        	  119025	     10075 ns/op	78061.16 MB/s	        13.01 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=65536        	  119106	     10074 ns/op	78067.93 MB/s	        13.01 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=65536        	  119004	     10074 ns/op	78066.28 MB/s	        13.01 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=1048576      	    7117	    167956 ns/op	74917.72 MB/s	        12.49 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=1048576      	    7137	    167863 ns/op	74959.50 MB/s	        12.49 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Saxpy/n=1048576      	    7150	    167997 ns/op	74899.78 MB/s	        12.48 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=65536        	  252306	      4545 ns/op	115359.15 MB/s	        14.42 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=65536        	  266095	      4508 ns/op	116301.35 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=65536        	  265944	      4507 ns/op	116326.32 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=1048576      	   13857	     86616 ns/op	96848.71 MB/s	        12.11 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=1048576      	   13825	     86722 ns/op	96729.35 MB/s	        12.09 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sscal/n=1048576      	   13842	     86647 ns/op	96813.71 MB/s	        12.10 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=65536        	  286040	      4175 ns/op	62787.23 MB/s	        15.70 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=65536        	  251619	      4766 ns/op	55002.27 MB/s	        13.75 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=65536        	  251626	      4764 ns/op	55024.09 MB/s	        13.76 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=1048576      	   16772	     70995 ns/op	59079.01 MB/s	        14.77 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=1048576      	   16989	     70962 ns/op	59105.99 MB/s	        14.78 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Sasum/n=1048576      	   16893	     71022 ns/op	59056.22 MB/s	        14.76 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=65536        	  376936	      3141 ns/op	83451.24 MB/s	        41.73 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=65536        	  381831	      3140 ns/op	83482.92 MB/s	        41.74 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=65536        	  381938	      3141 ns/op	83471.87 MB/s	        41.74 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=1048576      	   19887	     60310 ns/op	69546.06 MB/s	        34.77 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=1048576      	   19891	     60331 ns/op	69521.44 MB/s	        34.76 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Snrm2/n=1048576      	   19893	     60313 ns/op	69542.36 MB/s	        34.77 GFLOP/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=65536       	   15004	     79978 ns/op	3277.69 MB/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=65536       	   15008	     79971 ns/op	3278.00 MB/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=65536       	   15006	     79968 ns/op	3278.11 MB/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=1048576     	     936	   1283129 ns/op	3268.81 MB/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=1048576     	     934	   1283399 ns/op	3268.12 MB/s
+keel-gvt5 N s1 BenchmarkL1Isamax/n=1048576     	     934	   1283209 ns/op	3268.60 MB/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=65536         	  229498	      5196 ns/op	100904.24 MB/s	        25.23 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=65536         	  230835	      5198 ns/op	100855.75 MB/s	        25.21 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=65536         	  230860	      5198 ns/op	100869.48 MB/s	        25.22 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=1048576       	    8382	    144915 ns/op	57886.21 MB/s	        14.47 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=1048576       	    8280	    144940 ns/op	57876.53 MB/s	        14.47 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sdot/n=1048576       	    8259	    144935 ns/op	57878.54 MB/s	        14.47 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=65536        	  119650	     10007 ns/op	78591.37 MB/s	        13.10 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=65536        	  119881	     10008 ns/op	78578.87 MB/s	        13.10 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=65536        	  119890	     10008 ns/op	78584.12 MB/s	        13.10 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=1048576      	    6571	    181401 ns/op	69364.99 MB/s	        11.56 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=1048576      	    6609	    181534 ns/op	69314.23 MB/s	        11.55 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Saxpy/n=1048576      	    6602	    181626 ns/op	69279.15 MB/s	        11.55 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=65536        	  265651	      4508 ns/op	116289.35 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=65536        	  265566	      4508 ns/op	116304.87 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=65536        	  266204	      4509 ns/op	116279.51 MB/s	        14.53 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=1048576      	   13838	     86757 ns/op	96690.76 MB/s	        12.09 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=1048576      	   13833	     86768 ns/op	96678.99 MB/s	        12.08 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sscal/n=1048576      	   13831	     86719 ns/op	96732.80 MB/s	        12.09 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=65536        	  251674	      4765 ns/op	55018.55 MB/s	        13.75 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=65536        	  251708	      4764 ns/op	55021.63 MB/s	        13.76 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=65536        	  251749	      4765 ns/op	55020.16 MB/s	        13.76 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=1048576      	   16809	     71001 ns/op	59073.48 MB/s	        14.77 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=1048576      	   16894	     71048 ns/op	59034.88 MB/s	        14.76 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Sasum/n=1048576      	   16899	     70579 ns/op	59427.17 MB/s	        14.86 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=65536        	  380036	      3142 ns/op	83419.32 MB/s	        41.71 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=65536        	  380818	      3142 ns/op	83433.83 MB/s	        41.72 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=65536        	  382207	      3140 ns/op	83484.54 MB/s	        41.74 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=1048576      	   19918	     60227 ns/op	69641.56 MB/s	        34.82 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=1048576      	   19915	     60177 ns/op	69699.50 MB/s	        34.85 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Snrm2/n=1048576      	   19936	     60176 ns/op	69700.80 MB/s	        34.85 GFLOP/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=65536       	   15002	     79972 ns/op	3277.95 MB/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=65536       	   15006	     79926 ns/op	3279.83 MB/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=65536       	   15006	     79936 ns/op	3279.43 MB/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=1048576     	     934	   1283095 ns/op	3268.90 MB/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=1048576     	     934	   1283122 ns/op	3268.83 MB/s
+keel-gvt5 N s2 BenchmarkL1Isamax/n=1048576     	     934	   1283412 ns/op	3268.09 MB/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=65536         	  227511	      5230 ns/op	100237.80 MB/s	        25.06 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=65536         	  228934	      5231 ns/op	100226.01 MB/s	        25.06 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=65536         	  229374	      5238 ns/op	100100.13 MB/s	        25.03 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=1048576       	    8139	    148631 ns/op	56439.17 MB/s	        14.11 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=1048576       	    8058	    148473 ns/op	56499.14 MB/s	        14.12 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sdot/n=1048576       	    8212	    148109 ns/op	56637.94 MB/s	        14.16 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=65536        	  119077	     10058 ns/op	78191.52 MB/s	        13.03 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=65536        	  119330	     10054 ns/op	78222.73 MB/s	        13.04 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=65536        	  119232	     10050 ns/op	78255.25 MB/s	        13.04 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=1048576      	    6444	    184766 ns/op	68101.73 MB/s	        11.35 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=1048576      	    6489	    184711 ns/op	68122.12 MB/s	        11.35 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Saxpy/n=1048576      	    6488	    184895 ns/op	68054.21 MB/s	        11.34 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=65536        	  119761	     11413 ns/op	45936.98 MB/s	         5.742 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=65536        	  119866	     10006 ns/op	52399.80 MB/s	         6.550 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=65536        	  119835	     10010 ns/op	52375.39 MB/s	         6.547 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=1048576      	    7458	    160720 ns/op	52193.88 MB/s	         6.524 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=1048576      	    7453	    160881 ns/op	52141.65 MB/s	         6.518 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sscal/n=1048576      	    7450	    160981 ns/op	52109.26 MB/s	         6.514 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=65536        	  286953	      4182 ns/op	62676.53 MB/s	        15.67 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=65536        	  287056	      4174 ns/op	62797.20 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=65536        	  287442	      4174 ns/op	62797.73 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=1048576      	   16971	     70191 ns/op	59755.83 MB/s	        14.94 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=1048576      	   17085	     70296 ns/op	59666.32 MB/s	        14.92 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Sasum/n=1048576      	   17080	     70256 ns/op	59700.22 MB/s	        14.93 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=65536        	  376700	      3139 ns/op	83501.02 MB/s	        41.75 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=65536        	  381952	      3141 ns/op	83469.02 MB/s	        41.73 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=65536        	  381890	      3140 ns/op	83486.78 MB/s	        41.74 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=1048576      	   19903	     60206 ns/op	69665.68 MB/s	        34.83 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=1048576      	   19930	     60172 ns/op	69705.56 MB/s	        34.85 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Snrm2/n=1048576      	   19924	     60163 ns/op	69715.26 MB/s	        34.86 GFLOP/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=65536       	   15006	     79921 ns/op	3280.04 MB/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=65536       	   15012	     79920 ns/op	3280.07 MB/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=65536       	   15004	     79963 ns/op	3278.33 MB/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=1048576     	     934	   1282866 ns/op	3269.48 MB/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=1048576     	     934	   1283255 ns/op	3268.49 MB/s
+keel-gvt5 O s2 BenchmarkL1Isamax/n=1048576     	     934	   1283036 ns/op	3269.05 MB/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=65536         	  229761	      5196 ns/op	100908.73 MB/s	        25.23 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=65536         	  230830	      5193 ns/op	100957.93 MB/s	        25.24 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=65536         	  230979	      5195 ns/op	100915.93 MB/s	        25.23 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=1048576       	    8376	    145208 ns/op	57769.73 MB/s	        14.44 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=1048576       	    8268	    145218 ns/op	57765.47 MB/s	        14.44 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sdot/n=1048576       	    8284	    145210 ns/op	57768.91 MB/s	        14.44 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=65536        	  119631	     11777 ns/op	66774.25 MB/s	        11.13 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=65536        	  102721	     11580 ns/op	67914.31 MB/s	        11.32 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=65536        	   99938	     11427 ns/op	68819.96 MB/s	        11.47 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=1048576      	    6673	    178794 ns/op	70376.64 MB/s	        11.73 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=1048576      	    6667	    178804 ns/op	70372.50 MB/s	        11.73 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Saxpy/n=1048576      	    6698	    178658 ns/op	70430.03 MB/s	        11.74 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=65536        	  105885	     11669 ns/op	44931.89 MB/s	         5.616 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=65536        	  100969	     10409 ns/op	50370.65 MB/s	         6.296 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=65536        	  119906	     10009 ns/op	52380.02 MB/s	         6.548 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=1048576      	    7459	    160595 ns/op	52234.51 MB/s	         6.529 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=1048576      	    7461	    160795 ns/op	52169.65 MB/s	         6.521 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sscal/n=1048576      	    7453	    160866 ns/op	52146.52 MB/s	         6.518 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=65536        	  278266	      4298 ns/op	60989.06 MB/s	        15.25 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=65536        	  279428	      4317 ns/op	60728.98 MB/s	        15.18 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=65536        	  282055	      4295 ns/op	61030.94 MB/s	        15.26 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=1048576      	   16843	     70826 ns/op	59220.20 MB/s	        14.81 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=1048576      	   16936	     70829 ns/op	59217.64 MB/s	        14.80 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Sasum/n=1048576      	   16946	     70853 ns/op	59197.22 MB/s	        14.80 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=65536        	  374906	      3147 ns/op	83301.98 MB/s	        41.65 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=65536        	  381628	      3141 ns/op	83468.48 MB/s	        41.73 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=65536        	  381655	      3141 ns/op	83455.98 MB/s	        41.73 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=1048576      	   19929	     60107 ns/op	69781.07 MB/s	        34.89 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=1048576      	   19957	     60067 ns/op	69826.70 MB/s	        34.91 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Snrm2/n=1048576      	   19981	     60030 ns/op	69869.95 MB/s	        34.93 GFLOP/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=65536       	   15007	     79972 ns/op	3277.93 MB/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=65536       	   15001	     79995 ns/op	3276.99 MB/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=65536       	   15002	     79988 ns/op	3277.30 MB/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=1048576     	     936	   1283499 ns/op	3267.87 MB/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=1048576     	     933	   1283348 ns/op	3268.25 MB/s
+keel-gvt5 O s3 BenchmarkL1Isamax/n=1048576     	     934	   1283384 ns/op	3268.16 MB/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=65536         	  228193	      5248 ns/op	99899.24 MB/s	        24.97 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=65536         	  228618	      5249 ns/op	99876.88 MB/s	        24.97 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=65536         	  228591	      5247 ns/op	99912.75 MB/s	        24.98 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=1048576       	    8553	    142843 ns/op	58725.87 MB/s	        14.68 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=1048576       	    8420	    142755 ns/op	58762.22 MB/s	        14.69 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sdot/n=1048576       	    8373	    142855 ns/op	58721.27 MB/s	        14.68 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=65536        	  119828	     11029 ns/op	71306.92 MB/s	        11.88 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=65536        	  119901	     10009 ns/op	78576.04 MB/s	        13.10 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=65536        	  119881	     10010 ns/op	78565.01 MB/s	        13.09 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=1048576      	    6853	    174030 ns/op	72302.98 MB/s	        12.05 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=1048576      	    6891	    173999 ns/op	72316.13 MB/s	        12.05 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Saxpy/n=1048576      	    6891	    174152 ns/op	72252.39 MB/s	        12.04 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=65536        	  265806	      4508 ns/op	116312.40 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=65536        	  266155	      4508 ns/op	116307.99 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=65536        	  265920	      4506 ns/op	116350.41 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=1048576      	   13857	     86505 ns/op	96972.88 MB/s	        12.12 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=1048576      	   13854	     86583 ns/op	96885.18 MB/s	        12.11 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sscal/n=1048576      	   13854	     86582 ns/op	96886.13 MB/s	        12.11 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=65536        	  276960	      4321 ns/op	60671.05 MB/s	        15.17 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=65536        	  281720	      4317 ns/op	60729.70 MB/s	        15.18 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=65536        	  276628	      4327 ns/op	60579.51 MB/s	        15.14 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=1048576      	   16953	     70751 ns/op	59282.62 MB/s	        14.82 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=1048576      	   16948	     70758 ns/op	59276.73 MB/s	        14.82 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Sasum/n=1048576      	   16964	     70718 ns/op	59310.64 MB/s	        14.83 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=65536        	  372967	      3152 ns/op	83174.93 MB/s	        41.59 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=65536        	  382008	      3146 ns/op	83326.79 MB/s	        41.66 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=65536        	  380670	      3141 ns/op	83458.01 MB/s	        41.73 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=1048576      	   19924	     60252 ns/op	69613.05 MB/s	        34.81 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=1048576      	   19957	     60226 ns/op	69642.25 MB/s	        34.82 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Snrm2/n=1048576      	   19956	     60141 ns/op	69741.28 MB/s	        34.87 GFLOP/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=65536       	   15010	     79927 ns/op	3279.78 MB/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=65536       	   15009	     79936 ns/op	3279.44 MB/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=65536       	   15012	     79944 ns/op	3279.10 MB/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=1048576     	     934	   1282986 ns/op	3269.17 MB/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=1048576     	     934	   1283234 ns/op	3268.54 MB/s
+keel-gvt5 N s3 BenchmarkL1Isamax/n=1048576     	     934	   1283055 ns/op	3269.00 MB/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=65536         	  229662	      5193 ns/op	100960.85 MB/s	        25.24 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=65536         	  230906	      5197 ns/op	100878.41 MB/s	        25.22 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=65536         	  230850	      5198 ns/op	100866.86 MB/s	        25.22 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=1048576       	    8706	    139370 ns/op	60189.50 MB/s	        15.05 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=1048576       	    8571	    139385 ns/op	60182.86 MB/s	        15.05 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sdot/n=1048576       	    8619	    139421 ns/op	60167.31 MB/s	        15.04 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=65536        	  118682	     10107 ns/op	77808.69 MB/s	        12.97 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=65536        	  118692	     10108 ns/op	77805.47 MB/s	        12.97 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=65536        	  118666	     10105 ns/op	77826.52 MB/s	        12.97 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=1048576      	    7054	    169483 ns/op	74242.77 MB/s	        12.37 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=1048576      	    7086	    169445 ns/op	74259.54 MB/s	        12.38 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Saxpy/n=1048576      	    7084	    169540 ns/op	74218.08 MB/s	        12.37 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=65536        	  265848	      4508 ns/op	116301.40 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=65536        	  266149	      4508 ns/op	116313.50 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=65536        	  265894	      4508 ns/op	116290.89 MB/s	        14.54 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=1048576      	   13833	     86621 ns/op	96842.93 MB/s	        12.11 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=1048576      	   13849	     86689 ns/op	96767.08 MB/s	        12.10 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sscal/n=1048576      	   13848	     86595 ns/op	96871.34 MB/s	        12.11 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=65536        	  286994	      4175 ns/op	62786.92 MB/s	        15.70 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=65536        	  287170	      4174 ns/op	62803.75 MB/s	        15.70 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=65536        	  287216	      4174 ns/op	62809.78 MB/s	        15.70 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=1048576      	   17067	     70391 ns/op	59585.94 MB/s	        14.90 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=1048576      	   17043	     70442 ns/op	59543.05 MB/s	        14.89 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Sasum/n=1048576      	   17036	     70455 ns/op	59531.88 MB/s	        14.88 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=65536        	  381625	      3139 ns/op	83503.14 MB/s	        41.75 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=65536        	  382266	      3139 ns/op	83503.70 MB/s	        41.75 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=65536        	  382180	      3140 ns/op	83482.30 MB/s	        41.74 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=1048576      	   19902	     60118 ns/op	69767.58 MB/s	        34.88 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=1048576      	   19965	     60073 ns/op	69819.78 MB/s	        34.91 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Snrm2/n=1048576      	   19983	     60086 ns/op	69804.92 MB/s	        34.90 GFLOP/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=65536       	   15010	     79947 ns/op	3278.99 MB/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=65536       	   15014	     79916 ns/op	3280.24 MB/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=65536       	   15010	     79929 ns/op	3279.70 MB/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=1048576     	     934	   1282784 ns/op	3269.69 MB/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=1048576     	     933	   1283337 ns/op	3268.28 MB/s
+keel-gvt5 N s4 BenchmarkL1Isamax/n=1048576     	     934	   1283527 ns/op	3267.80 MB/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=65536         	  228709	      5225 ns/op	100348.74 MB/s	        25.09 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=65536         	  229531	      5225 ns/op	100338.80 MB/s	        25.08 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=65536         	  229586	      5225 ns/op	100333.25 MB/s	        25.08 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=1048576       	    9112	    131280 ns/op	63898.72 MB/s	        15.97 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=1048576       	    9190	    130731 ns/op	64166.72 MB/s	        16.04 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sdot/n=1048576       	    9166	    133369 ns/op	62897.95 MB/s	        15.72 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=65536        	  101478	     11931 ns/op	65914.53 MB/s	        10.99 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=65536        	  103536	     11906 ns/op	66053.97 MB/s	        11.01 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=65536        	   99931	     10791 ns/op	72877.80 MB/s	        12.15 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=1048576      	    6729	    177632 ns/op	70836.94 MB/s	        11.81 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=1048576      	    6759	    177711 ns/op	70805.59 MB/s	        11.80 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Saxpy/n=1048576      	    6740	    177627 ns/op	70838.86 MB/s	        11.81 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=65536        	  119823	     10006 ns/op	52397.87 MB/s	         6.550 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=65536        	  119954	     10002 ns/op	52418.12 MB/s	         6.552 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=65536        	  119898	     10005 ns/op	52404.10 MB/s	         6.551 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=1048576      	    7462	    160855 ns/op	52150.16 MB/s	         6.519 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=1048576      	    7450	    160909 ns/op	52132.61 MB/s	         6.517 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sscal/n=1048576      	    7450	    160917 ns/op	52129.94 MB/s	         6.516 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=65536        	  287364	      4174 ns/op	62808.53 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=65536        	  287252	      4174 ns/op	62797.34 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=65536        	  287188	      4174 ns/op	62806.89 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=1048576      	   16916	     70591 ns/op	59416.67 MB/s	        14.85 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=1048576      	   16881	     71092 ns/op	58998.64 MB/s	        14.75 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Sasum/n=1048576      	   16906	     71141 ns/op	58957.36 MB/s	        14.74 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=65536        	  376845	      3139 ns/op	83506.06 MB/s	        41.75 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=65536        	  382214	      3139 ns/op	83501.14 MB/s	        41.75 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=65536        	  382062	      3139 ns/op	83511.29 MB/s	        41.76 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=1048576      	   19908	     60315 ns/op	69539.41 MB/s	        34.77 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=1048576      	   19903	     60287 ns/op	69572.61 MB/s	        34.79 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Snrm2/n=1048576      	   19911	     60242 ns/op	69624.70 MB/s	        34.81 GFLOP/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=65536       	   15009	     79937 ns/op	3279.40 MB/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=65536       	   15010	     79952 ns/op	3278.75 MB/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=65536       	   15012	     79938 ns/op	3279.32 MB/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=1048576     	     936	   1283448 ns/op	3268.00 MB/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=1048576     	     934	   1283545 ns/op	3267.75 MB/s
+keel-gvt5 O s4 BenchmarkL1Isamax/n=1048576     	     934	   1283155 ns/op	3268.74 MB/s
+== done 23:10:16
+== TEARDOWN 23:10:16
+  terminating keel-gvt5
+Looking up instance keel-gvt5...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-06ea0c51d8ba59da2...
+
+✅ Terminate request sent!
+   Instance: i-06ea0c51d8ba59da2
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  terminating keel-gvt4
+Looking up instance keel-gvt4...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-0bf826fec2b63a2a2...
+
+✅ Terminate request sent!
+   Instance: i-0bf826fec2b63a2a2
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  terminating keel-gvt3
+Looking up instance keel-gvt3...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-08f9501618c345f3f...
+
+✅ Terminate request sent!
+   Instance: i-08f9501618c345f3f
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  removed the ~/.ssh/config block
+  left .keel-hosts naming the fleet: a fleet that is down is not a fleet nobody configured
+   no keel- instance running — fleet is down

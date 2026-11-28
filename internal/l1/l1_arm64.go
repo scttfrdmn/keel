@@ -105,8 +105,30 @@ func neonAxpy(alpha float32, x, y []float32) {
 	}
 }
 
+// neonScal is unrolled 4 vectors per pass, as neonDot is, for a placement reason rather than a
+// latency one: scaling has no carried chain to hide. The one-vector loop it replaced was 48
+// bytes for one FMUL, and its rate depended on where the linker put it. Starting at 4 mod 32
+// it spans two 32-byte fetch blocks; at 20 mod 32 it spans three. That made it 12.96 or 10.36
+// GFLOP/s on an X925, and go1.27.4 moved it from the first mode to the second with
+// byte-identical code (#210, T31, archive/go1274-layout/). Unrolling amortizes the fetch over
+// four times the work, so no alignment can halve it. Elementwise, so the result is
+// bit-identical at any unroll.
 func neonScal(alpha float32, x []float32) {
 	va := vec.Broadcast128(alpha) // hand-hoisted; see neonAxpy
+	for len(x) > step128 {
+		vec.Store128(x[0:lanes128], vec.Mul128(va, vec.Load128(x[0:lanes128])))
+		vec.Store128(x[lanes128:2*lanes128], vec.Mul128(va, vec.Load128(x[lanes128:2*lanes128])))
+		vec.Store128(x[2*lanes128:3*lanes128], vec.Mul128(va, vec.Load128(x[2*lanes128:3*lanes128])))
+		vec.Store128(x[3*lanes128:4*lanes128], vec.Mul128(va, vec.Load128(x[3*lanes128:4*lanes128])))
+		x = x[step128:]
+	}
+	if len(x) == step128 {
+		vec.Store128(x[0:lanes128], vec.Mul128(va, vec.Load128(x[0:lanes128])))
+		vec.Store128(x[lanes128:2*lanes128], vec.Mul128(va, vec.Load128(x[lanes128:2*lanes128])))
+		vec.Store128(x[2*lanes128:3*lanes128], vec.Mul128(va, vec.Load128(x[2*lanes128:3*lanes128])))
+		vec.Store128(x[3*lanes128:4*lanes128], vec.Mul128(va, vec.Load128(x[3*lanes128:4*lanes128])))
+		return
+	}
 	for len(x) > lanes128 {
 		xs := x[0:lanes128]
 		vec.Store128(xs, vec.Mul128(va, vec.Load128(xs)))
