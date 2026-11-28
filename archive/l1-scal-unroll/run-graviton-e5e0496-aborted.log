@@ -1,0 +1,298 @@
+== built 22:53:48 N=e5e0496 O=d49ae6b, go1.27.4
+== launch 22:53:48
+  region us-east-1, TTL 2h, market on-demand
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$4.64 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.7s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (1.9s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.4s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.7s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (285ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (611ms)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (3.3s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-0621c0339fca93b19
+  Public IP    3.231.167.95
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt3
+
+🌍 DNS: keel-gvt3.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt3.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt3  c7g.16xlarge  (Neoverse-V1, arm64, AMI ami-04512f58a86d569d1, on-demand)
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$15.31 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.7s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (2.0s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.5s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.6s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (300ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (3.6s)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (13.5s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-010635da7476cdf8f
+  Public IP    3.81.96.119
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt4
+
+🌍 DNS: keel-gvt4.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt4.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt4  c8g.48xlarge  (Neoverse-V2, arm64, AMI ami-04512f58a86d569d1, on-demand)
+
+⚠️  No out-of-band TTL reaper scans this launch's region. This instance's TTL and any
+   --cost-limit are enforced only by spored, from INSIDE the instance: if spored never starts, or
+   dies, nothing terminates it. (A launch whose spored is not confirmed is terminated unless
+   --keep-on-error.) Deploy a reaper covering the region: spawn reaper deploy.
+
+Max cost:     ~$16.69 (on-demand rate × ttl, compute only)
+  ⏳ Detecting AMI...
+  ✅ Detecting AMI (0ms)
+  ⏳ Setting up SSH key...
+  ✅ Setting up SSH key (1.7s)
+  ⏳ Setting up IAM role...
+  ✅ Setting up IAM role (1.9s)
+  ⏳ Launching instance...
+  ✅ Launching instance (2.3s)
+  ⏳ Waiting for instance...
+  ✅ Waiting for instance (15.6s)
+  ⏳ Getting public IP...
+  ✅ Getting public IP (299ms)
+  ⏳ Waiting for SSH...
+  ✅ Waiting for SSH (1.6s)
+  ⏳ Verifying spored agent (up to 5 min)...
+  ✅ Verifying spored agent (up to 5 min) (13.9s)
+
+╔════════════════════════════════════════════════════════╗
+║  🎉 Instance Ready!                                    ║
+╚════════════════════════════════════════════════════════╝
+
+Instance details:
+
+  Instance ID  i-0bdb4072ae27a5bd4
+  Public IP    184.193.41.155
+  Status       running
+  IAM instance profile: spored-instance-profile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔌 Connect now with:
+
+  spawn connect keel-gvt5
+
+🌍 DNS: keel-gvt5.c0zxr0ao.spore.host
+   Connect: ssh scttfrdmn@keel-gvt5.c0zxr0ao.spore.host
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  gvt5  c9g.48xlarge  (Neoverse-V3, arm64, AMI ami-04512f58a86d569d1, on-demand)
+  wrote .keel-hosts and ~/.ssh/config block
+  keel-gvt5 cloud-init settled
+  keel-gvt5 has tmux
+  keel-gvt4 cloud-init settled
+  keel-gvt4 has tmux
+  keel-gvt3 cloud-init settled
+  keel-gvt3 has tmux
+
+  NAME                 TYPE             ADDRESS          MARKET     TTL      LAUNCHED
+  keel-gvt5            c9g.48xlarge     184.193.41.155   on-demand  2h       2026-11-28T22:55:32Z
+  keel-gvt4            c8g.48xlarge     3.81.96.119      on-demand  2h       2026-11-28T22:54:48Z
+  keel-gvt3            c7g.16xlarge     3.231.167.95     on-demand  2h       2026-11-28T22:54:18Z
+
+  3 instance(s) billing. 'down' terminates every one.
+== keel-gvt3 read-back
+CPU part	: 0xd40
+64
+ 22:57:01 up 2 min,  1 user,  load average: 0.07, 0.08, 0.03
+!! keel-gvt3 seed 1 arm O produced 30 rows, want 36; stopping this host
+== keel-gvt4 read-back
+CPU part	: 0xd4f
+192
+ 22:57:01 up 2 min,  1 user,  load average: 0.14, 0.08, 0.03
+!! keel-gvt4 seed 1 arm O produced 30 rows, want 36; stopping this host
+== keel-gvt5 read-back
+CPU part	: 0xd84
+192
+ 22:57:01 up 1 min,  1 user,  load average: 0.21, 0.08, 0.03
+!! keel-gvt5 seed 1 arm O produced 30 rows, want 36; stopping this host
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  161906	      7370 ns/op	71138.90 MB/s	        17.78 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  162466	      7375 ns/op	71088.82 MB/s	        17.77 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=65536         	  162914	      7370 ns/op	71137.01 MB/s	        17.78 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7466	    158320 ns/op	52985.22 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7551	    158287 ns/op	52996.30 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sdot/n=1048576       	    7563	    158236 ns/op	53013.12 MB/s	        13.25 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   94094	     12740 ns/op	61727.25 MB/s	        10.29 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   94166	     12741 ns/op	61726.37 MB/s	        10.29 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=65536        	   94166	     12741 ns/op	61725.23 MB/s	        10.29 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5798	    203336 ns/op	61882.38 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5890	    203346 ns/op	61879.29 MB/s	        10.31 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Saxpy/n=1048576      	    5895	    203306 ns/op	61891.45 MB/s	        10.32 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94605	     12678 ns/op	41353.79 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94591	     12678 ns/op	41353.07 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=65536        	   94608	     12683 ns/op	41339.37 MB/s	         5.167 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5893	    202859 ns/op	41352.00 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5892	    202883 ns/op	41347.00 MB/s	         5.168 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sscal/n=1048576      	    5902	    202878 ns/op	41347.98 MB/s	         5.169 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250702	      4782 ns/op	54821.64 MB/s	        13.71 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250856	      4782 ns/op	54817.63 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=65536        	  250882	      4782 ns/op	54818.98 MB/s	        13.70 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15651	     76626 ns/op	54737.06 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15658	     76636 ns/op	54730.23 MB/s	        13.68 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Sasum/n=1048576      	   15649	     76687 ns/op	54693.51 MB/s	        13.67 GFLOP/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101407 ns/op	2585.08 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101394 ns/op	2585.40 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=65536       	   10000	    101406 ns/op	2585.08 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1629075 ns/op	2574.65 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1628712 ns/op	2575.23 MB/s
+keel-gvt3 O s1 BenchmarkL1Isamax/n=1048576     	     735	   1629417 ns/op	2574.11 MB/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  181334	      6593 ns/op	79516.53 MB/s	        19.88 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  181719	      6594 ns/op	79507.22 MB/s	        19.88 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=65536         	  181957	      6595 ns/op	79503.47 MB/s	        19.88 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    7940	    146357 ns/op	57316.26 MB/s	        14.33 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    8132	    145827 ns/op	57524.48 MB/s	        14.38 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sdot/n=1048576       	    8179	    145827 ns/op	57524.21 MB/s	        14.38 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   98138	     12337 ns/op	63743.88 MB/s	        10.62 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   98170	     12222 ns/op	64345.52 MB/s	        10.72 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=65536        	   98091	     12222 ns/op	64344.19 MB/s	        10.72 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    6075	    196112 ns/op	64161.76 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    5830	    196069 ns/op	64176.08 MB/s	        10.70 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Saxpy/n=1048576      	    6109	    196156 ns/op	64147.61 MB/s	        10.69 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   95330	     12560 ns/op	41741.86 MB/s	         5.218 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   95768	     12209 ns/op	42941.49 MB/s	         5.368 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=65536        	   98281	     12208 ns/op	42947.23 MB/s	         5.368 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6123	    195417 ns/op	42926.81 MB/s	         5.366 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6112	    195713 ns/op	42861.73 MB/s	         5.358 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sscal/n=1048576      	    6135	    195404 ns/op	42929.62 MB/s	         5.366 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  260942	      4592 ns/op	57081.12 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  261379	      4593 ns/op	57070.75 MB/s	        14.27 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=65536        	  260743	      4599 ns/op	56997.87 MB/s	        14.25 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15364	     78116 ns/op	53693.48 MB/s	        13.42 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15344	     78141 ns/op	53676.12 MB/s	        13.42 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Sasum/n=1048576      	   15356	     78152 ns/op	53668.56 MB/s	        13.42 GFLOP/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12291	     97588 ns/op	2686.23 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12294	     97572 ns/op	2686.67 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=65536       	   12297	     97568 ns/op	2686.77 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     766	   1562366 ns/op	2684.58 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     766	   1562601 ns/op	2684.18 MB/s
+keel-gvt4 O s1 BenchmarkL1Isamax/n=1048576     	     768	   1562089 ns/op	2685.06 MB/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  225211	      5289 ns/op	99121.73 MB/s	        24.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  226681	      5291 ns/op	99089.00 MB/s	        24.77 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=65536         	  227079	      5290 ns/op	99115.33 MB/s	        24.78 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8887	    134146 ns/op	62533.52 MB/s	        15.63 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8931	    134753 ns/op	62251.52 MB/s	        15.56 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sdot/n=1048576       	    8696	    137824 ns/op	60864.59 MB/s	        15.22 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119901	     10006 ns/op	78598.00 MB/s	        13.10 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119956	     10006 ns/op	78595.84 MB/s	        13.10 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=65536        	  119886	     10007 ns/op	78590.81 MB/s	        13.10 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6742	    177398 ns/op	70930.33 MB/s	        11.82 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6759	    177320 ns/op	70961.56 MB/s	        11.83 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Saxpy/n=1048576      	    6758	    177577 ns/op	70859.04 MB/s	        11.81 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  119930	     10003 ns/op	52414.04 MB/s	         6.552 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  102688	     11825 ns/op	44338.10 MB/s	         5.542 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=65536        	  100557	     11871 ns/op	44166.86 MB/s	         5.521 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7303	    162973 ns/op	51472.29 MB/s	         6.434 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7344	    161760 ns/op	51858.26 MB/s	         6.482 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sscal/n=1048576      	    7464	    160460 ns/op	52278.57 MB/s	         6.535 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  287215	      4174 ns/op	62804.36 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  287541	      4175 ns/op	62792.83 MB/s	        15.70 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=65536        	  287337	      4177 ns/op	62761.18 MB/s	        15.69 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   16826	     70720 ns/op	59308.32 MB/s	        14.83 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   16932	     70678 ns/op	59343.74 MB/s	        14.84 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Sasum/n=1048576      	   16964	     70575 ns/op	59430.38 MB/s	        14.86 GFLOP/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15015	     79933 ns/op	3279.54 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15012	     79917 ns/op	3280.21 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=65536       	   15018	     79919 ns/op	3280.14 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     934	   1280718 ns/op	3274.96 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     936	   1280604 ns/op	3275.25 MB/s
+keel-gvt5 O s1 BenchmarkL1Isamax/n=1048576     	     936	   1280520 ns/op	3275.47 MB/s
+== done 22:57:50
+== TEARDOWN 22:57:50
+  terminating keel-gvt5
+Looking up instance keel-gvt5...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-0bdb4072ae27a5bd4...
+
+✅ Terminate request sent!
+   Instance: i-0bdb4072ae27a5bd4
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  terminating keel-gvt4
+Looking up instance keel-gvt4...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-010635da7476cdf8f...
+
+✅ Terminate request sent!
+   Instance: i-010635da7476cdf8f
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  terminating keel-gvt3
+Looking up instance keel-gvt3...
+Found instance in us-east-1 (state: running)
+Requesting termination for instance i-0621c0339fca93b19...
+
+✅ Terminate request sent!
+   Instance: i-0621c0339fca93b19
+   Region:   us-east-1
+
+The instance is shutting down and will be destroyed.
+  removed the ~/.ssh/config block
+  left .keel-hosts naming the fleet: a fleet that is down is not a fleet nobody configured
+   no keel- instance running — fleet is down

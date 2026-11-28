@@ -37,7 +37,7 @@ teardown() {
 }
 trap teardown EXIT; trap 'teardown; exit 143' INT TERM HUP
 echo "== launch $(date -u +%T)"; timeout 3600 scripts/aws-fleet.sh up || exit 1
-P='^BenchmarkL1(Sdot|Saxpy|Sscal|Sasum|Snrm|Isamax)$/^n=(65536|1048576)$'
+P='^BenchmarkL1(Sdot|Saxpy|Sscal|Sasum|Snrm2|Isamax)$/^n=(65536|1048576)$'
 host() {
   local h=$1 s a o n
   echo "== $h read-back"; timeout 120 ssh -o BatchMode=yes $h 'grep -m1 "CPU part" /proc/cpuinfo; nproc; uptime' 2>&1

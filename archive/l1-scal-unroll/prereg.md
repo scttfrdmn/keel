@@ -55,7 +55,10 @@ Cortex-X925 core 9, pueue measured slot.
 2. ✓ **Robust:** a 0.1% spread, against the predicted ≤ 2%.
 3. ✓ **Not slower:** at least 17.23 everywhere, against the predicted ≥ 12.9. That is +33% over the
    old fast mode and +67% over the slow one.
-4. ✓ **Controls** stay inside their old bands.
+4. ✓ **Controls**, for **four of the five**, stay inside their old bands. **Snrm2 was never measured.** The
+   filter named `Snrm`, and the benchmark is `BenchmarkL1Snrm2`, so the anchored pattern matched nothing. The
+   name came from a listing whose `[A-Za-z]+` stopped at the digit. That is the case `a corpus glob fails in
+   both directions` names. The same holds for the "before" sweep: its "flat" reading for Snrm2 was never taken.
 
 Not pre-registered: the unrolled loop is faster than the old loop at its *best* placement. So the
 one-vector loop was front-end-bound even when it fit two fetch blocks, not only when it fit three.
@@ -74,3 +77,8 @@ V3 c9g.48xlarge. The routines are BenchmarkL1{Sdot, Saxpy, Sscal, Sasum, Snrm, I
 **Not predicted, stated:** V1's gate-p3 kernel share (83.6% against a bar of 83.7% at `736f05c`) is a
 `KernelPB5x16` placement effect, plausibly, and this change does not address it. Whether the
 re-derivation pairs that follow clear it is unknown. Those runs, not this one, are what read it.
+
+**Stage B, first attempt (`e5e0496`, `run-graviton-e5e0496-aborted.log`): stopped by the fail-fast.** The same `Snrm`
+filter produced 30 of 36 rows on seed 1 on all three hosts, and each host stopped within 4 minutes. That is the
+guard doing its job, at the cost of one short launch. The filter now names `Snrm2`, and a local positive control
+returns all 12 routine × size cells. The predictions above are unchanged.
