@@ -1,0 +1,9 @@
+bench-s0.test neonDot:4-35X neonAxpy:20-23X neonScal:20-3X neonAsum:28-31X neonSumSq:12-47X
+bench-s1.test neonDot:20-51X neonAxpy:20-23X neonScal:20-3X neonAsum:12-15X neonSumSq:44-15X
+bench-s2.test neonDot:20-51X neonAxpy:4-7X neonScal:52-35X neonAsum:12-15X neonSumSq:12-47X
+bench-s3.test neonDot:52-19X neonAxpy:20-23X neonScal:52-35X neonAsum:28-31X neonSumSq:28-63X
+bench-s4.test neonDot:4-35X neonAxpy:20-23X neonScal:52-35X neonAsum:12-15X neonSumSq:60-31X
+bench-s5.test neonDot:36-3X neonAxpy:52-55X neonScal:20-3X neonAsum:44-47X neonSumSq:44-15X
+bench-s6.test neonDot:4-35X neonAxpy:52-55X neonScal:36-19X neonAsum:60-63X neonSumSq:28-63X
+bench-s7.test neonDot:4-35X neonAxpy:52-55X neonScal:36-19X neonAsum:60-63X neonSumSq:44-15X
+bench-s8.test neonDot:4-35X neonAxpy:20-23X neonScal:52-35X neonAsum:28-31X neonSumSq:12-47X

@@ -2898,7 +2898,15 @@ go version go1.27.3 darwin/arm64
 once on the way out, and `tools/shapegen` emits that line. The Level-1 routines do not: there
 it measured 3–7% slower on short calls and gained nothing at large n (#188).
 
-## T31 (#210) — go1.27.4 moves arm64 Sscal's identical loop across a 64-byte boundary, and it runs 20–43% slower
+## T31 (#210) — go1.27.4 moves arm64 Sscal's identical loop by 16 bytes mod 32, and it runs 20–43% slower
+
+**VOID as first written (2026-11-28): "the loop straddles a 64-byte boundary".** Nine `-randlayout`
+seeds refute it (`archive/go1274-layout/pollux-l1-randlayout-9seeds.txt`, `loop-spans-9seeds.txt`). Two
+layouts whose Sscal loop straddles a 64-byte line run at the fast 12.96 GFLOP/s. The rate follows the
+loop's start **mod 32**: it is fast at 4 (go1.27.3) and 36 (seeds 6, 7), and slow at 20 (seeds 0, 1, 5)
+and 52 (seeds 2, 3, 4, 8). So the 48-byte loop costs two or three 32-byte fetch blocks per iteration.
+Of the six judged L1 routines, only Sscal is sensitive at L2 size: one FMUL per 4 floats is the least
+work per iteration. This is consistent with T22's lesson that the obvious alignment story must be tested.
 
 The keel tree, `neonScal`'s instructions and the host are all the same between the two builds;
 only the patch toolchain differs. Under go1.27.4 the function's entry moves 0x50 bytes, and its
