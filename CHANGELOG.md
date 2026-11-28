@@ -15,7 +15,8 @@ While the major version is 0, minor versions may contain breaking changes.
     (nine `-randlayout` seeds, `archive/go1274-layout/`, T31).
   - **Measured on the judged Gravitons**, go1.27.4 (`archive/l1-scal-unroll/`): Sscal n=1M +86% to +127%, with a
     layout spread of ≤ 0.7%, against 25% before. That is also above the old go1.27.3 fast mode.
-  - The other L1 routines are unchanged.
+  - The other L1 routines are unchanged. float64 Dscal (`internal/l164`, generated from `internal/l1`) carries the same unroll.
+    It is bit-identical and has not been measured at float64.
 - **Strsm blocks at MB=128** (#37), up from 64.
   - **Measured on the published rows**, six judged-size hosts, net of both CIs (`archive/trsm-mb-b/`). Strsm at 8T:
     - Skylake-SP +22.1%;
