@@ -59,3 +59,18 @@ Cortex-X925 core 9, pueue measured slot.
 
 Not pre-registered: the unrolled loop is faster than the old loop at its *best* placement. So the
 one-vector loop was front-end-bound even when it fit two fetch blocks, not only when it fit three.
+
+## Stage B: the judged Gravitons (`driver-graviton.sh`), predictions
+
+main `d49ae6b` (O) against the branch (N), stock go1.27.4, on V1 c7g.16xlarge, V2 c8g.48xlarge and
+V3 c9g.48xlarge. The routines are BenchmarkL1{Sdot, Saxpy, Sscal, Sasum, Snrm, Isamax} at n=65536 and
+1048576, 1T on core 2, 4 `-randlayout` seeds × 3 per arm.
+
+1. **Robust:** N's Sscal spread across its 4 seeds is ≤ 2% on each host at both sizes.
+2. **Not slower anywhere:** N's Sscal median is at least O's *best* seed on each host at both sizes,
+   so the fix beats the old loop at its luckiest placement too.
+3. **Controls:** the five untouched routines' N/O medians are within ±3%.
+
+**Not predicted, stated:** V1's gate-p3 kernel share (83.6% against a bar of 83.7% at `736f05c`) is a
+`KernelPB5x16` placement effect, plausibly, and this change does not address it. Whether the
+re-derivation pairs that follow clear it is unknown. Those runs, not this one, are what read it.
