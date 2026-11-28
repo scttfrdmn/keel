@@ -1,0 +1,501 @@
+TEXT github.com/scttfrdmn/keel/internal/vec.KernelPB5x16(SB) /Users/scttfrdmn/src/keel/internal/vec/gemm_neon.go
+  gemm_neon.go:437	0x149a80		f9400b90		MOVD 16(R28), R16						
+  gemm_neon.go:437	0x149a84		eb3063ff		CMP R16, RSP							
+  gemm_neon.go:437	0x149a88		54003c49		BLS 482(PC)							
+  gemm_neon.go:437	0x149a8c		f81f0ffe		MOVD.W R30, -16(RSP)						
+  gemm_neon.go:437	0x149a90		f81f83fd		MOVD R29, -8(RSP)						
+  gemm_neon.go:437	0x149a94		d10023fd		SUB $8, RSP, R29						
+  gemm_neon.go:437	0x149a98		f90013e1		MOVD R1, 32(RSP)						
+  gemm_neon.go:437	0x149a9c		f9001fe4		MOVD R4, 56(RSP)						
+  gemm_neon.go:437	0x149aa0		f9002be7		MOVD R7, 80(RSP)						
+  gemm_neon.go:444	0x149aa4		d37ef402		LSL $2, R0, R2							
+  gemm_neon.go:444	0x149aa8		8b020842		ADD R2<<2, R2, R2						
+  gemm_neon.go:444	0x149aac		eb02007f		CMP R2, R3							
+  gemm_neon.go:444	0x149ab0		54003ac3		BCC 470(PC)							
+  gemm_neon.go:445	0x149ab4		d37cec05		LSL $4, R0, R5							
+  gemm_neon.go:445	0x149ab8		eb0010df		CMP R0<<4, R6							
+  gemm_neon.go:445	0x149abc		54003a43		BCC 466(PC)							
+  gemm_neon.go:438	0x149ac0		4f00e400		VMOVI $0, V0.B16						
+  gemm_neon.go:447	0x149ac4		4ea01c01		VMOV V0.B16, V1.B16						
+  gemm_neon.go:447	0x149ac8		4ea11c22		VMOV V1.B16, V2.B16						
+  gemm_neon.go:447	0x149acc		4ea21c43		VMOV V2.B16, V3.B16						
+  gemm_neon.go:447	0x149ad0		4ea31c64		VMOV V3.B16, V4.B16						
+  gemm_neon.go:447	0x149ad4		4ea41c85		VMOV V4.B16, V5.B16						
+  gemm_neon.go:447	0x149ad8		4ea51ca6		VMOV V5.B16, V6.B16						
+  gemm_neon.go:447	0x149adc		4ea61cc7		VMOV V6.B16, V7.B16						
+  gemm_neon.go:447	0x149ae0		4ea71ce8		VMOV V7.B16, V8.B16						
+  gemm_neon.go:447	0x149ae4		4ea81d09		VMOV V8.B16, V9.B16						
+  gemm_neon.go:447	0x149ae8		4ea91d2a		VMOV V9.B16, V10.B16						
+  gemm_neon.go:447	0x149aec		4eaa1d4b		VMOV V10.B16, V11.B16						
+  gemm_neon.go:447	0x149af0		4eab1d6c		VMOV V11.B16, V12.B16						
+  gemm_neon.go:447	0x149af4		4eac1d8d		VMOV V12.B16, V13.B16						
+  gemm_neon.go:447	0x149af8		4ead1dae		VMOV V13.B16, V14.B16						
+  gemm_neon.go:447	0x149afc		4eae1dcf		VMOV V14.B16, V15.B16						
+  gemm_neon.go:447	0x149b00		4eaf1df0		VMOV V15.B16, V16.B16						
+  gemm_neon.go:447	0x149b04		4eb01e11		VMOV V16.B16, V17.B16						
+  gemm_neon.go:447	0x149b08		4eb11e32		VMOV V17.B16, V18.B16						
+  gemm_neon.go:447	0x149b0c		4eb21e53		VMOV V18.B16, V19.B16						
+  gemm_neon.go:446	0x149b10		140000f6		JMP 246(PC)							
+  gemm_neon.go:447	0x149b14		3dc00094		FMOVQ (R4), F20							
+  gemm_neon.go:447	0x149b18		3dc00495		FMOVQ 16(R4), F21						
+  gemm_neon.go:447	0x149b1c		3dc00896		FMOVQ 32(R4), F22						
+  gemm_neon.go:447	0x149b20		3dc00c97		FMOVQ 48(R4), F23						
+  gemm_neon.go:448	0x149b24		3dc00038		FMOVQ (R1), F24							
+  gemm_neon.go:449	0x149b28		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:449	0x149b2c		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:449	0x149b30		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:449	0x149b34		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:450	0x149b38		3dc00438		FMOVQ 16(R1), F24						
+  gemm_neon.go:451	0x149b3c		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:451	0x149b40		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:451	0x149b44		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:451	0x149b48		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:452	0x149b4c		3dc00838		FMOVQ 32(R1), F24						
+  gemm_neon.go:453	0x149b50		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:453	0x149b54		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:453	0x149b58		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:453	0x149b5c		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:454	0x149b60		3dc00c38		FMOVQ 48(R1), F24						
+  gemm_neon.go:455	0x149b64		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:455	0x149b68		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:455	0x149b6c		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:455	0x149b70		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:456	0x149b74		3dc01038		FMOVQ 64(R1), F24						
+  gemm_neon.go:457	0x149b78		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:457	0x149b7c		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:457	0x149b80		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:457	0x149b84		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:458	0x149b88		3dc01094		FMOVQ 64(R4), F20						
+  gemm_neon.go:458	0x149b8c		3dc01495		FMOVQ 80(R4), F21						
+  gemm_neon.go:458	0x149b90		3dc01896		FMOVQ 96(R4), F22						
+  gemm_neon.go:458	0x149b94		3dc01c97		FMOVQ 112(R4), F23						
+  gemm_neon.go:459	0x149b98		3dc01438		FMOVQ 80(R1), F24						
+  gemm_neon.go:460	0x149b9c		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:460	0x149ba0		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:460	0x149ba4		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:460	0x149ba8		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:461	0x149bac		3dc01838		FMOVQ 96(R1), F24						
+  gemm_neon.go:462	0x149bb0		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:462	0x149bb4		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:462	0x149bb8		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:462	0x149bbc		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:463	0x149bc0		3dc01c38		FMOVQ 112(R1), F24						
+  gemm_neon.go:464	0x149bc4		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:464	0x149bc8		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:464	0x149bcc		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:464	0x149bd0		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:465	0x149bd4		3dc02038		FMOVQ 128(R1), F24						
+  gemm_neon.go:466	0x149bd8		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:466	0x149bdc		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:466	0x149be0		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:466	0x149be4		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:467	0x149be8		3dc02438		FMOVQ 144(R1), F24						
+  gemm_neon.go:468	0x149bec		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:468	0x149bf0		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:468	0x149bf4		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:468	0x149bf8		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:469	0x149bfc		3dc02094		FMOVQ 128(R4), F20						
+  gemm_neon.go:469	0x149c00		3dc02495		FMOVQ 144(R4), F21						
+  gemm_neon.go:469	0x149c04		3dc02896		FMOVQ 160(R4), F22						
+  gemm_neon.go:469	0x149c08		3dc02c97		FMOVQ 176(R4), F23						
+  gemm_neon.go:470	0x149c0c		3dc02838		FMOVQ 160(R1), F24						
+  gemm_neon.go:471	0x149c10		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:471	0x149c14		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:471	0x149c18		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:471	0x149c1c		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:472	0x149c20		3dc02c38		FMOVQ 176(R1), F24						
+  gemm_neon.go:473	0x149c24		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:473	0x149c28		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:473	0x149c2c		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:473	0x149c30		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:474	0x149c34		3dc03038		FMOVQ 192(R1), F24						
+  gemm_neon.go:475	0x149c38		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:475	0x149c3c		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:475	0x149c40		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:475	0x149c44		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:476	0x149c48		3dc03438		FMOVQ 208(R1), F24						
+  gemm_neon.go:477	0x149c4c		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:477	0x149c50		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:477	0x149c54		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:477	0x149c58		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:478	0x149c5c		3dc03838		FMOVQ 224(R1), F24						
+  gemm_neon.go:479	0x149c60		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:479	0x149c64		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:479	0x149c68		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:479	0x149c6c		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:480	0x149c70		3dc03094		FMOVQ 192(R4), F20						
+  gemm_neon.go:480	0x149c74		3dc03495		FMOVQ 208(R4), F21						
+  gemm_neon.go:480	0x149c78		3dc03896		FMOVQ 224(R4), F22						
+  gemm_neon.go:480	0x149c7c		3dc03c97		FMOVQ 240(R4), F23						
+  gemm_neon.go:481	0x149c80		3dc03c38		FMOVQ 240(R1), F24						
+  gemm_neon.go:482	0x149c84		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:482	0x149c88		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:482	0x149c8c		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:482	0x149c90		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:483	0x149c94		3dc04038		FMOVQ 256(R1), F24						
+  gemm_neon.go:484	0x149c98		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:484	0x149c9c		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:484	0x149ca0		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:484	0x149ca4		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:485	0x149ca8		3dc04438		FMOVQ 272(R1), F24						
+  gemm_neon.go:486	0x149cac		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:486	0x149cb0		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:486	0x149cb4		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:486	0x149cb8		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:487	0x149cbc		3dc04838		FMOVQ 288(R1), F24						
+  gemm_neon.go:488	0x149cc0		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:488	0x149cc4		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:488	0x149cc8		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:488	0x149ccc		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:489	0x149cd0		3dc04c38		FMOVQ 304(R1), F24						
+  gemm_neon.go:490	0x149cd4		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:490	0x149cd8		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:490	0x149cdc		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:490	0x149ce0		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:491	0x149ce4		3dc04094		FMOVQ 256(R4), F20						
+  gemm_neon.go:491	0x149ce8		3dc04495		FMOVQ 272(R4), F21						
+  gemm_neon.go:491	0x149cec		3dc04896		FMOVQ 288(R4), F22						
+  gemm_neon.go:491	0x149cf0		3dc04c97		FMOVQ 304(R4), F23						
+  gemm_neon.go:492	0x149cf4		3dc05038		FMOVQ 320(R1), F24						
+  gemm_neon.go:493	0x149cf8		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:493	0x149cfc		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:493	0x149d00		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:493	0x149d04		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:494	0x149d08		3dc05438		FMOVQ 336(R1), F24						
+  gemm_neon.go:495	0x149d0c		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:495	0x149d10		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:495	0x149d14		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:495	0x149d18		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:496	0x149d1c		3dc05838		FMOVQ 352(R1), F24						
+  gemm_neon.go:497	0x149d20		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:497	0x149d24		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:497	0x149d28		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:497	0x149d2c		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:498	0x149d30		3dc05c38		FMOVQ 368(R1), F24						
+  gemm_neon.go:499	0x149d34		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:499	0x149d38		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:499	0x149d3c		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:499	0x149d40		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:500	0x149d44		3dc06038		FMOVQ 384(R1), F24						
+  gemm_neon.go:501	0x149d48		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:501	0x149d4c		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:501	0x149d50		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:501	0x149d54		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:502	0x149d58		3dc05094		FMOVQ 320(R4), F20						
+  gemm_neon.go:502	0x149d5c		3dc05495		FMOVQ 336(R4), F21						
+  gemm_neon.go:502	0x149d60		3dc05896		FMOVQ 352(R4), F22						
+  gemm_neon.go:502	0x149d64		3dc05c97		FMOVQ 368(R4), F23						
+  gemm_neon.go:503	0x149d68		3dc06438		FMOVQ 400(R1), F24						
+  gemm_neon.go:504	0x149d6c		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:504	0x149d70		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:504	0x149d74		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:504	0x149d78		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:505	0x149d7c		3dc06838		FMOVQ 416(R1), F24						
+  gemm_neon.go:506	0x149d80		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:506	0x149d84		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:506	0x149d88		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:506	0x149d8c		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:507	0x149d90		3dc06c38		FMOVQ 432(R1), F24						
+  gemm_neon.go:508	0x149d94		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:508	0x149d98		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:508	0x149d9c		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:508	0x149da0		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:509	0x149da4		3dc07038		FMOVQ 448(R1), F24						
+  gemm_neon.go:510	0x149da8		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:510	0x149dac		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:510	0x149db0		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:510	0x149db4		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:511	0x149db8		3dc07438		FMOVQ 464(R1), F24						
+  gemm_neon.go:512	0x149dbc		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:512	0x149dc0		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:512	0x149dc4		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:512	0x149dc8		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:513	0x149dcc		3dc06094		FMOVQ 384(R4), F20						
+  gemm_neon.go:513	0x149dd0		3dc06495		FMOVQ 400(R4), F21						
+  gemm_neon.go:513	0x149dd4		3dc06896		FMOVQ 416(R4), F22						
+  gemm_neon.go:513	0x149dd8		3dc06c97		FMOVQ 432(R4), F23						
+  gemm_neon.go:514	0x149ddc		3dc07838		FMOVQ 480(R1), F24						
+  gemm_neon.go:515	0x149de0		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:515	0x149de4		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:515	0x149de8		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:515	0x149dec		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:516	0x149df0		3dc07c38		FMOVQ 496(R1), F24						
+  gemm_neon.go:517	0x149df4		4e34cf04		VFMLA V20.S4, V24.S4, V4.S4					
+  gemm_neon.go:517	0x149df8		4e35cf05		VFMLA V21.S4, V24.S4, V5.S4					
+  gemm_neon.go:517	0x149dfc		4e36cf06		VFMLA V22.S4, V24.S4, V6.S4					
+  gemm_neon.go:517	0x149e00		4e37cf07		VFMLA V23.S4, V24.S4, V7.S4					
+  gemm_neon.go:518	0x149e04		3dc08038		FMOVQ 512(R1), F24						
+  gemm_neon.go:519	0x149e08		4e34cf08		VFMLA V20.S4, V24.S4, V8.S4					
+  gemm_neon.go:519	0x149e0c		4e35cf09		VFMLA V21.S4, V24.S4, V9.S4					
+  gemm_neon.go:519	0x149e10		4e36cf0a		VFMLA V22.S4, V24.S4, V10.S4					
+  gemm_neon.go:519	0x149e14		4e37cf0b		VFMLA V23.S4, V24.S4, V11.S4					
+  gemm_neon.go:520	0x149e18		3dc08438		FMOVQ 528(R1), F24						
+  gemm_neon.go:521	0x149e1c		4e34cf0c		VFMLA V20.S4, V24.S4, V12.S4					
+  gemm_neon.go:521	0x149e20		4e35cf0d		VFMLA V21.S4, V24.S4, V13.S4					
+  gemm_neon.go:521	0x149e24		4e36cf0e		VFMLA V22.S4, V24.S4, V14.S4					
+  gemm_neon.go:521	0x149e28		4e37cf0f		VFMLA V23.S4, V24.S4, V15.S4					
+  gemm_neon.go:522	0x149e2c		3dc08838		FMOVQ 544(R1), F24						
+  gemm_neon.go:523	0x149e30		4e34cf10		VFMLA V20.S4, V24.S4, V16.S4					
+  gemm_neon.go:523	0x149e34		4e35cf11		VFMLA V21.S4, V24.S4, V17.S4					
+  gemm_neon.go:523	0x149e38		4e36cf12		VFMLA V22.S4, V24.S4, V18.S4					
+  gemm_neon.go:523	0x149e3c		4e37cf13		VFMLA V23.S4, V24.S4, V19.S4					
+  gemm_neon.go:524	0x149e40		3dc07094		FMOVQ 448(R4), F20						
+  gemm_neon.go:524	0x149e44		3dc07495		FMOVQ 464(R4), F21						
+  gemm_neon.go:524	0x149e48		3dc07896		FMOVQ 480(R4), F22						
+  gemm_neon.go:524	0x149e4c		3dc07c97		FMOVQ 496(R4), F23						
+  gemm_neon.go:525	0x149e50		3dc08c38		FMOVQ 560(R1), F24						
+  gemm_neon.go:527	0x149e54		3dc09039		FMOVQ 576(R1), F25						
+  gemm_neon.go:529	0x149e58		3dc0943a		FMOVQ 592(R1), F26						
+  gemm_neon.go:531	0x149e5c		3dc0983b		FMOVQ 608(R1), F27						
+  gemm_neon.go:533	0x149e60		3dc09c3c		FMOVQ 624(R1), F28						
+  gemm_neon.go:526	0x149e64		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:526	0x149e68		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:526	0x149e6c		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:526	0x149e70		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:528	0x149e74		4e34cf24		VFMLA V20.S4, V25.S4, V4.S4					
+  gemm_neon.go:528	0x149e78		4e35cf25		VFMLA V21.S4, V25.S4, V5.S4					
+  gemm_neon.go:528	0x149e7c		4e36cf26		VFMLA V22.S4, V25.S4, V6.S4					
+  gemm_neon.go:528	0x149e80		4e37cf27		VFMLA V23.S4, V25.S4, V7.S4					
+  gemm_neon.go:530	0x149e84		4e34cf48		VFMLA V20.S4, V26.S4, V8.S4					
+  gemm_neon.go:530	0x149e88		4e35cf49		VFMLA V21.S4, V26.S4, V9.S4					
+  gemm_neon.go:530	0x149e8c		4e36cf4a		VFMLA V22.S4, V26.S4, V10.S4					
+  gemm_neon.go:530	0x149e90		4e37cf4b		VFMLA V23.S4, V26.S4, V11.S4					
+  gemm_neon.go:532	0x149e94		4e34cf6c		VFMLA V20.S4, V27.S4, V12.S4					
+  gemm_neon.go:532	0x149e98		4e35cf6d		VFMLA V21.S4, V27.S4, V13.S4					
+  gemm_neon.go:532	0x149e9c		4e36cf6e		VFMLA V22.S4, V27.S4, V14.S4					
+  gemm_neon.go:532	0x149ea0		4e37cf6f		VFMLA V23.S4, V27.S4, V15.S4					
+  gemm_neon.go:534	0x149ea4		4e34cf90		VFMLA V20.S4, V28.S4, V16.S4					
+  gemm_neon.go:534	0x149ea8		4e35cf91		VFMLA V21.S4, V28.S4, V17.S4					
+  gemm_neon.go:534	0x149eac		4e36cf92		VFMLA V22.S4, V28.S4, V18.S4					
+  gemm_neon.go:534	0x149eb0		4e37cf93		VFMLA V23.S4, V28.S4, V19.S4					
+  gemm_neon.go:535	0x149eb4		d1028063		SUB $160, R3, R3						
+  gemm_neon.go:535	0x149eb8		cb0303e0		NEG R3, R0							
+  gemm_neon.go:535	0x149ebc		937ffc00		ASR $63, R0, R0							
+  gemm_neon.go:535	0x149ec0		d2805008		MOVD $640, R8							
+  gemm_neon.go:535	0x149ec4		8a000100		AND R0, R8, R0							
+  gemm_neon.go:535	0x149ec8		8b010001		ADD R1, R0, R1							
+  gemm_neon.go:535	0x149ecc		d10200c6		SUB $128, R6, R6						
+  gemm_neon.go:535	0x149ed0		cb0603e0		NEG R6, R0							
+  gemm_neon.go:535	0x149ed4		937ffc00		ASR $63, R0, R0							
+  gemm_neon.go:535	0x149ed8		92770000		AND $512, R0, R0						
+  gemm_neon.go:535	0x149edc		8b040004		ADD R4, R0, R4							
+  gemm_neon.go:535	0x149ee0		d1028042		SUB $160, R2, R2						
+  gemm_neon.go:535	0x149ee4		d10200a5		SUB $128, R5, R5						
+  gemm_neon.go:446	0x149ee8		f102805f		CMP $160, R2							
+  gemm_neon.go:446	0x149eec		540005cb		BLT 46(PC)							
+  gemm_neon.go:446	0x149ef0		f10200bf		CMP $128, R5							
+  gemm_neon.go:446	0x149ef4		54ffe10a		BGE -248(PC)							
+  gemm_neon.go:446	0x149ef8		1400002b		JMP 43(PC)							
+  gemm_neon.go:538	0x149efc		3dc00094		FMOVQ (R4), F20							
+  gemm_neon.go:538	0x149f00		3dc00495		FMOVQ 16(R4), F21						
+  gemm_neon.go:538	0x149f04		3dc00896		FMOVQ 32(R4), F22						
+  gemm_neon.go:538	0x149f08		3dc00c97		FMOVQ 48(R4), F23						
+  gemm_neon.go:539	0x149f0c		3dc00038		FMOVQ (R1), F24							
+  gemm_neon.go:541	0x149f10		3dc00439		FMOVQ 16(R1), F25						
+  gemm_neon.go:543	0x149f14		3dc0083a		FMOVQ 32(R1), F26						
+  gemm_neon.go:545	0x149f18		3dc00c3b		FMOVQ 48(R1), F27						
+  gemm_neon.go:547	0x149f1c		3dc0103c		FMOVQ 64(R1), F28						
+  gemm_neon.go:549	0x149f20		d1005063		SUB $20, R3, R3							
+  gemm_neon.go:549	0x149f24		cb0303e0		NEG R3, R0							
+  gemm_neon.go:549	0x149f28		937ffc00		ASR $63, R0, R0							
+  gemm_neon.go:549	0x149f2c		d2800a08		MOVD $80, R8							
+  gemm_neon.go:549	0x149f30		8a000100		AND R0, R8, R0							
+  gemm_neon.go:549	0x149f34		d10040c6		SUB $16, R6, R6							
+  gemm_neon.go:549	0x149f38		cb0603eb		NEG R6, R11							
+  gemm_neon.go:549	0x149f3c		937ffd6b		ASR $63, R11, R11						
+  gemm_neon.go:549	0x149f40		927a016b		AND $64, R11, R11						
+  gemm_neon.go:540	0x149f44		4e34cf00		VFMLA V20.S4, V24.S4, V0.S4					
+  gemm_neon.go:540	0x149f48		4e35cf01		VFMLA V21.S4, V24.S4, V1.S4					
+  gemm_neon.go:540	0x149f4c		4e36cf02		VFMLA V22.S4, V24.S4, V2.S4					
+  gemm_neon.go:540	0x149f50		4e37cf03		VFMLA V23.S4, V24.S4, V3.S4					
+  gemm_neon.go:542	0x149f54		4e34cf24		VFMLA V20.S4, V25.S4, V4.S4					
+  gemm_neon.go:542	0x149f58		4e35cf25		VFMLA V21.S4, V25.S4, V5.S4					
+  gemm_neon.go:542	0x149f5c		4e36cf26		VFMLA V22.S4, V25.S4, V6.S4					
+  gemm_neon.go:542	0x149f60		4e37cf27		VFMLA V23.S4, V25.S4, V7.S4					
+  gemm_neon.go:544	0x149f64		4e34cf48		VFMLA V20.S4, V26.S4, V8.S4					
+  gemm_neon.go:544	0x149f68		4e35cf49		VFMLA V21.S4, V26.S4, V9.S4					
+  gemm_neon.go:544	0x149f6c		4e36cf4a		VFMLA V22.S4, V26.S4, V10.S4					
+  gemm_neon.go:544	0x149f70		4e37cf4b		VFMLA V23.S4, V26.S4, V11.S4					
+  gemm_neon.go:546	0x149f74		4e34cf6c		VFMLA V20.S4, V27.S4, V12.S4					
+  gemm_neon.go:546	0x149f78		4e35cf6d		VFMLA V21.S4, V27.S4, V13.S4					
+  gemm_neon.go:546	0x149f7c		4e36cf6e		VFMLA V22.S4, V27.S4, V14.S4					
+  gemm_neon.go:546	0x149f80		4e37cf6f		VFMLA V23.S4, V27.S4, V15.S4					
+  gemm_neon.go:548	0x149f84		4e34cf90		VFMLA V20.S4, V28.S4, V16.S4					
+  gemm_neon.go:548	0x149f88		4e35cf91		VFMLA V21.S4, V28.S4, V17.S4					
+  gemm_neon.go:548	0x149f8c		4e36cf92		VFMLA V22.S4, V28.S4, V18.S4					
+  gemm_neon.go:548	0x149f90		4e37cf93		VFMLA V23.S4, V28.S4, V19.S4					
+  gemm_neon.go:549	0x149f94		8b010001		ADD R1, R0, R1							
+  gemm_neon.go:549	0x149f98		8b040164		ADD R4, R11, R4							
+  gemm_neon.go:549	0x149f9c		d1005042		SUB $20, R2, R2							
+  gemm_neon.go:549	0x149fa0		d10040a5		SUB $16, R5, R5							
+  gemm_neon.go:537	0x149fa4		f100505f		CMP $20, R2							
+  gemm_neon.go:537	0x149fa8		5400006b		BLT 3(PC)							
+  gemm_neon.go:537	0x149fac		f10040bf		CMP $16, R5							
+  gemm_neon.go:537	0x149fb0		54fffa6a		BGE -45(PC)							
+  gemm_neon.go:551	0x149fb4		f100413f		CMP $16, R9							
+  gemm_neon.go:551	0x149fb8		54001243		BCC 146(PC)							
+  gemm_neon.go:552	0x149fbc		3dc000f4		FMOVQ (R7), F20							
+  gemm_neon.go:552	0x149fc0		4e34d400		FADD V20.S4, V0.S4, V0.S4					
+  gemm_neon.go:552	0x149fc4		3d8000e0		FMOVQ F0, (R7)							
+  gemm_neon.go:553	0x149fc8		3dc004e0		FMOVQ 16(R7), F0						
+  gemm_neon.go:553	0x149fcc		4e20d420		FADD V0.S4, V1.S4, V0.S4					
+  gemm_neon.go:553	0x149fd0		3d8004e0		FMOVQ F0, 16(R7)						
+  gemm_neon.go:554	0x149fd4		3dc008e0		FMOVQ 32(R7), F0						
+  gemm_neon.go:554	0x149fd8		4e20d440		FADD V0.S4, V2.S4, V0.S4					
+  gemm_neon.go:554	0x149fdc		3d8008e0		FMOVQ F0, 32(R7)						
+  gemm_neon.go:555	0x149fe0		3dc00ce0		FMOVQ 48(R7), F0						
+  gemm_neon.go:555	0x149fe4		4e20d460		FADD V0.S4, V3.S4, V0.S4					
+  gemm_neon.go:555	0x149fe8		3d800ce0		FMOVQ F0, 48(R7)						
+  gemm_neon.go:556	0x149fec		91004140		ADD $16, R10, R0						
+  gemm_neon.go:556	0x149ff0		eb00013f		CMP R0, R9							
+  gemm_neon.go:556	0x149ff4		54001043		BCC 130(PC)							
+  gemm_neon.go:556	0x149ff8		eb00015f		CMP R0, R10							
+  gemm_neon.go:556	0x149ffc		54000fe8		BHI 127(PC)							
+  gemm_neon.go:556	0x14a000		cb0a0120		SUB R10, R9, R0							
+  gemm_neon.go:556	0x14a004		8b0a08e1		ADD R10<<2, R7, R1						
+  gemm_neon.go:557	0x14a008		f100101f		CMP $4, R0							
+  gemm_neon.go:557	0x14a00c		54000f43		BCC 122(PC)							
+  gemm_neon.go:557	0x14a010		3dc00020		FMOVQ (R1), F0							
+  gemm_neon.go:557	0x14a014		4e20d480		FADD V0.S4, V4.S4, V0.S4					
+  gemm_neon.go:557	0x14a018		3d800020		FMOVQ F0, (R1)							
+  gemm_neon.go:558	0x14a01c		f100201f		CMP $8, R0							
+  gemm_neon.go:558	0x14a020		54000e83		BCC 116(PC)							
+  gemm_neon.go:558	0x14a024		3dc00420		FMOVQ 16(R1), F0						
+  gemm_neon.go:558	0x14a028		4e20d4a0		FADD V0.S4, V5.S4, V0.S4					
+  gemm_neon.go:558	0x14a02c		3d800420		FMOVQ F0, 16(R1)						
+  gemm_neon.go:559	0x14a030		f100301f		CMP $12, R0							
+  gemm_neon.go:559	0x14a034		54000dc3		BCC 110(PC)							
+  gemm_neon.go:559	0x14a038		3dc00820		FMOVQ 32(R1), F0						
+  gemm_neon.go:559	0x14a03c		4e20d4c0		FADD V0.S4, V6.S4, V0.S4					
+  gemm_neon.go:559	0x14a040		3d800820		FMOVQ F0, 32(R1)						
+  gemm_neon.go:560	0x14a044		f100401f		CMP $16, R0							
+  gemm_neon.go:560	0x14a048		54000d03		BCC 104(PC)							
+  gemm_neon.go:560	0x14a04c		3dc00c20		FMOVQ 48(R1), F0						
+  gemm_neon.go:560	0x14a050		4e20d4e0		FADD V0.S4, V7.S4, V0.S4					
+  gemm_neon.go:560	0x14a054		3d800c20		FMOVQ F0, 48(R1)						
+  gemm_neon.go:561	0x14a058		8b0a0140		ADD R10, R10, R0						
+  gemm_neon.go:561	0x14a05c		91004000		ADD $16, R0, R0							
+  gemm_neon.go:561	0x14a060		eb00013f		CMP R0, R9							
+  gemm_neon.go:561	0x14a064		54000c03		BCC 96(PC)							
+  gemm_neon.go:561	0x14a068		cb0a0520		SUB R10<<1, R9, R0						
+  gemm_neon.go:561	0x14a06c		8b0a0ce1		ADD R10<<3, R7, R1						
+  gemm_neon.go:562	0x14a070		f100101f		CMP $4, R0							
+  gemm_neon.go:562	0x14a074		54000b63		BCC 91(PC)							
+  gemm_neon.go:562	0x14a078		3dc00020		FMOVQ (R1), F0							
+  gemm_neon.go:562	0x14a07c		4e20d500		FADD V0.S4, V8.S4, V0.S4					
+  gemm_neon.go:562	0x14a080		3d800020		FMOVQ F0, (R1)							
+  gemm_neon.go:563	0x14a084		f100201f		CMP $8, R0							
+  gemm_neon.go:563	0x14a088		54000aa3		BCC 85(PC)							
+  gemm_neon.go:563	0x14a08c		3dc00420		FMOVQ 16(R1), F0						
+  gemm_neon.go:563	0x14a090		4e20d520		FADD V0.S4, V9.S4, V0.S4					
+  gemm_neon.go:563	0x14a094		3d800420		FMOVQ F0, 16(R1)						
+  gemm_neon.go:564	0x14a098		f100301f		CMP $12, R0							
+  gemm_neon.go:564	0x14a09c		540009e3		BCC 79(PC)							
+  gemm_neon.go:564	0x14a0a0		3dc00820		FMOVQ 32(R1), F0						
+  gemm_neon.go:564	0x14a0a4		4e20d540		FADD V0.S4, V10.S4, V0.S4					
+  gemm_neon.go:564	0x14a0a8		3d800820		FMOVQ F0, 32(R1)						
+  gemm_neon.go:565	0x14a0ac		f100401f		CMP $16, R0							
+  gemm_neon.go:565	0x14a0b0		54000923		BCC 73(PC)							
+  gemm_neon.go:565	0x14a0b4		3dc00c20		FMOVQ 48(R1), F0						
+  gemm_neon.go:565	0x14a0b8		4e20d560		FADD V0.S4, V11.S4, V0.S4					
+  gemm_neon.go:565	0x14a0bc		3d800c20		FMOVQ F0, 48(R1)						
+  gemm_neon.go:566	0x14a0c0		8b0a0540		ADD R10<<1, R10, R0						
+  gemm_neon.go:566	0x14a0c4		91004001		ADD $16, R0, R1							
+  gemm_neon.go:566	0x14a0c8		eb01013f		CMP R1, R9							
+  gemm_neon.go:566	0x14a0cc		54000823		BCC 65(PC)							
+  gemm_neon.go:556	0x14a0d0		d37ef541		LSL $2, R10, R1							
+  gemm_neon.go:566	0x14a0d4		cb000120		SUB R0, R9, R0							
+  gemm_neon.go:566	0x14a0d8		8b010422		ADD R1<<1, R1, R2						
+  gemm_neon.go:566	0x14a0dc		8b0200e2		ADD R2, R7, R2							
+  gemm_neon.go:567	0x14a0e0		f100101f		CMP $4, R0							
+  gemm_neon.go:567	0x14a0e4		54000743		BCC 58(PC)							
+  gemm_neon.go:567	0x14a0e8		3dc00040		FMOVQ (R2), F0							
+  gemm_neon.go:567	0x14a0ec		4e20d580		FADD V0.S4, V12.S4, V0.S4					
+  gemm_neon.go:567	0x14a0f0		3d800040		FMOVQ F0, (R2)							
+  gemm_neon.go:568	0x14a0f4		f100201f		CMP $8, R0							
+  gemm_neon.go:568	0x14a0f8		54000683		BCC 52(PC)							
+  gemm_neon.go:568	0x14a0fc		3dc00440		FMOVQ 16(R2), F0						
+  gemm_neon.go:568	0x14a100		4e20d5a0		FADD V0.S4, V13.S4, V0.S4					
+  gemm_neon.go:568	0x14a104		3d800440		FMOVQ F0, 16(R2)						
+  gemm_neon.go:569	0x14a108		f100301f		CMP $12, R0							
+  gemm_neon.go:569	0x14a10c		540005c3		BCC 46(PC)							
+  gemm_neon.go:569	0x14a110		3dc00840		FMOVQ 32(R2), F0						
+  gemm_neon.go:569	0x14a114		4e20d5c0		FADD V0.S4, V14.S4, V0.S4					
+  gemm_neon.go:569	0x14a118		3d800840		FMOVQ F0, 32(R2)						
+  gemm_neon.go:570	0x14a11c		f100401f		CMP $16, R0							
+  gemm_neon.go:570	0x14a120		54000503		BCC 40(PC)							
+  gemm_neon.go:570	0x14a124		3dc00c40		FMOVQ 48(R2), F0						
+  gemm_neon.go:570	0x14a128		4e20d5e0		FADD V0.S4, V15.S4, V0.S4					
+  gemm_neon.go:570	0x14a12c		3d800c40		FMOVQ F0, 48(R2)						
+  gemm_neon.go:571	0x14a130		91004020		ADD $16, R1, R0							
+  gemm_neon.go:571	0x14a134		eb00013f		CMP R0, R9							
+  gemm_neon.go:571	0x14a138		54000423		BCC 33(PC)							
+  gemm_neon.go:571	0x14a13c		eb0a081f		CMP R10<<2, R0							
+  gemm_neon.go:571	0x14a140		540003c3		BCC 30(PC)							
+  gemm_neon.go:571	0x14a144		cb0a0920		SUB R10<<2, R9, R0						
+  gemm_neon.go:571	0x14a148		8b0a10e1		ADD R10<<4, R7, R1						
+  gemm_neon.go:572	0x14a14c		f100101f		CMP $4, R0							
+  gemm_neon.go:572	0x14a150		54000323		BCC 25(PC)							
+  gemm_neon.go:572	0x14a154		3dc00020		FMOVQ (R1), F0							
+  gemm_neon.go:572	0x14a158		4e20d600		FADD V0.S4, V16.S4, V0.S4					
+  gemm_neon.go:572	0x14a15c		3d800020		FMOVQ F0, (R1)							
+  gemm_neon.go:573	0x14a160		f100201f		CMP $8, R0							
+  gemm_neon.go:573	0x14a164		54000263		BCC 19(PC)							
+  gemm_neon.go:573	0x14a168		3dc00420		FMOVQ 16(R1), F0						
+  gemm_neon.go:573	0x14a16c		4e20d620		FADD V0.S4, V17.S4, V0.S4					
+  gemm_neon.go:573	0x14a170		3d800420		FMOVQ F0, 16(R1)						
+  gemm_neon.go:574	0x14a174		f100301f		CMP $12, R0							
+  gemm_neon.go:574	0x14a178		540001a3		BCC 13(PC)							
+  gemm_neon.go:574	0x14a17c		3dc00820		FMOVQ 32(R1), F0						
+  gemm_neon.go:574	0x14a180		4e20d640		FADD V0.S4, V18.S4, V0.S4					
+  gemm_neon.go:574	0x14a184		3d800820		FMOVQ F0, 32(R1)						
+  gemm_neon.go:575	0x14a188		f100401f		CMP $16, R0							
+  gemm_neon.go:575	0x14a18c		540000e3		BCC 7(PC)							
+  gemm_neon.go:575	0x14a190		3dc00c20		FMOVQ 48(R1), F0						
+  gemm_neon.go:575	0x14a194		4e20d660		FADD V0.S4, V19.S4, V0.S4					
+  gemm_neon.go:575	0x14a198		3d800c20		FMOVQ F0, 48(R1)						
+  gemm_neon.go:576	0x14a19c		f85f83fd		MOVD -8(RSP), R29						
+  gemm_neon.go:576	0x14a1a0		f84107fe		MOVD.P 16(RSP), R30						
+  gemm_neon.go:576	0x14a1a4		d65f03c0		RET								
+  gemm_neon.go:575	0x14a1a8		97fd3bca		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:574	0x14a1ac		97fd3bc9		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:573	0x14a1b0		97fd3bc8		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:572	0x14a1b4		97fd3bc7		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:571	0x14a1b8		97fd3bc6		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:571	0x14a1bc		97fd3bc5		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:570	0x14a1c0		97fd3bc4		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:569	0x14a1c4		97fd3bc3		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:568	0x14a1c8		97fd3bc2		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:567	0x14a1cc		97fd3bc1		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:566	0x14a1d0		97fd3bc0		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:565	0x14a1d4		97fd3bbf		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:564	0x14a1d8		97fd3bbe		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:563	0x14a1dc		97fd3bbd		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:562	0x14a1e0		97fd3bbc		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:561	0x14a1e4		97fd3bbb		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:560	0x14a1e8		97fd3bba		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:559	0x14a1ec		97fd3bb9		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:558	0x14a1f0		97fd3bb8		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:557	0x14a1f4		97fd3bb7		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:556	0x14a1f8		97fd3bb6		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:556	0x14a1fc		97fd3bb5		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:551	0x14a200		97fd3bb4		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:445	0x14a204		97fd3bb3		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:444	0x14a208		97fd3bb2		CALL runtime.panicBounds(SB)					
+  gemm_neon.go:444	0x14a20c		d503201f		NOOP								
+  gemm_neon.go:437	0x14a210		a90087e0		STP (R0, R1), 8(RSP)						
+  gemm_neon.go:437	0x14a214		a9018fe2		STP (R2, R3), 24(RSP)						
+  gemm_neon.go:437	0x14a218		a90297e4		STP (R4, R5), 40(RSP)						
+  gemm_neon.go:437	0x14a21c		a9039fe6		STP (R6, R7), 56(RSP)						
+  gemm_neon.go:437	0x14a220		a904a7e8		STP (R8, R9), 72(RSP)						
+  gemm_neon.go:437	0x14a224		f9002fea		MOVD R10, 88(RSP)						
+  gemm_neon.go:437	0x14a228		aa1e03e3		MOVD R30, R3							
+  gemm_neon.go:437	0x14a22c		97fd3371		CALL runtime.morestack_noctxt.abi0(SB)				
+  gemm_neon.go:437	0x14a230		a94087e0		LDP 8(RSP), (R0, R1)						
+  gemm_neon.go:437	0x14a234		a9418fe2		LDP 24(RSP), (R2, R3)						
+  gemm_neon.go:437	0x14a238		a94297e4		LDP 40(RSP), (R4, R5)						
+  gemm_neon.go:437	0x14a23c		a9439fe6		LDP 56(RSP), (R6, R7)						
+  gemm_neon.go:437	0x14a240		a944a7e8		LDP 72(RSP), (R8, R9)						
+  gemm_neon.go:437	0x14a244		f9402fea		MOVD 88(RSP), R10						
+  gemm_neon.go:437	0x14a248		17fffe0e		JMP github.com/scttfrdmn/keel/internal/vec.KernelPB5x16(SB)	
+  gemm_neon.go:437	0x14a24c		00000000		?								

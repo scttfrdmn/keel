@@ -2897,3 +2897,28 @@ go version go1.27.3 darwin/arm64
 **What changed in the tree.** The three AVX-512 kernels call `archsimd.ClearAVXUpperBits()`
 once on the way out, and `tools/shapegen` emits that line. The Level-1 routines do not: there
 it measured 3–7% slower on short calls and gained nothing at large n (#188).
+
+## T31 (#210) — go1.27.4 moves arm64 Sscal's identical loop across a 64-byte boundary, and it runs 20–43% slower
+
+The keel tree, `neonScal`'s instructions and the host are all the same between the two builds;
+only the patch toolchain differs. Under go1.27.4 the function's entry moves 0x50 bytes, and its
+12-instruction loop goes from fitting inside one 64-byte block to straddling two. On pollux's X925,
+Sscal drops from 12.93 to 10.35 GFLOP/s, even L2-resident. On the judged Gravitons it is 9.4 → 5.37.
+
+```
+$ for v in go1.27.3 go1.27.4; do GOTOOLCHAIN=$v GOOS=linux GOARCH=arm64 GOEXPERIMENT=simd go test -c -o bench-$v.test ./bench/; done
+$ for v in go1.27.3 go1.27.4; do GOTOOLCHAIN=$v go tool objdump -s 'l1\.neonScal$' bench-$v.test | awk '{$1=$2=$3=""; print}' > scal-$v.txt; done; diff scal-go1.27.3.txt scal-go1.27.4.txt && echo identical
+identical
+$ go tool nm bench-go1.27.3.test | grep 'l1.neonScal$'; go tool nm bench-go1.27.4.test | grep 'l1.neonScal$'
+  155020 T github.com/scttfrdmn/keel/internal/l1.neonScal
+  155070 T github.com/scttfrdmn/keel/internal/l1.neonScal
+# loop body: go1.27.3 0x155044-0x155070 (one 64-byte block); go1.27.4 0x155094-0x1550c0 (crosses 0x1550c0)
+# on pollux (linux/arm64, Cortex-X925, cpu 9, pueue measured slot), 3 rounds x 3 samples, arms alternating:
+$ taskset -c 9 ./bench-$v.test -test.run XXX -test.bench '^BenchmarkL1Sscal$/^n=(1048576|65536)$' -test.benchtime 1s -test.count 3
+go1.27.3 BenchmarkL1Sscal/n=1048576: 12.92-12.94 GFLOP/s   n=65536: 12.93-12.96
+go1.27.4 BenchmarkL1Sscal/n=1048576: 10.34-10.36 GFLOP/s   n=65536: 10.35-10.36
+```
+
+**What changed in the tree.** Nothing yet. This row records the surprise, and #210 holds the three
+remedies (pin the era's go1.27.3, re-baseline, or make the loop placement-robust) for a decision. The
+pollux A/B is archived in `archive/go1274-layout/`.

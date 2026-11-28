@@ -1,0 +1,65 @@
+TEXT github.com/scttfrdmn/keel/internal/l1.neonScal(SB) /Users/scttfrdmn/src/keel/internal/l1/l1_arm64.go
+  l1_arm64.go:108		0x155020		f9000be0		MOVD R0, 16(RSP)		
+  l1_arm64.go:108		0x155024		d503201f		NOOP				
+  other_gen_arm64.go:66		0x155028		4f00e401		VMOVI $0, V1.B16		
+  other_gen_arm64.go:67		0x15502c		4ea11c22		VMOV V1.B16, V2.B16		
+  other_gen_arm64.go:67		0x155030		6e040401		VMOV V0.S[0], V1.S[0]		
+  l1_arm64.go:109		0x155034		d503201f		NOOP				
+  vec_neon.go:52		0x155038		d503201f		NOOP				
+  other_gen_arm64.go:67		0x15503c		4e040420		VDUP V1.S[0], V0.S4		
+  l1_arm64.go:110		0x155040		1400000b		JMP 11(PC)			
+  slice_gen_arm64.go:106	0x155044		3dc00001		FMOVQ (R0), F1			
+  vec_neon.go:64		0x155048		6e21dc01		FMUL V1.S4, V0.S4, V1.S4	
+  l1_arm64.go:112		0x15504c		d503201f		NOOP				
+  l1_arm64.go:112		0x155050		d503201f		NOOP				
+  l1_arm64.go:112		0x155054		d503201f		NOOP				
+  vec_neon.go:40		0x155058		d503201f		NOOP				
+  vec_neon.go:46		0x15505c		d503201f		NOOP				
+  slice_gen_arm64.go:112	0x155060		3d800001		FMOVQ F1, (R0)			
+  l1_arm64.go:113		0x155064		91004000		ADD $16, R0, R0			
+  l1_arm64.go:113		0x155068		d1001021		SUB $4, R1, R1			
+  l1_arm64.go:110		0x15506c		f100103f		CMP $4, R1			
+  l1_arm64.go:110		0x155070		54fffeac		BGT -11(PC)			
+  l1_arm64.go:115		0x155074		54000420		BEQ 33(PC)			
+  l1_arm64.go:120		0x155078		b40003e1		CBZ R1, 31(PC)			
+  l1_arm64.go:121		0x15507c		d503201f		NOOP				
+  vec_neon.go:43		0x155080		d503201f		NOOP				
+  slicepart_arm64.go:151	0x155084		f100083f		CMP $2, R1			
+  slicepart_arm64.go:151	0x155088		5400016b		BLT 11(PC)			
+  slicepart_arm64.go:152	0x15508c		fd400001		FMOVD (R0), F1			
+  slicepart_arm64.go:152	0x155090		6e080422		VMOV V1.D[0], V2.D[0]		
+  slicepart_arm64.go:153	0x155094		f1000c3f		CMP $3, R1			
+  slicepart_arm64.go:153	0x155098		540000a1		BNE 5(PC)			
+  slicepart_arm64.go:154	0x15509c		bd400801		FMOVS 8(R0), F1			
+  slicepart_arm64.go:154	0x1550a0		6e140422		VMOV V1.S[0], V2.S[2]		
+  slicepart_arm64.go:151	0x1550a4		f100083f		CMP $2, R1			
+  slicepart_arm64.go:154	0x1550a8		14000005		JMP 5(PC)			
+  slicepart_arm64.go:151	0x1550ac		f100083f		CMP $2, R1			
+  slicepart_arm64.go:153	0x1550b0		14000003		JMP 3(PC)			
+  slicepart_arm64.go:157	0x1550b4		bd400001		FMOVS (R0), F1			
+  slicepart_arm64.go:157	0x1550b8		6e040422		VMOV V1.S[0], V2.S[0]		
+  l1_arm64.go:121		0x1550bc		d503201f		NOOP				
+  l1_arm64.go:121		0x1550c0		d503201f		NOOP				
+  vec_neon.go:64		0x1550c4		6e20dc40		FMUL V0.S4, V2.S4, V0.S4	
+  vec_neon.go:49		0x1550c8		d503201f		NOOP				
+  slicepart_arm64.go:174	0x1550cc		5400010b		BLT 8(PC)			
+  slicepart_arm64.go:175	0x1550d0		5e080401		VMOV V0.D[0], V1		
+  slicepart_arm64.go:175	0x1550d4		fd000001		FMOVD F1, (R0)			
+  slicepart_arm64.go:176	0x1550d8		f1000c3f		CMP $3, R1			
+  slicepart_arm64.go:176	0x1550dc		540000c1		BNE 6(PC)			
+  slicepart_arm64.go:177	0x1550e0		5e140400		VMOV V0.S[2], V0		
+  slicepart_arm64.go:177	0x1550e4		bd000800		FMOVS F0, 8(R0)			
+  slicepart_arm64.go:177	0x1550e8		14000003		JMP 3(PC)			
+  slicepart_arm64.go:180	0x1550ec		5e040400		VMOV V0.S[0], V0		
+  slicepart_arm64.go:180	0x1550f0		bd000000		FMOVS F0, (R0)			
+  l1_arm64.go:123		0x1550f4		d65f03c0		RET				
+  slice_gen_arm64.go:106	0x1550f8		3dc00001		FMOVQ (R0), F1			
+  vec_neon.go:64		0x1550fc		6e21dc00		FMUL V1.S4, V0.S4, V0.S4	
+  l1_arm64.go:117		0x155100		d503201f		NOOP				
+  l1_arm64.go:117		0x155104		d503201f		NOOP				
+  l1_arm64.go:117		0x155108		d503201f		NOOP				
+  vec_neon.go:40		0x15510c		d503201f		NOOP				
+  vec_neon.go:46		0x155110		d503201f		NOOP				
+  slice_gen_arm64.go:112	0x155114		3d800000		FMOVQ F0, (R0)			
+  l1_arm64.go:118		0x155118		d65f03c0		RET				
+  l1_arm64.go:118		0x15511c		00000000		?				

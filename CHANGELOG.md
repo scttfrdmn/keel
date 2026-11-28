@@ -19,7 +19,10 @@ While the major version is 0, minor versions may contain breaking changes.
   - **Why:** at the old MB, the diagonal solves were only 2.5–12.5% of the time (`archive/trsm-mb-judged/`). The
     cost was the rank updates' blocking, and MB=128 was faster than 64 in all 24 side × thread × host cells.
   - **Scope:** Trmm gets its own `trmmMB`, held at 64 and unmeasured. float64 is held at 64 by an f64gen override.
-  - **README:** the Strsm rows move, and are re-derived by judged pairs.
+  - **README:** the amd64 Strsm rows are re-derived by a judged pair (`archive/p5-trsm-mb/`, `736f05c`).
+    - Skylake-SP 8T 267.9 → 332.9, Zen 5 829 → 893.5, Zen 4 488.6 → 536.8.
+    - Skylake-SP's Strsm baseline is re-landed at 21.35.
+    - The arm64 Strsm rows are not yet re-derived. Their pairs were refuted by a go1.27.4 code-placement regression (#210).
 - **`gonumblas/v0.1.1` requires keel `v0.4.0`**, so a Gonum user who depends only on gonumblas gets v0.4.0's faster parallel
   GEMM. Its tests pass on both the simd and stock toolchains against the published module.
 

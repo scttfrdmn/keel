@@ -43,3 +43,38 @@ Strsm delta, ±3%:
 - superseded and canonical rows in `readme-archives.tsv`;
 - `readme-numbers.sh` over the new logs;
 - the moved Strsm share baselines re-landed.
+
+## Result (`736f05c`, `judged-{amd64,arm64,c9g}-r{1,2}-736f05c.log`): REFUTED, by the toolchain, not by MB
+
+Six runs on three fleets, each verified down by a readable inventory. Built with **go1.27.4**, where
+every earlier judged run used go1.27.3. That difference turned out to be the story.
+
+**Strsm, the subject: 23 of 24 readings in band.**
+
+| host | 1T r1 / r2 | band | 8T r1 / r2 | band |
+|---|---|---|---|---|
+| Skylake-SP | 47.3 / 47.6 | 45.9–48.7 ✓ | 332.4 / **340.3** | 317–337 (r2 ✗, +3.3) |
+| Zen 5 | 136.1 / 136.6 | 136–145 ✓ | 880 / 897 | 879–933 ✓ |
+| Zen 4 | 84.4 / 84.5 | 81.3–86.3 ✓ | 536.5 / 536.8 | 511–543 ✓ |
+| V1 | 45.0 / 45.0 | 43.9–46.6 ✓ | 302.9 / 303.2 | 295–313 ✓ |
+| V2 | 50.6 / 50.8 | 49.0–52.0 ✓ | 342.0 / 342.0 | 331–351 ✓ |
+| V3 | 61.6 / 62.0 | 60.2–63.9 ✓ | 414.6 / 414.9 | 394–418 ✓ |
+
+**Criterion 9** failed on Skylake-SP 1T and 8T, Zen 5 1T and Zen 4 1T, the four required rows, in
+both runs. The Zen 8T rows passed through their noise, as allowed. **V3 8T also failed:** +5.4%,
+just past README_TOL, against a predicted pass.
+
+**The two refuting clauses fired on arm64 only, and both trace to go1.27.4's code placement** (#210,
+T31, `archive/go1274-layout/`):
+- **`rate/Sscal/n=1048576` regressed on V1, V2 and V3,** about 43%, in both runs: V2 5.37 against a
+  baseline of 9.39. `neonScal`'s instructions are byte-identical under both toolchains. Its loop
+  moved from inside one 64-byte block to across two. A same-host A/B on pollux reproduces it: 12.93
+  against 10.35 GFLOP/s.
+- **V1's gate-p3 is RED:** its 5x16-pb kernel share is 83.6% against a bar of 83.7% (baseline
+  86.25%). `KernelPB5x16` moved too, identical instructions at entry offset 0 → 16 mod 64. That is a
+  plausible cause, not separately attributed.
+
+**Landing.** The **amd64 pair is clean:** gate-p4 and gate-p3 GREEN in both runs, with the only FAILs
+the predicted Strsm criterion-9 rows. Its Strsm rows land now. **The arm64 pairs do not:** a sub-gate
+RED and an out-of-subject FAIL make them unfit as README sources. They wait on #210's decision about
+which toolchain the arm64 rows describe.

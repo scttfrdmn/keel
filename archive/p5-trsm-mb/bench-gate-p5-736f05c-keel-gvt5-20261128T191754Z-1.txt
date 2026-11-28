@@ -1,0 +1,533 @@
+keel-pin: mask=0,1,2,3,4,5,6,7 width=8 doms=0,0,0,0,0,0,0,0 nodedoms=1
+keel-bench-cpu: unknown (no model name in /proc/cpuinfo)
+keel-bench-cores: 8 logical
+keel-bench-governor: unknown (no cpufreq)
+keel-bench-clock-mhz: unknown (no cpu MHz field)
+keel-bench-platform: linux/arm64
+keel-bench-toolchain: go1.27.4-X:simd
+keel-bench-backend: neon (available: neon scalar)
+keel-bench-peak-method: measured on this host by BenchmarkPeak (register-only FMA saturation); the formula below is a cross-check, not the denominator (issue #11)
+keel-bench-peak-formula: neon: unavailable (no cpuinfo_max_freq)
+keel-bench-peak-formula: scalar: unavailable (no cpuinfo_max_freq)
+keel-bench-gomaxprocs: 8
+keel-bench-kern: 5x16-pb/neon (available: 8x8/neon 4x16/neon 3x24/neon 5x16-pb/neon 7x12-pb/neon 8x8/scalar 4x16/scalar 3x24/scalar 5x16-pb/scalar 7x12-pb/scalar)
+keel-bench-kern-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern-audit: 8x8/neon=5.750 4x16/neon=5.000 3x24/neon=4.111 5x16-pb/neon=1.556 7x12-pb/neon=1.571
+keel-bench-kern64: 5x8-pb/neon (available: 8x4/neon 4x8/neon 3x12/neon 5x8-pb/neon 7x6-pb/neon 8x4/scalar 4x8/scalar 3x12/scalar 5x8-pb/scalar 7x6-pb/scalar)
+keel-bench-kern64-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern64-audit: 8x4/neon=5.875 4x8/neon=5.000 3x12/neon=4.111 5x8-pb/neon=1.556 7x6-pb/neon=1.571
+keel-bench-openblas: not available (no cgo reference harness built; rebuild with -tags openblas on a host that has OpenBLAS)
+goos: linux
+goarch: arm64
+pkg: github.com/scttfrdmn/keel/bench
+BenchmarkL1Sdot/n=256-8         	50596263	        23.57 ns/op	86895.20 MB/s	        21.72 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51049729	        23.55 ns/op	86963.92 MB/s	        21.74 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51015945	        23.54 ns/op	86995.99 MB/s	        21.75 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51031474	        23.53 ns/op	87050.57 MB/s	        21.76 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51058516	        23.53 ns/op	87053.33 MB/s	        21.76 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	50838558	        23.52 ns/op	87092.31 MB/s	        21.77 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	50804256	        23.57 ns/op	86894.94 MB/s	        21.72 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51011001	        23.53 ns/op	87036.38 MB/s	        21.76 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	51098680	        23.53 ns/op	87042.14 MB/s	        21.76 GFLOP/s
+BenchmarkL1Sdot/n=256-8         	50713084	        23.54 ns/op	87005.54 MB/s	        21.75 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3798150	       316.0 ns/op	103698.79 MB/s	        25.92 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3796975	       316.3 ns/op	103584.87 MB/s	        25.90 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3796448	       316.1 ns/op	103674.42 MB/s	        25.92 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3798700	       316.2 ns/op	103637.70 MB/s	        25.91 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3794382	       316.3 ns/op	103601.42 MB/s	        25.90 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3796884	       316.0 ns/op	103686.41 MB/s	        25.92 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3796646	       316.0 ns/op	103702.45 MB/s	        25.93 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3797584	       316.0 ns/op	103699.97 MB/s	        25.92 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3796179	       316.0 ns/op	103700.43 MB/s	        25.93 GFLOP/s
+BenchmarkL1Sdot/n=4096-8        	 3797350	       316.0 ns/op	103683.27 MB/s	        25.92 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230690	      5199 ns/op	100846.75 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230712	      5199 ns/op	100837.28 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230619	      5209 ns/op	100659.10 MB/s	        25.16 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230774	      5201 ns/op	100798.72 MB/s	        25.20 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230728	      5199 ns/op	100848.99 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230710	      5199 ns/op	100850.44 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230884	      5199 ns/op	100836.40 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230734	      5199 ns/op	100836.35 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230422	      5206 ns/op	100705.46 MB/s	        25.18 GFLOP/s
+BenchmarkL1Sdot/n=65536-8       	  230607	      5199 ns/op	100835.10 MB/s	        25.21 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8071	    149072 ns/op	56272.35 MB/s	        14.07 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8131	    148216 ns/op	56597.34 MB/s	        14.15 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8144	    149047 ns/op	56281.51 MB/s	        14.07 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8106	    147809 ns/op	56753.10 MB/s	        14.19 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8115	    148191 ns/op	56606.87 MB/s	        14.15 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8169	    149044 ns/op	56282.77 MB/s	        14.07 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8212	    148218 ns/op	56596.45 MB/s	        14.15 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8056	    149218 ns/op	56217.27 MB/s	        14.05 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8156	    149115 ns/op	56255.85 MB/s	        14.06 GFLOP/s
+BenchmarkL1Sdot/n=1048576-8     	    8050	    149085 ns/op	56267.23 MB/s	        14.07 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28077253	        42.81 ns/op	71756.82 MB/s	        11.96 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28138038	        42.64 ns/op	72039.62 MB/s	        12.01 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28135304	        42.64 ns/op	72041.71 MB/s	        12.01 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	25925821	        42.64 ns/op	72051.06 MB/s	        12.01 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28146782	        49.87 ns/op	61601.04 MB/s	        10.27 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28148226	        43.10 ns/op	71278.72 MB/s	        11.88 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28128744	        50.88 ns/op	60377.59 MB/s	        10.06 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	26338502	        49.21 ns/op	62432.32 MB/s	        10.41 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28143038	        46.06 ns/op	66692.65 MB/s	        11.12 GFLOP/s
+BenchmarkL1Saxpy/n=256-8        	28138623	        42.76 ns/op	71840.69 MB/s	        11.97 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1884656	       634.3 ns/op	77492.62 MB/s	        12.92 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1862245	       635.1 ns/op	77394.23 MB/s	        12.90 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1890244	       634.3 ns/op	77491.73 MB/s	        12.92 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892283	       634.1 ns/op	77511.33 MB/s	        12.92 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892181	       640.6 ns/op	76728.80 MB/s	        12.79 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892079	       635.7 ns/op	77324.61 MB/s	        12.89 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892274	       637.9 ns/op	77057.03 MB/s	        12.84 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1881933	       637.9 ns/op	77051.77 MB/s	        12.84 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892140	       634.4 ns/op	77480.24 MB/s	        12.91 GFLOP/s
+BenchmarkL1Saxpy/n=4096-8       	 1892150	       634.1 ns/op	77512.86 MB/s	        12.92 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119955	     10000 ns/op	78643.78 MB/s	        13.11 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  104936	     11887 ns/op	66157.28 MB/s	        11.03 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119967	     10008 ns/op	78580.49 MB/s	        13.10 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  105967	     10876 ns/op	72311.42 MB/s	        12.05 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119790	     10013 ns/op	78540.64 MB/s	        13.09 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119806	     10012 ns/op	78546.37 MB/s	        13.09 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119918	     10002 ns/op	78631.36 MB/s	        13.11 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119295	     10308 ns/op	76291.58 MB/s	        12.72 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  103849	     10000 ns/op	78641.19 MB/s	        13.11 GFLOP/s
+BenchmarkL1Saxpy/n=65536-8      	  119863	     11752 ns/op	66918.03 MB/s	        11.15 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6444	    183285 ns/op	68652.06 MB/s	        11.44 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6475	    184768 ns/op	68100.98 MB/s	        11.35 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6496	    183531 ns/op	68560.17 MB/s	        11.43 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6511	    183365 ns/op	68622.39 MB/s	        11.44 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6460	    183195 ns/op	68685.72 MB/s	        11.45 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6504	    184359 ns/op	68252.27 MB/s	        11.38 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6500	    183290 ns/op	68650.13 MB/s	        11.44 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6493	    183254 ns/op	68663.70 MB/s	        11.44 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6513	    183155 ns/op	68700.91 MB/s	        11.45 GFLOP/s
+BenchmarkL1Saxpy/n=1048576-8    	    6493	    183204 ns/op	68682.43 MB/s	        11.45 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28303839	        46.84 ns/op	43719.70 MB/s	         5.465 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	22843759	        50.36 ns/op	40667.31 MB/s	         5.083 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28348250	        42.40 ns/op	48300.60 MB/s	         6.038 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28233541	        42.37 ns/op	48338.13 MB/s	         6.042 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28245453	        42.40 ns/op	48305.43 MB/s	         6.038 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28264164	        42.39 ns/op	48309.88 MB/s	         6.039 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28334547	        43.48 ns/op	47099.85 MB/s	         5.887 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28336880	        45.82 ns/op	44700.18 MB/s	         5.588 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28248535	        42.41 ns/op	48291.70 MB/s	         6.036 GFLOP/s
+BenchmarkL1Sscal/n=256-8        	28309168	        51.18 ns/op	40012.19 MB/s	         5.002 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892414	       635.0 ns/op	51607.08 MB/s	         6.451 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892373	       634.3 ns/op	51659.94 MB/s	         6.457 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892078	       634.2 ns/op	51669.07 MB/s	         6.459 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1891854	       634.2 ns/op	51668.74 MB/s	         6.459 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892406	       634.1 ns/op	51673.68 MB/s	         6.459 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1868371	       634.2 ns/op	51670.03 MB/s	         6.459 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892181	       634.1 ns/op	51679.48 MB/s	         6.460 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892300	       634.2 ns/op	51667.12 MB/s	         6.458 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892575	       634.2 ns/op	51666.19 MB/s	         6.458 GFLOP/s
+BenchmarkL1Sscal/n=4096-8       	 1892583	       634.0 ns/op	51687.84 MB/s	         6.461 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  120031	      9995 ns/op	52456.54 MB/s	         6.557 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  120009	      9995 ns/op	52452.80 MB/s	         6.557 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  101634	     11509 ns/op	45556.37 MB/s	         5.695 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  119884	      9994 ns/op	52460.30 MB/s	         6.558 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  103543	     10005 ns/op	52401.30 MB/s	         6.550 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  120024	      9995 ns/op	52452.43 MB/s	         6.557 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  119985	      9995 ns/op	52452.66 MB/s	         6.557 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  119863	      9994 ns/op	52459.53 MB/s	         6.557 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  119874	     11214 ns/op	46750.93 MB/s	         5.844 GFLOP/s
+BenchmarkL1Sscal/n=65536-8      	  120040	      9997 ns/op	52444.33 MB/s	         6.556 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7432	    160614 ns/op	52228.23 MB/s	         6.529 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7431	    160703 ns/op	52199.60 MB/s	         6.525 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7423	    160756 ns/op	52182.12 MB/s	         6.523 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7434	    160625 ns/op	52224.77 MB/s	         6.528 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7420	    160700 ns/op	52200.35 MB/s	         6.525 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7455	    162114 ns/op	51744.97 MB/s	         6.468 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7420	    162994 ns/op	51465.70 MB/s	         6.433 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7348	    163348 ns/op	51354.24 MB/s	         6.419 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7320	    160621 ns/op	52226.07 MB/s	         6.528 GFLOP/s
+BenchmarkL1Sscal/n=1048576-8    	    7440	    160720 ns/op	52193.91 MB/s	         6.524 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	56073759	        21.03 ns/op	48684.70 MB/s	        12.17 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	56749807	        21.77 ns/op	47044.29 MB/s	        11.76 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	58041361	        20.80 ns/op	49228.74 MB/s	        12.31 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	56790181	        20.96 ns/op	48865.93 MB/s	        12.22 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	58010601	        21.89 ns/op	46770.15 MB/s	        11.69 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	57491132	        20.80 ns/op	49219.73 MB/s	        12.30 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	57527370	        21.16 ns/op	48396.53 MB/s	        12.10 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	53394138	        20.78 ns/op	49284.48 MB/s	        12.32 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	53245023	        21.78 ns/op	47013.43 MB/s	        11.75 GFLOP/s
+BenchmarkL1Sasum/n=256-8        	57994359	        20.78 ns/op	49288.25 MB/s	        12.32 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4475415	       289.1 ns/op	56677.12 MB/s	        14.17 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4483015	       268.3 ns/op	61065.25 MB/s	        15.27 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4465444	       268.4 ns/op	61034.16 MB/s	        15.26 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4481524	       268.8 ns/op	60951.35 MB/s	        15.24 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4482355	       268.1 ns/op	61109.48 MB/s	        15.28 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4478570	       267.9 ns/op	61154.94 MB/s	        15.29 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4499301	       270.0 ns/op	60688.12 MB/s	        15.17 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4479608	       267.8 ns/op	61175.68 MB/s	        15.29 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4480782	       268.0 ns/op	61132.88 MB/s	        15.28 GFLOP/s
+BenchmarkL1Sasum/n=4096-8       	 4316490	       270.4 ns/op	60591.87 MB/s	        15.15 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  274902	      4761 ns/op	55062.20 MB/s	        13.77 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  277509	      4321 ns/op	60666.78 MB/s	        15.17 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  251966	      4318 ns/op	60703.20 MB/s	        15.18 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  252156	      4321 ns/op	60672.63 MB/s	        15.17 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  252057	      4325 ns/op	60605.76 MB/s	        15.15 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  275788	      4318 ns/op	60709.99 MB/s	        15.18 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  279080	      4326 ns/op	60592.82 MB/s	        15.15 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  251863	      4325 ns/op	60613.47 MB/s	        15.15 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  276838	      4320 ns/op	60675.14 MB/s	        15.17 GFLOP/s
+BenchmarkL1Sasum/n=65536-8      	  277526	      4321 ns/op	60664.63 MB/s	        15.17 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16933	     70713 ns/op	59314.59 MB/s	        14.83 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16824	     70290 ns/op	59671.22 MB/s	        14.92 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16998	     69994 ns/op	59923.89 MB/s	        14.98 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   17050	     71028 ns/op	59051.52 MB/s	        14.76 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16801	     70680 ns/op	59341.76 MB/s	        14.84 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   17054	     71246 ns/op	58871.00 MB/s	        14.72 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   17025	     70518 ns/op	59478.32 MB/s	        14.87 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16814	     71223 ns/op	58889.91 MB/s	        14.72 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   16791	     70269 ns/op	59689.10 MB/s	        14.92 GFLOP/s
+BenchmarkL1Sasum/n=1048576-8    	   17060	     71443 ns/op	58708.60 MB/s	        14.68 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56746633	        21.12 ns/op	48481.06 MB/s	        24.24 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56805141	        21.19 ns/op	48335.11 MB/s	        24.17 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56665164	        21.15 ns/op	48421.01 MB/s	        24.21 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56687499	        21.18 ns/op	48340.51 MB/s	        24.17 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56777611	        21.17 ns/op	48380.49 MB/s	        24.19 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56774140	        21.15 ns/op	48425.32 MB/s	        24.21 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56760864	        21.13 ns/op	48463.13 MB/s	        24.23 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56830006	        21.11 ns/op	48501.46 MB/s	        24.25 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56760139	        21.12 ns/op	48488.10 MB/s	        24.24 GFLOP/s
+BenchmarkL1Snrm2/n=256-8        	56714408	        21.15 ns/op	48407.90 MB/s	        24.20 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5944750	       201.8 ns/op	81199.62 MB/s	        40.60 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5934735	       201.5 ns/op	81304.90 MB/s	        40.65 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5950279	       201.9 ns/op	81167.83 MB/s	        40.58 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5945731	       201.9 ns/op	81158.18 MB/s	        40.58 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5943956	       202.1 ns/op	81056.71 MB/s	        40.53 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5943616	       202.2 ns/op	81028.46 MB/s	        40.51 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5948054	       201.7 ns/op	81241.84 MB/s	        40.62 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5940478	       201.6 ns/op	81283.23 MB/s	        40.64 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5953808	       201.6 ns/op	81277.05 MB/s	        40.64 GFLOP/s
+BenchmarkL1Snrm2/n=4096-8       	 5951468	       201.5 ns/op	81326.19 MB/s	        40.66 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382353	      3137 ns/op	83574.01 MB/s	        41.79 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382298	      3137 ns/op	83555.17 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382555	      3137 ns/op	83562.86 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382724	      3137 ns/op	83562.99 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382642	      3137 ns/op	83560.78 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382466	      3137 ns/op	83563.84 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  381762	      3137 ns/op	83578.02 MB/s	        41.79 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  382095	      3137 ns/op	83562.13 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  381998	      3137 ns/op	83566.94 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=65536-8      	  381916	      3137 ns/op	83560.67 MB/s	        41.78 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20142	     59448 ns/op	70554.51 MB/s	        35.28 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20148	     59582 ns/op	70395.18 MB/s	        35.20 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20172	     59767 ns/op	70177.11 MB/s	        35.09 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20130	     59537 ns/op	70448.73 MB/s	        35.22 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20145	     59423 ns/op	70584.31 MB/s	        35.29 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20108	     59631 ns/op	70338.17 MB/s	        35.17 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20151	     59630 ns/op	70338.29 MB/s	        35.17 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20148	     59460 ns/op	70539.71 MB/s	        35.27 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20155	     59570 ns/op	70410.04 MB/s	        35.21 GFLOP/s
+BenchmarkL1Snrm2/n=1048576-8    	   20206	     59481 ns/op	70514.46 MB/s	        35.26 GFLOP/s
+BenchmarkL1Isamax/n=256-8       	 3984592	       301.3 ns/op	3398.36 MB/s
+BenchmarkL1Isamax/n=256-8       	 3984376	       301.4 ns/op	3397.91 MB/s
+BenchmarkL1Isamax/n=256-8       	 3982498	       301.1 ns/op	3401.19 MB/s
+BenchmarkL1Isamax/n=256-8       	 3984250	       301.1 ns/op	3401.29 MB/s
+BenchmarkL1Isamax/n=256-8       	 3985755	       301.1 ns/op	3400.77 MB/s
+BenchmarkL1Isamax/n=256-8       	 3985080	       301.3 ns/op	3398.50 MB/s
+BenchmarkL1Isamax/n=256-8       	 3985648	       301.1 ns/op	3401.13 MB/s
+BenchmarkL1Isamax/n=256-8       	 3985551	       301.1 ns/op	3401.20 MB/s
+BenchmarkL1Isamax/n=256-8       	 3986472	       301.1 ns/op	3400.78 MB/s
+BenchmarkL1Isamax/n=256-8       	 3984656	       301.1 ns/op	3400.50 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240973	      4979 ns/op	3290.87 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240984	      4986 ns/op	3285.82 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240938	      4986 ns/op	3286.27 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240878	      4979 ns/op	3290.46 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240985	      4980 ns/op	3289.93 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240958	      4979 ns/op	3290.48 MB/s
+BenchmarkL1Isamax/n=4096-8      	  241003	      4979 ns/op	3290.44 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240838	      4979 ns/op	3290.37 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240925	      4979 ns/op	3290.44 MB/s
+BenchmarkL1Isamax/n=4096-8      	  240676	      4980 ns/op	3289.84 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15007	     79876 ns/op	3281.89 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15002	     79871 ns/op	3282.11 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15024	     79873 ns/op	3282.01 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15006	     79884 ns/op	3281.57 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15013	     79882 ns/op	3281.63 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15024	     79867 ns/op	3282.26 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15025	     79875 ns/op	3281.92 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15022	     79881 ns/op	3281.67 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15024	     79870 ns/op	3282.12 MB/s
+BenchmarkL1Isamax/n=65536-8     	   15024	     79872 ns/op	3282.03 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     936	   1281551 ns/op	3272.83 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     934	   1281461 ns/op	3273.06 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     934	   1281499 ns/op	3272.97 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     936	   1280460 ns/op	3275.62 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     934	   1280175 ns/op	3276.35 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     936	   1281952 ns/op	3271.81 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     937	   1281298 ns/op	3273.48 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     937	   1279661 ns/op	3277.67 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     936	   1281883 ns/op	3271.99 MB/s
+BenchmarkL1Isamax/n=1048576-8   	     934	   1279730 ns/op	3277.49 MB/s
+keel-bench-ceiling: name=Ceiling/compute/neon/threads=1 gomaxprocs=1 threads=1 kind=compute instrument=v2 width=neon flops=9437184 iters=65536
+BenchmarkCeiling/compute/neon/threads=1-8         	   13119	     91446 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13124	     91452 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13105	     91452 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13107	     91453 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13120	     91444 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13120	     91419 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13124	     91412 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13123	     91436 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13119	     91557 ns/op	       103.1 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=1-8         	   13120	     91446 ns/op	       103.2 GFLOP/s
+keel-bench-ceiling: name=Ceiling/compute/neon/threads=8 gomaxprocs=8 threads=8 kind=compute instrument=v2 width=neon flops=75497472 iters=65536
+BenchmarkCeiling/compute/neon/threads=8-8         	   13098	     91574 ns/op	       824.4 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13106	     91563 ns/op	       824.5 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13101	     91605 ns/op	       824.2 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13102	     91570 ns/op	       824.5 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13098	     91624 ns/op	       824.0 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13096	     91572 ns/op	       824.5 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13102	     91593 ns/op	       824.3 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13070	     91649 ns/op	       823.8 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13099	     91576 ns/op	       824.4 GFLOP/s
+BenchmarkCeiling/compute/neon/threads=8-8         	   13100	     91629 ns/op	       823.9 GFLOP/s
+keel-bench-ceiling: name=Ceiling/compute/scalar/threads=1 gomaxprocs=1 threads=1 kind=compute instrument=v2 width=scalar flops=1310720 iters=65536
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14960	     80329 ns/op	        16.32 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14959	     80194 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14955	     80240 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14956	     80222 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14958	     80238 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14956	     80216 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14956	     80197 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14953	     80202 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14956	     80214 ns/op	        16.34 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=1-8       	   14956	     80227 ns/op	        16.34 GFLOP/s
+keel-bench-ceiling: name=Ceiling/compute/scalar/threads=8 gomaxprocs=8 threads=8 kind=compute instrument=v2 width=scalar flops=10485760 iters=65536
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14901	     80403 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14916	     80471 ns/op	       130.3 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14926	     80444 ns/op	       130.3 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14916	     80401 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14926	     80450 ns/op	       130.3 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14919	     80433 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14919	     80420 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14913	     80431 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14920	     80435 ns/op	       130.4 GFLOP/s
+BenchmarkCeiling/compute/scalar/threads=8-8       	   14914	     80400 ns/op	       130.4 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/fo/threads=1 gomaxprocs=1 threads=1 kind=compute instrument=v2 width=fo flops=9437184 iters=65536
+BenchmarkCeiling/family/fo/threads=1-8            	   13100	     91455 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13123	     91456 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13120	     91469 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13120	     91458 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13118	     91457 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13120	     91512 ns/op	       103.1 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13119	     91441 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13119	     91451 ns/op	       103.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13120	     91568 ns/op	       103.1 GFLOP/s
+BenchmarkCeiling/family/fo/threads=1-8            	   13120	     91444 ns/op	       103.2 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/fo/threads=8 gomaxprocs=8 threads=8 kind=compute instrument=v2 width=fo flops=75497472 iters=65536
+BenchmarkCeiling/family/fo/threads=8-8            	   13102	     91558 ns/op	       824.6 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13100	     91608 ns/op	       824.1 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13106	     91587 ns/op	       824.3 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13101	     91604 ns/op	       824.2 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13095	     91567 ns/op	       824.5 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13102	     91593 ns/op	       824.3 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13098	     91575 ns/op	       824.4 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13098	     91586 ns/op	       824.3 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13105	     91583 ns/op	       824.4 GFLOP/s
+BenchmarkCeiling/family/fo/threads=8-8            	   13100	     91645 ns/op	       823.8 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/x44/threads=1 gomaxprocs=1 threads=1 kind=compute instrument=v2 width=x44 flops=8388608 iters=65536
+BenchmarkCeiling/family/x44/threads=1-8           	   14136	     85389 ns/op	        98.24 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14108	     85003 ns/op	        98.69 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14096	     85332 ns/op	        98.31 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14125	     85072 ns/op	        98.61 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14095	     85239 ns/op	        98.41 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14080	     84978 ns/op	        98.71 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14064	     84961 ns/op	        98.73 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14115	     84962 ns/op	        98.73 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14089	     85142 ns/op	        98.53 GFLOP/s
+BenchmarkCeiling/family/x44/threads=1-8           	   14112	     85078 ns/op	        98.60 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/x44/threads=8 gomaxprocs=8 threads=8 kind=compute instrument=v2 width=x44 flops=67108864 iters=65536
+BenchmarkCeiling/family/x44/threads=8-8           	   14053	     85391 ns/op	       785.9 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14054	     85340 ns/op	       786.4 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14060	     85315 ns/op	       786.6 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14016	     85366 ns/op	       786.1 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14026	     85554 ns/op	       784.4 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14050	     85474 ns/op	       785.1 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14060	     85476 ns/op	       785.1 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14042	     85355 ns/op	       786.2 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14056	     85494 ns/op	       785.0 GFLOP/s
+BenchmarkCeiling/family/x44/threads=8-8           	   14032	     85360 ns/op	       786.2 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/shared/threads=1 gomaxprocs=1 threads=1 kind=compute instrument=v2 width=shared flops=8388608 iters=65536
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111873 ns/op	        74.98 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    112195 ns/op	        74.77 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    112417 ns/op	        74.62 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111014 ns/op	        75.56 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111959 ns/op	        74.93 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111278 ns/op	        75.38 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111206 ns/op	        75.43 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    112257 ns/op	        74.73 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    113045 ns/op	        74.21 GFLOP/s
+BenchmarkCeiling/family/shared/threads=1-8        	   10000	    111391 ns/op	        75.31 GFLOP/s
+keel-bench-ceiling: name=Ceiling/family/shared/threads=8 gomaxprocs=8 threads=8 kind=compute instrument=v2 width=shared flops=67108864 iters=65536
+BenchmarkCeiling/family/shared/threads=8-8        	    9936	    112701 ns/op	       595.5 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    112974 ns/op	       594.0 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    113013 ns/op	       593.8 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	    9800	    112818 ns/op	       594.8 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    112818 ns/op	       594.8 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    112451 ns/op	       596.8 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    112864 ns/op	       594.6 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	    9829	    112810 ns/op	       594.9 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	    9882	    112842 ns/op	       594.7 GFLOP/s
+BenchmarkCeiling/family/shared/threads=8-8        	   10000	    113604 ns/op	       590.7 GFLOP/s
+keel-bench-ceiling: name=Ceiling/stream/dot/threads=1 gomaxprocs=1 threads=1 kind=stream pattern=dot bytes=805306368 elems=100663296 arrays=2 bytes_per_elem=8 per_thread_bytes=402653184 sizing="4x 96 MB LLC from cache/index3/size" rfo="none: read-only"
+BenchmarkCeiling/stream/dot/threads=1-8           	      56	  19695032 ns/op	        40.89 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      57	  20273713 ns/op	        39.72 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  20249489 ns/op	        39.77 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  19629256 ns/op	        41.03 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      58	  19465060 ns/op	        41.37 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  19629595 ns/op	        41.03 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  19627060 ns/op	        41.03 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  20714831 ns/op	        38.88 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      60	  19623929 ns/op	        41.04 GB/s
+BenchmarkCeiling/stream/dot/threads=1-8           	      61	  19458100 ns/op	        41.39 GB/s
+keel-bench-ceiling: name=Ceiling/stream/dot/threads=8 gomaxprocs=8 threads=8 kind=stream pattern=dot bytes=6442450944 elems=100663296 arrays=2 bytes_per_elem=8 per_thread_bytes=402653184 sizing="4x 96 MB LLC from cache/index3/size" rfo="none: read-only"
+BenchmarkCeiling/stream/dot/threads=8-8           	      33	  34727729 ns/op	       185.5 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  34011983 ns/op	       189.4 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33831899 ns/op	       190.4 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33869964 ns/op	       190.2 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33857241 ns/op	       190.3 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33857360 ns/op	       190.3 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33862197 ns/op	       190.3 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33854559 ns/op	       190.3 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  34656640 ns/op	       185.9 GB/s
+BenchmarkCeiling/stream/dot/threads=8-8           	      34	  33872720 ns/op	       190.2 GB/s
+keel-bench-ceiling: name=Ceiling/stream/axpy/threads=1 gomaxprocs=1 threads=1 kind=stream pattern=axpy bytes=1207959552 elems=100663296 arrays=2 bytes_per_elem=12 per_thread_bytes=402653184 sizing="4x 96 MB LLC from cache/index3/size" rfo="up to 16 B/elem with write-allocate, i.e. this figure x1.33"
+BenchmarkCeiling/stream/axpy/threads=1-8          	      56	  20630895 ns/op	        58.55 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20043258 ns/op	        60.27 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20288477 ns/op	        59.54 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20174739 ns/op	        59.88 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20287346 ns/op	        59.54 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20032383 ns/op	        60.30 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20300713 ns/op	        59.50 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20203416 ns/op	        59.79 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      56	  20284783 ns/op	        59.55 GB/s
+BenchmarkCeiling/stream/axpy/threads=1-8          	      58	  20037832 ns/op	        60.28 GB/s
+keel-bench-ceiling: name=Ceiling/stream/axpy/threads=8 gomaxprocs=8 threads=8 kind=stream pattern=axpy bytes=9663676416 elems=100663296 arrays=2 bytes_per_elem=12 per_thread_bytes=402653184 sizing="4x 96 MB LLC from cache/index3/size" rfo="up to 16 B/elem with write-allocate, i.e. this figure x1.33"
+BenchmarkCeiling/stream/axpy/threads=8-8          	      31	  35361026 ns/op	       273.3 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  36103604 ns/op	       267.7 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  35379115 ns/op	       273.1 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  35989169 ns/op	       268.5 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  35376406 ns/op	       273.2 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  36260584 ns/op	       266.5 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  35690022 ns/op	       270.8 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  36144347 ns/op	       267.4 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  35366960 ns/op	       273.2 GB/s
+BenchmarkCeiling/stream/axpy/threads=8-8          	      33	  36208873 ns/op	       266.9 GB/s
+BenchmarkPeak/neon-8                              	   13117	     91465 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13117	     91571 ns/op	       103.1 GFLOP/s
+BenchmarkPeak/neon-8                              	   13099	     91474 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13096	     91463 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13122	     91441 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13102	     91442 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13101	     91451 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/neon-8                              	   13117	     91521 ns/op	       103.1 GFLOP/s
+BenchmarkPeak/neon-8                              	   13122	     91549 ns/op	       103.1 GFLOP/s
+BenchmarkPeak/neon-8                              	   13122	     91443 ns/op	       103.2 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14952	     80312 ns/op	        16.32 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14956	     80224 ns/op	        16.34 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14966	     80199 ns/op	        16.34 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14931	     80180 ns/op	        16.35 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14964	     80298 ns/op	        16.32 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14960	     80214 ns/op	        16.34 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14962	     80310 ns/op	        16.32 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14962	     80225 ns/op	        16.34 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14936	     80199 ns/op	        16.34 GFLOP/s
+BenchmarkPeak/scalar-8                            	   14935	     80232 ns/op	        16.34 GFLOP/s
+keel-bench-threads: name=Scale/Sgemm/n=4096/threads=1 gomaxprocs=1 workers=1
+keel-bench-flops: name=Scale/Sgemm/n=4096/threads=1 flops=137438953472 formula=2*m*n*k m=4096 n=4096 k=4096
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1726987695 ns/op	        79.58 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1725761086 ns/op	        79.64 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1713029432 ns/op	        80.23 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1718706305 ns/op	        79.97 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1723219567 ns/op	        79.76 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1733381456 ns/op	        79.29 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1712110633 ns/op	        80.28 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1718480827 ns/op	        79.98 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1719033691 ns/op	        79.95 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=1-8           	       1	1719250705 ns/op	        79.94 GFLOP/s
+keel-bench-threads: name=Scale/Sgemm/n=4096/threads=8 gomaxprocs=8 workers=8
+keel-bench-flops: name=Scale/Sgemm/n=4096/threads=8 flops=137438953472 formula=2*m*n*k m=4096 n=4096 k=4096
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222380127 ns/op	       618.0 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222004245 ns/op	       619.1 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222156668 ns/op	       618.7 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222056992 ns/op	       618.9 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222253314 ns/op	       618.4 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222306360 ns/op	       618.2 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222215580 ns/op	       618.5 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222040485 ns/op	       619.0 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222190241 ns/op	       618.6 GFLOP/s
+BenchmarkScale/Sgemm/n=4096/threads=8-8           	       5	 222119605 ns/op	       618.8 GFLOP/s
+keel-bench-threads: name=Scale/Ssyrk/n=4096/threads=1 gomaxprocs=1 workers=1
+keel-bench-flops: name=Scale/Ssyrk/n=4096/threads=1 flops=68736253952 formula=k*n*(n+1) m=4096 n=4096 k=4096
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 896366862 ns/op	        76.68 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 893504658 ns/op	        76.93 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 896371997 ns/op	        76.68 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 895687592 ns/op	        76.74 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 889967245 ns/op	        77.24 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 894019148 ns/op	        76.89 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 897555485 ns/op	        76.58 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 893080468 ns/op	        76.97 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 891232052 ns/op	        77.13 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=1-8           	       2	 891156824 ns/op	        77.13 GFLOP/s
+keel-bench-threads: name=Scale/Ssyrk/n=4096/threads=8 gomaxprocs=8 workers=8
+keel-bench-flops: name=Scale/Ssyrk/n=4096/threads=8 flops=68736253952 formula=k*n*(n+1) m=4096 n=4096 k=4096
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 114546760 ns/op	       600.1 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113940035 ns/op	       603.3 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113844605 ns/op	       603.8 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113924569 ns/op	       603.3 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113989940 ns/op	       603.0 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113815277 ns/op	       603.9 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 114579452 ns/op	       599.9 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 114388296 ns/op	       600.9 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113862443 ns/op	       603.7 GFLOP/s
+BenchmarkScale/Ssyrk/n=4096/threads=8-8           	       9	 113809704 ns/op	       604.0 GFLOP/s
+keel-bench-threads: name=Scale/Ssymm/n=4096/threads=1 gomaxprocs=1 workers=1
+keel-bench-flops: name=Scale/Ssymm/n=4096/threads=1 flops=137438953472 formula=2*m*n*k m=4096 n=4096 k=4096
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1728840769 ns/op	        79.50 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1728540660 ns/op	        79.51 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1724386068 ns/op	        79.70 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1724826225 ns/op	        79.68 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1730152445 ns/op	        79.44 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1725427777 ns/op	        79.66 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1724148988 ns/op	        79.72 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1722307904 ns/op	        79.80 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1723816619 ns/op	        79.73 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=1-8           	       1	1729091244 ns/op	        79.49 GFLOP/s
+keel-bench-threads: name=Scale/Ssymm/n=4096/threads=8 gomaxprocs=8 workers=8
+keel-bench-flops: name=Scale/Ssymm/n=4096/threads=8 flops=137438953472 formula=2*m*n*k m=4096 n=4096 k=4096
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 223046154 ns/op	       616.2 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 223224618 ns/op	       615.7 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 222985471 ns/op	       616.4 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 223155693 ns/op	       615.9 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 223028549 ns/op	       616.2 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 222997806 ns/op	       616.3 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 222941437 ns/op	       616.5 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 223006323 ns/op	       616.3 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 222992729 ns/op	       616.3 GFLOP/s
+BenchmarkScale/Ssymm/n=4096/threads=8-8           	       5	 222931766 ns/op	       616.5 GFLOP/s
+keel-bench-threads: name=Scale/Strsm/n=4096/threads=1 gomaxprocs=1 workers=1
+keel-bench-flops: name=Scale/Strsm/n=4096/threads=1 flops=68736253952 formula=n*m*(m+1) m=4096 n=4096 k=4096
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1132548321 ns/op	        60.69 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1106265290 ns/op	        62.13 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1111746911 ns/op	        61.83 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1105523271 ns/op	        62.18 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1107923537 ns/op	        62.04 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1108447025 ns/op	        62.01 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1106912036 ns/op	        62.10 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1147074588 ns/op	        59.92 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1114673058 ns/op	        61.67 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=1-8           	       1	1110464822 ns/op	        61.90 GFLOP/s
+keel-bench-threads: name=Scale/Strsm/n=4096/threads=8 gomaxprocs=8 workers=8
+keel-bench-flops: name=Scale/Strsm/n=4096/threads=8 flops=68736253952 formula=n*m*(m+1) m=4096 n=4096 k=4096
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       6	 168037621 ns/op	       409.1 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       6	 167272253 ns/op	       410.9 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 168462195 ns/op	       408.0 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 165944775 ns/op	       414.2 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 164305091 ns/op	       418.3 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 164108333 ns/op	       418.8 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 164674807 ns/op	       417.4 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 166211254 ns/op	       413.5 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 165382350 ns/op	       415.6 GFLOP/s
+BenchmarkScale/Strsm/n=4096/threads=8-8           	       7	 165228046 ns/op	       416.0 GFLOP/s
+PASS

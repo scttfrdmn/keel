@@ -84,9 +84,15 @@ Neoverse-V2	famax	e37aa43	archive/p5-balanced/judged-arm64-r1-e37aa43.log	archiv
 Neoverse-V2	famax	e37aa43	archive/p5-balanced/judged-arm64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-gvt4-20261105T110633Z-1.txt	canonical	arm64
 Neoverse-V3	famax	e37aa43	archive/p5-balanced/judged-c9g-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-gvt5-20261105T132319Z-1.txt	canonical	arm64
 Neoverse-V3	famax	e37aa43	archive/p5-balanced/judged-c9g-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-gvt5-20261105T143659Z-1.txt	canonical	arm64
-Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-skx-20261105T031233Z-3.txt	canonical	amd64
-Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-skx-20261105T055940Z-3.txt	canonical	amd64
-AMD EPYC 9R14	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen4-20261105T031233Z-2.txt	canonical	amd64
-AMD EPYC 9R14	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen4-20261105T055940Z-2.txt	canonical	amd64
-AMD EPYC 9R45	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen5-20261105T031233Z-1.txt	canonical	amd64
-AMD EPYC 9R45	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen5-20261105T055940Z-1.txt	canonical	amd64
+Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-skx-20261105T031233Z-3.txt	superseded	amd64
+Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-skx-20261105T055940Z-3.txt	superseded	amd64
+AMD EPYC 9R14	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen4-20261105T031233Z-2.txt	superseded	amd64
+AMD EPYC 9R14	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen4-20261105T055940Z-2.txt	superseded	amd64
+AMD EPYC 9R45	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r1-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen5-20261105T031233Z-1.txt	superseded	amd64
+AMD EPYC 9R45	famaxx86	e37aa43	archive/p5-balanced/judged-amd64-r2-e37aa43.log	archive/p5-balanced/bench-gate-p5-e37aa43-keel-zen5-20261105T055940Z-1.txt	superseded	amd64
+Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r1-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-skx-20261128T074157Z-3.txt	canonical	amd64
+Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r2-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-skx-20261128T103430Z-3.txt	canonical	amd64
+AMD EPYC 9R14	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r1-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-zen4-20261128T074157Z-2.txt	canonical	amd64
+AMD EPYC 9R14	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r2-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-zen4-20261128T103430Z-2.txt	canonical	amd64
+AMD EPYC 9R45	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r1-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-zen5-20261128T074157Z-1.txt	canonical	amd64
+AMD EPYC 9R45	famaxx86	736f05c	archive/p5-trsm-mb/judged-amd64-r2-736f05c.log	archive/p5-trsm-mb/bench-gate-p5-736f05c-keel-zen5-20261128T103430Z-1.txt	canonical	amd64
