@@ -1,0 +1,25 @@
+janus i9-9960X, measured slot (task 394, 0 co-tenant tasks at submit), governor performance, core 2; ns/op medians of 9 (3 rotating passes x count 3).
+== PackAfterKernel: (kernel+pack - kernel)/pack, medians of 9
+  2x32 A0: 1.19x  (per-pass 1.19-1.20); via copy 1.19x; pack 32521 ns, kernel 319.0 ns
+  2x32 A1: 1.19x  (per-pass 1.19-1.20); via copy 1.19x; pack 32554 ns, kernel 320.1 ns
+  2x32 A2: 2.11x  (per-pass 2.11-2.12); via copy 1.19x; pack 32519 ns, kernel 317.5 ns
+  4x32 A0: 1.20x  (per-pass 1.20-1.20); via copy 1.20x; pack 21316 ns, kernel 828.3 ns
+  4x32 A1: 1.19x  (per-pass 1.18-1.20); via copy 1.20x; pack 21384 ns, kernel 829.1 ns
+  4x32 A2: 3.15x  (per-pass 3.14-3.16); via copy 1.20x; pack 21309 ns, kernel 827.3 ns
+== ns/op medians of 9, and A0 vs A2 / A1 vs A2 (+ = slower than A2), per-pass range of the A0/A2 ratio
+  BenchmarkKernel/2x32/avx512/kc=128                   A0      148.8  A1      148.7  A2      148.3   A0/A2  +0.34% [+0.13,+0.34]  A1/A2  +0.27%  A0-A2 +0.50 ns
+  BenchmarkKernel/4x32/avx512/kc=128                   A0      416.5  A1      417.8  A2      416.1   A0/A2  +0.10% [+0.00,+0.17]  A1/A2  +0.41%  A0-A2 +0.40 ns
+  BenchmarkL1Sasum/n=256                               A0       15.2  A1       15.0  A2       15.0   A0/A2  +1.73% [+1.34,+2.13]  A1/A2  +0.27%  A0-A2 +0.26 ns
+  BenchmarkL1Sasum/n=4096                              A0       82.7  A1       82.7  A2       82.3   A0/A2  +0.49% [+0.26,+1.19]  A1/A2  +0.41%  A0-A2 +0.40 ns
+  BenchmarkL1Saxpy/n=256                               A0       22.7  A1       22.4  A2       22.4   A0/A2  +1.25% [+0.76,+1.47]  A1/A2  +0.13%  A0-A2 +0.28 ns
+  BenchmarkL1Saxpy/n=4096                              A0      278.4  A1      279.4  A2      278.4   A0/A2  +0.00% [-0.64,+0.14]  A1/A2  +0.36%  A0-A2 +0.00 ns
+  BenchmarkL1Sdot/n=256                                A0       17.2  A1       16.9  A2       16.9   A0/A2  +1.96% [+1.60,+2.43]  A1/A2  +0.18%  A0-A2 +0.33 ns
+  BenchmarkL1Sdot/n=4096                               A0      116.4  A1      116.4  A2      116.5   A0/A2  -0.09% [-0.69,+0.17]  A1/A2  -0.09%  A0-A2 -0.10 ns
+  BenchmarkL1Sscal/n=256                               A0       17.0  A1       16.8  A2       16.8   A0/A2  +1.31% [+1.01,+1.73]  A1/A2  +0.12%  A0-A2 +0.22 ns
+  BenchmarkL1Sscal/n=4096                              A0      181.5  A1      180.2  A2      180.1   A0/A2  +0.78% [+0.50,+0.89]  A1/A2  +0.06%  A0-A2 +1.40 ns
+  BenchmarkL2Par/SgemvN/m=128/n=128                    A0     1922.0  A1     1887.0  A2     1895.0   A0/A2  +1.42% [+0.74,+2.01]  A1/A2  -0.42%  A0-A2 +27.00 ns
+  BenchmarkL2Par/SgemvN/m=256/n=256                    A0     4881.0  A1     4897.0  A2     4869.0   A0/A2  +0.25% [-0.31,+0.64]  A1/A2  +0.58%  A0-A2 +12.00 ns
+  BenchmarkL2Par/SgemvN/m=64/n=64                      A0      887.5  A1      879.0  A2      879.8   A0/A2  +0.88% [+0.77,+1.13]  A1/A2  -0.09%  A0-A2 +7.70 ns
+  BenchmarkL2Par/SgemvT/m=128/n=128                    A0     1827.0  A1     1806.0  A2     1792.0   A0/A2  +1.95% [+1.78,+2.41]  A1/A2  +0.78%  A0-A2 +35.00 ns
+  BenchmarkL2Par/SgemvT/m=256/n=256                    A0     5600.0  A1     5528.0  A2     5529.0   A0/A2  +1.28% [+1.07,+2.46]  A1/A2  -0.02%  A0-A2 +71.00 ns
+  BenchmarkL2Par/SgemvT/m=64/n=64                      A0      720.5  A1      702.5  A2      701.5   A0/A2  +2.71% [+2.53,+2.84]  A1/A2  +0.14%  A0-A2 +19.00 ns

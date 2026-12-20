@@ -1,0 +1,17 @@
+submitted janus.local:measured task 394 (keel/7c2e177)
+Linux 5.14.0-611.34.1.el9_7.x86_64 x86_64
+janus
+model name	: Intel(R) Core(TM) i9-9960X CPU @ 3.10GHz
+performance
+rows: 702
+┌─────────────────────────────────────┐
+│ Task 394:    completed successfully │
+└─────────────────────────────────────┘
+Command: bash run-janus.sh               
+   Path: /home/scttfrdmn/vzu             
+  Label: keel/7c2e177                    
+  Start: Sat, 19 Dec 2026 19:15:49 -0800 
+    End: Sat, 19 Dec 2026 19:32:59 -0800 
+
+output:
+task 394: Success (exit 0)

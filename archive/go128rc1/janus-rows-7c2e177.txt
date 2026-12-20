@@ -1,0 +1,702 @@
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55966	     21283 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56306	     21343 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56020	     21326 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450953	       828.1 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1451836	       828.3 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1451473	       831.6 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45483	     26234 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45474	     26514 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45471	     26436 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1124 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1125 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1124 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45091	     26641 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44901	     26822 ns/op
+p1 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45116	     26720 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   37042	     32452 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36759	     32451 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36876	     32530 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3759883	       319.0 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3778238	       318.6 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3733609	       320.7 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30868	     38958 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30703	     39101 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30757	     39132 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1777428	       679.5 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1761836	       679.9 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1760064	       678.8 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30121	     39480 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30424	     39520 ns/op
+p1 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30439	     39541 ns/op
+p1 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2877255	       418.2 ns/op	        78.35 GFLOP/s	     32768 flops/call
+p1 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2884269	       415.5 ns/op	        78.87 GFLOP/s	     32768 flops/call
+p1 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2862751	       417.0 ns/op	        78.59 GFLOP/s	     32768 flops/call
+p1 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8058136	       149.0 ns/op	       110.0 GFLOP/s	     16384 flops/call
+p1 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8090037	       149.9 ns/op	       109.3 GFLOP/s	     16384 flops/call
+p1 A0 BenchmarkKernel/2x32/avx512/kc=128         	 7971990	       148.7 ns/op	       110.1 GFLOP/s	     16384 flops/call
+p1 A0 BenchmarkL1Sdot/n=256         	66656126	        17.26 ns/op	118677.52 MB/s	        29.67 GFLOP/s
+p1 A0 BenchmarkL1Sdot/n=256         	70968307	        17.26 ns/op	118649.54 MB/s	        29.66 GFLOP/s
+p1 A0 BenchmarkL1Sdot/n=256         	70913799	        17.16 ns/op	119332.88 MB/s	        29.83 GFLOP/s
+p1 A0 BenchmarkL1Sdot/n=4096        	10309053	       116.7 ns/op	280694.23 MB/s	        70.17 GFLOP/s
+p1 A0 BenchmarkL1Sdot/n=4096        	10334671	       116.4 ns/op	281504.44 MB/s	        70.38 GFLOP/s
+p1 A0 BenchmarkL1Sdot/n=4096        	10225368	       117.4 ns/op	279179.41 MB/s	        69.79 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=256        	52448306	        22.69 ns/op	135399.45 MB/s	        22.57 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=256        	52520000	        22.69 ns/op	135419.17 MB/s	        22.57 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=256        	53194348	        22.69 ns/op	135390.05 MB/s	        22.57 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=4096       	 4298514	       278.5 ns/op	176484.25 MB/s	        29.41 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=4096       	 4320896	       278.2 ns/op	176666.21 MB/s	        29.44 GFLOP/s
+p1 A0 BenchmarkL1Saxpy/n=4096       	 4313545	       278.8 ns/op	176291.61 MB/s	        29.38 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=256        	68872317	        17.11 ns/op	119672.08 MB/s	        14.96 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=256        	70330617	        17.05 ns/op	120105.05 MB/s	        15.01 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=256        	70967505	        17.01 ns/op	120424.03 MB/s	        15.05 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=4096       	 6589986	       181.1 ns/op	180942.81 MB/s	        22.62 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=4096       	 6635484	       180.8 ns/op	181260.56 MB/s	        22.66 GFLOP/s
+p1 A0 BenchmarkL1Sscal/n=4096       	 6660627	       181.5 ns/op	180583.62 MB/s	        22.57 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=256        	78574429	        15.28 ns/op	67014.85 MB/s	        16.75 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=256        	78662197	        15.25 ns/op	67126.99 MB/s	        16.78 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=256        	78953091	        15.25 ns/op	67155.26 MB/s	        16.79 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=4096       	14613090	        82.67 ns/op	198182.26 MB/s	        49.55 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=4096       	14420583	        82.74 ns/op	198022.23 MB/s	        49.51 GFLOP/s
+p1 A0 BenchmarkL1Sasum/n=4096       	14529708	        82.74 ns/op	198020.90 MB/s	        49.51 GFLOP/s
+p1 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1398907	       860.9 ns/op	19032.18 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1355710	       889.0 ns/op	18428.66 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1351974	       887.9 ns/op	18452.36 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1702234	       700.1 ns/op	23402.07 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1663129	       720.1 ns/op	22752.36 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1661762	       724.4 ns/op	22616.91 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  617364	      1902 ns/op	34450.10 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  614139	      1918 ns/op	34163.31 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  624186	      1920 ns/op	34136.20 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  648530	      1813 ns/op	36142.88 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  645531	      1827 ns/op	35865.85 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  643216	      1830 ns/op	35807.19 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  243729	      4875 ns/op	53771.99 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  243747	      4866 ns/op	53870.03 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  243069	      4876 ns/op	53762.19 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  213189	      5590 ns/op	46891.57 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  213220	      5583 ns/op	46955.94 MB/s	         1.000 workers/op
+p1 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  211227	      5605 ns/op	46771.50 MB/s	         1.000 workers/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56036	     21277 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56274	     21272 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56478	     21281 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1448614	       831.9 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1445786	       826.9 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450029	       826.3 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45622	     26309 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45589	     26424 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45244	     26312 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1126 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1123 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1123 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45079	     26844 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44590	     26825 ns/op
+p1 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44514	     26734 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36795	     32554 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36825	     32554 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36990	     32747 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3755594	       317.7 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3781023	       317.0 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3772770	       318.4 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30898	     38951 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30597	     39010 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30757	     39049 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1773134	       679.2 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1780341	       675.0 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1776496	       678.3 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30532	     39554 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30110	     39878 ns/op
+p1 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   29964	     39484 ns/op
+p1 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2863741	       419.3 ns/op	        78.15 GFLOP/s	     32768 flops/call
+p1 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2863126	       417.8 ns/op	        78.44 GFLOP/s	     32768 flops/call
+p1 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2897500	       417.9 ns/op	        78.41 GFLOP/s	     32768 flops/call
+p1 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8114146	       148.3 ns/op	       110.5 GFLOP/s	     16384 flops/call
+p1 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8119909	       148.4 ns/op	       110.4 GFLOP/s	     16384 flops/call
+p1 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8079568	       148.7 ns/op	       110.2 GFLOP/s	     16384 flops/call
+p1 A1 BenchmarkL1Sdot/n=256         	65973631	        16.79 ns/op	122001.71 MB/s	        30.50 GFLOP/s
+p1 A1 BenchmarkL1Sdot/n=256         	72180033	        16.91 ns/op	121096.75 MB/s	        30.27 GFLOP/s
+p1 A1 BenchmarkL1Sdot/n=256         	71609444	        16.78 ns/op	122082.54 MB/s	        30.52 GFLOP/s
+p1 A1 BenchmarkL1Sdot/n=4096        	10205623	       116.0 ns/op	282592.59 MB/s	        70.65 GFLOP/s
+p1 A1 BenchmarkL1Sdot/n=4096        	10346210	       116.1 ns/op	282202.09 MB/s	        70.55 GFLOP/s
+p1 A1 BenchmarkL1Sdot/n=4096        	10351484	       116.0 ns/op	282533.78 MB/s	        70.63 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=256        	53477527	        22.44 ns/op	136922.04 MB/s	        22.82 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=256        	53594842	        22.44 ns/op	136917.45 MB/s	        22.82 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=256        	52965180	        22.49 ns/op	136606.58 MB/s	        22.77 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=4096       	 4285758	       280.6 ns/op	175164.13 MB/s	        29.19 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=4096       	 4281421	       279.8 ns/op	175685.90 MB/s	        29.28 GFLOP/s
+p1 A1 BenchmarkL1Saxpy/n=4096       	 4288171	       278.8 ns/op	176313.78 MB/s	        29.39 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=256        	70882506	        16.80 ns/op	121890.94 MB/s	        15.24 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=256        	71693358	        16.80 ns/op	121871.03 MB/s	        15.23 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=256        	71535554	        16.75 ns/op	122302.56 MB/s	        15.29 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=4096       	 6672351	       179.8 ns/op	182285.48 MB/s	        22.79 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=4096       	 6687333	       180.0 ns/op	182000.56 MB/s	        22.75 GFLOP/s
+p1 A1 BenchmarkL1Sscal/n=4096       	 6709450	       182.5 ns/op	179513.56 MB/s	        22.44 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=256        	79472966	        15.04 ns/op	68084.98 MB/s	        17.02 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=256        	79700474	        15.04 ns/op	68087.67 MB/s	        17.02 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=256        	80134508	        15.03 ns/op	68149.67 MB/s	        17.04 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=4096       	14647983	        82.36 ns/op	198921.98 MB/s	        49.73 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=4096       	14583258	        83.24 ns/op	196816.73 MB/s	        49.20 GFLOP/s
+p1 A1 BenchmarkL1Sasum/n=4096       	14408449	        83.81 ns/op	195488.17 MB/s	        48.87 GFLOP/s
+p1 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1403208	       859.0 ns/op	19072.57 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1354586	       879.2 ns/op	18635.51 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1366038	       878.3 ns/op	18653.24 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1742967	       681.2 ns/op	24050.37 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1709358	       702.5 ns/op	23321.70 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1709691	       701.6 ns/op	23351.90 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  628872	      1865 ns/op	35140.96 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  637578	      1878 ns/op	34899.30 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  637494	      1889 ns/op	34698.93 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  664862	      1769 ns/op	37052.07 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  660282	      1802 ns/op	36371.26 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  669279	      1806 ns/op	36294.18 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  231914	      4898 ns/op	53519.58 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  238341	      4929 ns/op	53188.81 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  239109	      4949 ns/op	52973.28 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  216690	      5530 ns/op	47403.08 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  212800	      5528 ns/op	47420.59 MB/s	         1.000 workers/op
+p1 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  217052	      5509 ns/op	47582.05 MB/s	         1.000 workers/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55918	     21247 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56466	     21279 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56427	     21218 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450082	       824.7 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1448763	       829.2 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1449472	       827.5 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17773	     67936 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17673	     67562 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17719	     67743 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1123 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1122 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1124 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45278	     26601 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45126	     26605 ns/op
+p1 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44955	     26633 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36924	     32776 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36799	     32519 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36932	     32512 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3766986	       315.8 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3787129	       317.6 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3780372	       318.3 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17329	     69009 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17421	     68910 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17414	     69093 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1782756	       674.4 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1776834	       673.9 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1765023	       677.2 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30240	     39363 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30487	     39432 ns/op
+p1 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30447	     39388 ns/op
+p1 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2898704	       416.4 ns/op	        78.70 GFLOP/s	     32768 flops/call
+p1 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2865168	       416.3 ns/op	        78.72 GFLOP/s	     32768 flops/call
+p1 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2878005	       416.1 ns/op	        78.75 GFLOP/s	     32768 flops/call
+p1 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8090184	       148.5 ns/op	       110.3 GFLOP/s	     16384 flops/call
+p1 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8111056	       148.1 ns/op	       110.6 GFLOP/s	     16384 flops/call
+p1 A2 BenchmarkKernel/2x32/avx512/kc=128         	 7951087	       148.7 ns/op	       110.2 GFLOP/s	     16384 flops/call
+p1 A2 BenchmarkL1Sdot/n=256         	64751709	        17.00 ns/op	120452.43 MB/s	        30.11 GFLOP/s
+p1 A2 BenchmarkL1Sdot/n=256         	70114237	        16.81 ns/op	121814.72 MB/s	        30.45 GFLOP/s
+p1 A2 BenchmarkL1Sdot/n=256         	71731538	        16.88 ns/op	121361.54 MB/s	        30.34 GFLOP/s
+p1 A2 BenchmarkL1Sdot/n=4096        	10336293	       116.0 ns/op	282507.22 MB/s	        70.63 GFLOP/s
+p1 A2 BenchmarkL1Sdot/n=4096        	10228718	       116.5 ns/op	281268.75 MB/s	        70.32 GFLOP/s
+p1 A2 BenchmarkL1Sdot/n=4096        	10333711	       116.5 ns/op	281153.55 MB/s	        70.29 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=256        	52954161	        22.36 ns/op	137358.96 MB/s	        22.89 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=256        	53380134	        22.40 ns/op	137128.51 MB/s	        22.85 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=256        	53693895	        22.38 ns/op	137247.18 MB/s	        22.87 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=4096       	 4311367	       278.4 ns/op	176551.96 MB/s	        29.43 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=4096       	 4290421	       278.4 ns/op	176568.85 MB/s	        29.43 GFLOP/s
+p1 A2 BenchmarkL1Saxpy/n=4096       	 4281206	       278.9 ns/op	176212.41 MB/s	        29.37 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=256        	72052761	        16.80 ns/op	121940.82 MB/s	        15.24 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=256        	69147613	        16.74 ns/op	122374.96 MB/s	        15.30 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=256        	71759407	        16.76 ns/op	122176.39 MB/s	        15.27 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=4096       	 6678625	       179.6 ns/op	182418.69 MB/s	        22.80 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=4096       	 6685838	       180.1 ns/op	181918.23 MB/s	        22.74 GFLOP/s
+p1 A2 BenchmarkL1Sscal/n=4096       	 6695377	       179.7 ns/op	182319.47 MB/s	        22.79 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=256        	80578888	        14.97 ns/op	68387.63 MB/s	        17.10 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=256        	80134320	        14.98 ns/op	68337.37 MB/s	        17.08 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=256        	80878174	        15.09 ns/op	67874.97 MB/s	        16.97 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=4096       	14455993	        82.35 ns/op	198953.31 MB/s	        49.74 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=4096       	14571367	        82.21 ns/op	199289.64 MB/s	        49.82 GFLOP/s
+p1 A2 BenchmarkL1Sasum/n=4096       	14599816	        82.18 ns/op	199360.78 MB/s	        49.84 GFLOP/s
+p1 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1406965	       854.6 ns/op	19171.73 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1362729	       883.6 ns/op	18541.57 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1359740	       879.8 ns/op	18623.07 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1743602	       682.0 ns/op	24023.40 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1708692	       703.8 ns/op	23278.07 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1697948	       702.3 ns/op	23329.51 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  622712	      1875 ns/op	34956.32 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  629310	      1904 ns/op	34425.27 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  625600	      1905 ns/op	34409.98 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  662449	      1779 ns/op	36842.84 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  663639	      1794 ns/op	36529.09 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  660655	      1802 ns/op	36375.99 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  244700	      4862 ns/op	53916.08 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  244896	      4890 ns/op	53606.85 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  246492	      4903 ns/op	53461.03 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  214198	      5543 ns/op	47292.83 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  207910	      5522 ns/op	47472.89 MB/s	         1.000 workers/op
+p1 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  214382	      5529 ns/op	47414.45 MB/s	         1.000 workers/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55735	     21384 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55160	     21565 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55610	     21494 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1449760	       832.6 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1451997	       829.1 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1451448	       827.5 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45711	     26335 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45378	     26292 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45363	     26298 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1124 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1128 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1122 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45006	     26822 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44742	     26724 ns/op
+p2 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44814	     26717 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36990	     32589 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36984	     32498 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36722	     32513 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3751462	       320.1 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3768877	       323.2 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3752415	       320.0 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30643	     39110 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30594	     39158 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30626	     39246 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1760756	       679.2 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1780689	       675.7 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1773672	       678.5 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30400	     39547 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30356	     39456 ns/op
+p2 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30241	     39530 ns/op
+p2 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2862014	       416.4 ns/op	        78.70 GFLOP/s	     32768 flops/call
+p2 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2894876	       416.3 ns/op	        78.71 GFLOP/s	     32768 flops/call
+p2 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2894198	       414.5 ns/op	        79.05 GFLOP/s	     32768 flops/call
+p2 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8048852	       148.7 ns/op	       110.2 GFLOP/s	     16384 flops/call
+p2 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8072522	       150.1 ns/op	       109.1 GFLOP/s	     16384 flops/call
+p2 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8062958	       150.0 ns/op	       109.2 GFLOP/s	     16384 flops/call
+p2 A1 BenchmarkL1Sdot/n=256         	66906638	        16.88 ns/op	121356.52 MB/s	        30.34 GFLOP/s
+p2 A1 BenchmarkL1Sdot/n=256         	70959448	        16.84 ns/op	121629.53 MB/s	        30.41 GFLOP/s
+p2 A1 BenchmarkL1Sdot/n=256         	72507246	        16.78 ns/op	122048.54 MB/s	        30.51 GFLOP/s
+p2 A1 BenchmarkL1Sdot/n=4096        	10385628	       116.5 ns/op	281290.04 MB/s	        70.32 GFLOP/s
+p2 A1 BenchmarkL1Sdot/n=4096        	10285820	       116.4 ns/op	281536.92 MB/s	        70.38 GFLOP/s
+p2 A1 BenchmarkL1Sdot/n=4096        	10329825	       115.9 ns/op	282622.30 MB/s	        70.66 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=256        	53419428	        22.41 ns/op	137110.39 MB/s	        22.85 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=256        	53509854	        22.37 ns/op	137340.55 MB/s	        22.89 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=256        	50066259	        22.38 ns/op	137292.16 MB/s	        22.88 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=4096       	 4312990	       279.3 ns/op	176007.06 MB/s	        29.33 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=4096       	 4312418	       279.0 ns/op	176197.34 MB/s	        29.37 GFLOP/s
+p2 A1 BenchmarkL1Saxpy/n=4096       	 4315640	       278.1 ns/op	176721.50 MB/s	        29.45 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=256        	71698198	        16.81 ns/op	121829.09 MB/s	        15.23 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=256        	71834314	        16.75 ns/op	122270.20 MB/s	        15.28 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=256        	70591573	        16.77 ns/op	122090.72 MB/s	        15.26 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=4096       	 6689972	       180.2 ns/op	181868.42 MB/s	        22.73 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=4096       	 6663650	       179.7 ns/op	182309.05 MB/s	        22.79 GFLOP/s
+p2 A1 BenchmarkL1Sscal/n=4096       	 6611454	       179.5 ns/op	182535.98 MB/s	        22.82 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=256        	79657182	        15.01 ns/op	68225.05 MB/s	        17.06 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=256        	80752820	        14.95 ns/op	68501.40 MB/s	        17.13 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=256        	80268567	        15.02 ns/op	68195.81 MB/s	        17.05 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=4096       	14651689	        82.29 ns/op	199088.78 MB/s	        49.77 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=4096       	14636834	        82.16 ns/op	199421.40 MB/s	        49.86 GFLOP/s
+p2 A1 BenchmarkL1Sasum/n=4096       	14619808	        82.40 ns/op	198827.72 MB/s	        49.71 GFLOP/s
+p2 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1410640	       852.5 ns/op	19218.13 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1347406	       881.2 ns/op	18592.43 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1356106	       881.7 ns/op	18583.00 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1749050	       683.1 ns/op	23985.40 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1708855	       702.6 ns/op	23318.72 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1704242	       704.7 ns/op	23248.05 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  626802	      1870 ns/op	35046.28 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  622186	      1887 ns/op	34731.13 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  634789	      1894 ns/op	34598.97 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  662704	      1775 ns/op	36929.27 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  662875	      1799 ns/op	36427.83 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  655131	      1811 ns/op	36187.72 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  246316	      4886 ns/op	53647.59 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  245064	      4952 ns/op	52934.96 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  242596	      4862 ns/op	53916.23 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  216346	      5525 ns/op	47446.84 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  215852	      5527 ns/op	47428.92 MB/s	         1.000 workers/op
+p2 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  207723	      5507 ns/op	47598.22 MB/s	         1.000 workers/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55962	     21309 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55928	     21435 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56240	     21342 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1448512	       827.4 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450730	       827.0 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1445886	       827.8 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17632	     68205 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17658	     67760 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17634	     67489 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1122 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1123 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1126 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44973	     26649 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45002	     26637 ns/op
+p2 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45130	     26809 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36874	     32575 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36854	     32537 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   37047	     32442 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3768404	       317.5 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3775407	       318.2 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3787354	       318.5 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17452	     68853 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17193	     69077 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17352	     69265 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1773663	       674.7 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1770787	       675.2 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1749496	       681.1 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30384	     39530 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30452	     39586 ns/op
+p2 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30468	     39459 ns/op
+p2 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2892842	       415.4 ns/op	        78.89 GFLOP/s	     32768 flops/call
+p2 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2875683	       415.6 ns/op	        78.85 GFLOP/s	     32768 flops/call
+p2 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2885908	       415.7 ns/op	        78.82 GFLOP/s	     32768 flops/call
+p2 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8125700	       148.4 ns/op	       110.4 GFLOP/s	     16384 flops/call
+p2 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8098695	       147.9 ns/op	       110.8 GFLOP/s	     16384 flops/call
+p2 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8104509	       148.3 ns/op	       110.5 GFLOP/s	     16384 flops/call
+p2 A2 BenchmarkL1Sdot/n=256         	65816731	        16.84 ns/op	121604.09 MB/s	        30.40 GFLOP/s
+p2 A2 BenchmarkL1Sdot/n=256         	71199651	        16.85 ns/op	121528.29 MB/s	        30.38 GFLOP/s
+p2 A2 BenchmarkL1Sdot/n=256         	70901088	        16.95 ns/op	120861.60 MB/s	        30.22 GFLOP/s
+p2 A2 BenchmarkL1Sdot/n=4096        	10255956	       116.8 ns/op	280471.63 MB/s	        70.12 GFLOP/s
+p2 A2 BenchmarkL1Sdot/n=4096        	10268182	       116.5 ns/op	281235.59 MB/s	        70.31 GFLOP/s
+p2 A2 BenchmarkL1Sdot/n=4096        	10301295	       116.5 ns/op	281227.18 MB/s	        70.31 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=256        	53401544	        22.42 ns/op	137019.89 MB/s	        22.84 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=256        	53847903	        22.44 ns/op	136874.15 MB/s	        22.81 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=256        	53638992	        22.45 ns/op	136859.98 MB/s	        22.81 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=4096       	 4319128	       277.8 ns/op	176959.62 MB/s	        29.49 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=4096       	 4325707	       278.0 ns/op	176799.79 MB/s	        29.47 GFLOP/s
+p2 A2 BenchmarkL1Saxpy/n=4096       	 4316365	       278.1 ns/op	176715.96 MB/s	        29.45 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=256        	72078210	        16.74 ns/op	122363.55 MB/s	        15.30 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=256        	71623240	        16.78 ns/op	122023.81 MB/s	        15.25 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=256        	72078465	        16.77 ns/op	122098.17 MB/s	        15.26 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=4096       	 6640022	       180.3 ns/op	181718.70 MB/s	        22.71 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=4096       	 6675920	       180.2 ns/op	181809.24 MB/s	        22.73 GFLOP/s
+p2 A2 BenchmarkL1Sscal/n=4096       	 6647311	       180.0 ns/op	182078.71 MB/s	        22.76 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=256        	79581891	        14.97 ns/op	68385.98 MB/s	        17.10 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=256        	80022213	        15.00 ns/op	68287.79 MB/s	        17.07 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=256        	80765011	        14.96 ns/op	68438.39 MB/s	        17.11 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=4096       	14536532	        82.48 ns/op	198651.60 MB/s	        49.66 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=4096       	14633434	        82.20 ns/op	199314.36 MB/s	        49.83 GFLOP/s
+p2 A2 BenchmarkL1Sasum/n=4096       	14580738	        82.08 ns/op	199607.86 MB/s	        49.90 GFLOP/s
+p2 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1408156	       850.7 ns/op	19258.60 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1364094	       878.7 ns/op	18646.08 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1360798	       880.9 ns/op	18599.35 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1725997	       678.3 ns/op	24155.86 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1708380	       701.5 ns/op	23356.32 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1707025	       700.6 ns/op	23384.84 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  633763	      1874 ns/op	34974.16 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  635058	      1895 ns/op	34590.75 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  632276	      1897 ns/op	34554.50 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  667524	      1773 ns/op	36967.94 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  668842	      1786 ns/op	36689.10 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  657764	      1792 ns/op	36579.46 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  242954	      4850 ns/op	54050.38 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  245079	      4856 ns/op	53982.38 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  246243	      4845 ns/op	54101.64 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  216142	      5503 ns/op	47633.60 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  214940	      5529 ns/op	47415.07 MB/s	         1.000 workers/op
+p2 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  214406	      5531 ns/op	47398.48 MB/s	         1.000 workers/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55676	     21308 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56320	     21346 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56228	     21333 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1447742	       834.8 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1445658	       829.5 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1449834	       826.9 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45474	     26358 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45499	     26284 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45772	     26370 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1126 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1121 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1124 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45122	     26671 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44798	     26676 ns/op
+p2 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45080	     26694 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36892	     32473 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36944	     32465 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36762	     32526 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3754521	       319.3 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3767908	       319.7 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3749524	       319.1 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30643	     38980 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30673	     39092 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30770	     39046 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1785000	       674.5 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1784836	       680.8 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1776073	       678.6 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30306	     39414 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30225	     39569 ns/op
+p2 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30194	     39756 ns/op
+p2 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2870562	       416.5 ns/op	        78.68 GFLOP/s	     32768 flops/call
+p2 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2889302	       415.6 ns/op	        78.84 GFLOP/s	     32768 flops/call
+p2 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2889564	       415.6 ns/op	        78.85 GFLOP/s	     32768 flops/call
+p2 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8086738	       151.7 ns/op	       108.0 GFLOP/s	     16384 flops/call
+p2 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8108120	       148.8 ns/op	       110.1 GFLOP/s	     16384 flops/call
+p2 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8094928	       148.0 ns/op	       110.7 GFLOP/s	     16384 flops/call
+p2 A0 BenchmarkL1Sdot/n=256         	67137745	        17.16 ns/op	119380.85 MB/s	        29.85 GFLOP/s
+p2 A0 BenchmarkL1Sdot/n=256         	69905623	        17.12 ns/op	119609.14 MB/s	        29.90 GFLOP/s
+p2 A0 BenchmarkL1Sdot/n=256         	70347027	        17.01 ns/op	120434.72 MB/s	        30.11 GFLOP/s
+p2 A0 BenchmarkL1Sdot/n=4096        	10380838	       115.7 ns/op	283101.42 MB/s	        70.78 GFLOP/s
+p2 A0 BenchmarkL1Sdot/n=4096        	10361529	       115.7 ns/op	283134.99 MB/s	        70.78 GFLOP/s
+p2 A0 BenchmarkL1Sdot/n=4096        	10201888	       116.2 ns/op	281909.89 MB/s	        70.48 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=256        	52482985	        22.68 ns/op	135426.99 MB/s	        22.57 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=256        	52774092	        22.77 ns/op	134935.43 MB/s	        22.49 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=256        	51376906	        22.77 ns/op	134887.40 MB/s	        22.48 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=4096       	 4324663	       279.1 ns/op	176100.30 MB/s	        29.35 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=4096       	 4321785	       278.4 ns/op	176578.41 MB/s	        29.43 GFLOP/s
+p2 A0 BenchmarkL1Saxpy/n=4096       	 4293796	       277.2 ns/op	177321.54 MB/s	        29.55 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=256        	70974175	        17.00 ns/op	120441.81 MB/s	        15.06 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=256        	70473172	        16.94 ns/op	120882.21 MB/s	        15.11 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=256        	70200714	        16.97 ns/op	120683.67 MB/s	        15.09 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=4096       	 6623258	       181.1 ns/op	180985.64 MB/s	        22.62 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=4096       	 6630900	       180.7 ns/op	181289.71 MB/s	        22.66 GFLOP/s
+p2 A0 BenchmarkL1Sscal/n=4096       	 6648939	       181.7 ns/op	180368.28 MB/s	        22.55 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=256        	79862534	        15.17 ns/op	67493.96 MB/s	        16.87 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=256        	78545329	        15.13 ns/op	67666.75 MB/s	        16.92 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=256        	78795955	        15.23 ns/op	67249.22 MB/s	        16.81 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=4096       	14557863	        82.29 ns/op	199095.86 MB/s	        49.77 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=4096       	14228143	        82.41 ns/op	198800.75 MB/s	        49.70 GFLOP/s
+p2 A0 BenchmarkL1Sasum/n=4096       	14470549	        82.58 ns/op	198393.69 MB/s	        49.60 GFLOP/s
+p2 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1393876	       859.2 ns/op	19069.96 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1351047	       888.6 ns/op	18439.01 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1352538	       889.9 ns/op	18411.26 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1699785	       698.2 ns/op	23467.25 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1668255	       722.0 ns/op	22693.45 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1663128	       720.5 ns/op	22739.29 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  614922	      1925 ns/op	34048.62 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  613963	      1922 ns/op	34089.32 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  620845	      1929 ns/op	33975.09 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  626748	      1811 ns/op	36188.17 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  646506	      1829 ns/op	35840.53 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  646039	      1835 ns/op	35719.83 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  243664	      4910 ns/op	53385.27 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  243440	      4881 ns/op	53708.63 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  234490	      4874 ns/op	53784.19 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  213793	      5588 ns/op	46911.86 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  213127	      5571 ns/op	47053.28 MB/s	         1.000 workers/op
+p2 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  214008	      5600 ns/op	46814.41 MB/s	         1.000 workers/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55684	     21338 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56422	     21262 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56131	     21319 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1446832	       825.9 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1448259	       824.2 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1452410	       827.3 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17604	     68226 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17648	     68293 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   17598	     68275 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1126 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1122 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1125 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45172	     26618 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44556	     26672 ns/op
+p3 A2 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45142	     26667 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36904	     32533 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36938	     32465 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36688	     32479 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3803804	       317.3 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3789328	       317.3 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3791598	       316.8 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17211	     69231 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17278	     69086 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   17284	     69209 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1781908	       673.9 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1781286	       673.7 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1773472	       681.5 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   29968	     40020 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30140	     39702 ns/op
+p3 A2 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30166	     39746 ns/op
+p3 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2862462	       415.4 ns/op	        78.89 GFLOP/s	     32768 flops/call
+p3 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2897013	       416.8 ns/op	        78.62 GFLOP/s	     32768 flops/call
+p3 A2 BenchmarkKernel/4x32/avx512/kc=128         	 2886946	       417.2 ns/op	        78.54 GFLOP/s	     32768 flops/call
+p3 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8110466	       148.3 ns/op	       110.5 GFLOP/s	     16384 flops/call
+p3 A2 BenchmarkKernel/2x32/avx512/kc=128         	 7965210	       148.2 ns/op	       110.6 GFLOP/s	     16384 flops/call
+p3 A2 BenchmarkKernel/2x32/avx512/kc=128         	 8015085	       148.9 ns/op	       110.0 GFLOP/s	     16384 flops/call
+p3 A2 BenchmarkL1Sdot/n=256         	66474568	        16.79 ns/op	122010.35 MB/s	        30.50 GFLOP/s
+p3 A2 BenchmarkL1Sdot/n=256         	68450805	        16.85 ns/op	121520.97 MB/s	        30.38 GFLOP/s
+p3 A2 BenchmarkL1Sdot/n=256         	71169315	        17.03 ns/op	120276.52 MB/s	        30.07 GFLOP/s
+p3 A2 BenchmarkL1Sdot/n=4096        	10375918	       116.2 ns/op	281895.05 MB/s	        70.47 GFLOP/s
+p3 A2 BenchmarkL1Sdot/n=4096        	10314013	       117.0 ns/op	279959.86 MB/s	        69.99 GFLOP/s
+p3 A2 BenchmarkL1Sdot/n=4096        	10184192	       116.8 ns/op	280551.97 MB/s	        70.14 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=256        	52536441	        22.41 ns/op	137067.02 MB/s	        22.84 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=256        	52930951	        22.47 ns/op	136691.94 MB/s	        22.78 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=256        	53302765	        22.37 ns/op	137355.47 MB/s	        22.89 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=4096       	 4317390	       278.7 ns/op	176358.71 MB/s	        29.39 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=4096       	 4310151	       280.3 ns/op	175333.01 MB/s	        29.22 GFLOP/s
+p3 A2 BenchmarkL1Saxpy/n=4096       	 4257306	       279.7 ns/op	175706.41 MB/s	        29.28 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=256        	71644699	        16.82 ns/op	121757.99 MB/s	        15.22 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=256        	70868155	        16.81 ns/op	121856.95 MB/s	        15.23 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=256        	71654311	        16.78 ns/op	122031.18 MB/s	        15.25 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=4096       	 6668456	       180.3 ns/op	181778.29 MB/s	        22.72 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=4096       	 6616638	       181.1 ns/op	180973.20 MB/s	        22.62 GFLOP/s
+p3 A2 BenchmarkL1Sscal/n=4096       	 6667125	       179.9 ns/op	182095.68 MB/s	        22.76 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=256        	76771718	        15.04 ns/op	68101.92 MB/s	        17.03 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=256        	78386415	        14.99 ns/op	68319.13 MB/s	        17.08 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=256        	79858878	        15.03 ns/op	68112.79 MB/s	        17.03 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=4096       	14545185	        82.64 ns/op	198258.40 MB/s	        49.56 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=4096       	14592934	        82.34 ns/op	198985.10 MB/s	        49.75 GFLOP/s
+p3 A2 BenchmarkL1Sasum/n=4096       	14236699	        82.52 ns/op	198544.28 MB/s	        49.64 GFLOP/s
+p3 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1402546	       856.0 ns/op	19139.33 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1353572	       881.6 ns/op	18583.79 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=64/n=64         	 1355713	       879.8 ns/op	18622.78 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1747054	       681.1 ns/op	24056.60 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1709289	       703.6 ns/op	23284.56 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=64/n=64         	 1698837	       709.2 ns/op	23103.32 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  626722	      1873 ns/op	34990.83 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  626114	      1889 ns/op	34689.07 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=128/n=128       	  635127	      1897 ns/op	34539.36 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  667699	      1782 ns/op	36773.93 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  665294	      1795 ns/op	36510.27 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=128/n=128       	  661158	      1800 ns/op	36416.53 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  245794	      4911 ns/op	53380.25 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  244915	      4885 ns/op	53660.71 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvN/m=256/n=256       	  247017	      4869 ns/op	53843.85 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  212074	      5554 ns/op	47203.10 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  213950	      5528 ns/op	47423.83 MB/s	         1.000 workers/op
+p3 A2 BenchmarkL2Par/SgemvT/m=256/n=256       	  215610	      5527 ns/op	47429.65 MB/s	         1.000 workers/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55455	     21308 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56481	     21315 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56444	     21316 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450452	       825.7 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1453230	       827.5 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1450076	       829.5 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45121	     26356 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45702	     26355 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45356	     26387 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1128 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1135 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1126 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44324	     26895 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44575	     26903 ns/op
+p3 A0 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44638	     26779 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36986	     32527 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36781	     32521 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36994	     32531 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3772310	       319.0 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3764028	       318.8 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3726372	       318.7 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30804	     39128 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30789	     39052 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30780	     39053 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1778953	       676.7 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1763138	       678.7 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1754626	       678.9 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30238	     39514 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30417	     39603 ns/op
+p3 A0 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30277	     39613 ns/op
+p3 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2881986	       417.3 ns/op	        78.52 GFLOP/s	     32768 flops/call
+p3 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2887628	       420.0 ns/op	        78.01 GFLOP/s	     32768 flops/call
+p3 A0 BenchmarkKernel/4x32/avx512/kc=128         	 2876139	       415.3 ns/op	        78.89 GFLOP/s	     32768 flops/call
+p3 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8123814	       148.5 ns/op	       110.3 GFLOP/s	     16384 flops/call
+p3 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8069727	       148.4 ns/op	       110.4 GFLOP/s	     16384 flops/call
+p3 A0 BenchmarkKernel/2x32/avx512/kc=128         	 8094327	       149.3 ns/op	       109.7 GFLOP/s	     16384 flops/call
+p3 A0 BenchmarkL1Sdot/n=256         	65418891	        17.26 ns/op	118652.62 MB/s	        29.66 GFLOP/s
+p3 A0 BenchmarkL1Sdot/n=256         	68938915	        17.32 ns/op	118214.55 MB/s	        29.55 GFLOP/s
+p3 A0 BenchmarkL1Sdot/n=256         	67738404	        17.18 ns/op	119182.48 MB/s	        29.80 GFLOP/s
+p3 A0 BenchmarkL1Sdot/n=4096        	10266621	       116.7 ns/op	280873.64 MB/s	        70.22 GFLOP/s
+p3 A0 BenchmarkL1Sdot/n=4096        	10337058	       116.3 ns/op	281657.96 MB/s	        70.41 GFLOP/s
+p3 A0 BenchmarkL1Sdot/n=4096        	10319055	       116.7 ns/op	280835.34 MB/s	        70.21 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=256        	52806367	        22.58 ns/op	136051.67 MB/s	        22.68 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=256        	53122488	        22.57 ns/op	136100.14 MB/s	        22.68 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=256        	53464922	        22.61 ns/op	135854.05 MB/s	        22.64 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=4096       	 4313977	       278.5 ns/op	176496.10 MB/s	        29.42 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=4096       	 4294197	       277.2 ns/op	177298.15 MB/s	        29.55 GFLOP/s
+p3 A0 BenchmarkL1Saxpy/n=4096       	 4326052	       277.9 ns/op	176854.53 MB/s	        29.48 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=256        	70677825	        17.01 ns/op	120432.54 MB/s	        15.05 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=256        	68479356	        16.93 ns/op	120947.15 MB/s	        15.12 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=256        	70885779	        16.98 ns/op	120620.93 MB/s	        15.08 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=4096       	 6595156	       181.9 ns/op	180118.80 MB/s	        22.51 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=4096       	 6507928	       181.5 ns/op	180507.18 MB/s	        22.56 GFLOP/s
+p3 A0 BenchmarkL1Sscal/n=4096       	 6548217	       184.1 ns/op	177947.80 MB/s	        22.24 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=256        	74918272	        15.29 ns/op	66958.97 MB/s	        16.74 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=256        	78145329	        15.35 ns/op	66713.87 MB/s	        16.68 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=256        	78681687	        15.37 ns/op	66643.45 MB/s	        16.66 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=4096       	14348542	        82.93 ns/op	197563.07 MB/s	        49.39 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=4096       	14327436	        84.26 ns/op	194449.28 MB/s	        48.61 GFLOP/s
+p3 A0 BenchmarkL1Sasum/n=4096       	14154248	        83.50 ns/op	196210.93 MB/s	        49.05 GFLOP/s
+p3 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1384510	       864.8 ns/op	18944.48 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1346294	       886.6 ns/op	18479.07 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=64/n=64         	 1353639	       887.5 ns/op	18460.30 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1707666	       702.1 ns/op	23337.25 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1664028	       721.4 ns/op	22711.46 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=64/n=64         	 1652245	       730.6 ns/op	22425.63 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  616740	      1914 ns/op	34243.27 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  619693	      1953 ns/op	33554.25 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=128/n=128       	  623460	      1927 ns/op	34008.94 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  652982	      1813 ns/op	36155.18 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  625416	      1827 ns/op	35880.32 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=128/n=128       	  658467	      1828 ns/op	35846.52 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  245203	      4891 ns/op	53596.93 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  244528	      4881 ns/op	53709.62 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvN/m=256/n=256       	  241628	      4935 ns/op	53118.62 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  213334	      5664 ns/op	46284.62 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  206385	      5689 ns/op	46077.55 MB/s	         1.000 workers/op
+p3 A0 BenchmarkL2Par/SgemvT/m=256/n=256       	  211598	      5638 ns/op	46498.85 MB/s	         1.000 workers/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   55579	     21392 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56306	     21287 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/pack         	   56445	     21422 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1423028	       834.2 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1429978	       838.5 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel       	 1444412	       828.7 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45658	     26380 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45505	     26282 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+pack  	   45211	     26380 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1135 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1157 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy  	 1000000	      1132 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   45081	     26845 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44596	     27017 ns/op
+p3 A1 BenchmarkPackAfterKernel/4x32/avx512/kernel+copy+pack         	   44899	     26714 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36890	     32623 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36973	     32540 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/pack                     	   36894	     32520 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3721573	       320.1 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3755602	       328.0 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel                   	 3657282	       324.5 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30676	     39146 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30440	     39265 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+pack              	   30694	     39302 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1759814	       677.4 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1777900	       675.0 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy              	 1780351	       675.1 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30512	     39549 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   30403	     39743 ns/op
+p3 A1 BenchmarkPackAfterKernel/2x32/avx512/kernel+copy+pack         	   29629	     40029 ns/op
+p3 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2851508	       417.8 ns/op	        78.44 GFLOP/s	     32768 flops/call
+p3 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2881357	       418.2 ns/op	        78.36 GFLOP/s	     32768 flops/call
+p3 A1 BenchmarkKernel/4x32/avx512/kc=128         	 2878792	       418.3 ns/op	        78.33 GFLOP/s	     32768 flops/call
+p3 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8054638	       148.6 ns/op	       110.3 GFLOP/s	     16384 flops/call
+p3 A1 BenchmarkKernel/2x32/avx512/kc=128         	 8033154	       150.0 ns/op	       109.2 GFLOP/s	     16384 flops/call
+p3 A1 BenchmarkKernel/2x32/avx512/kc=128         	 7986908	       149.8 ns/op	       109.4 GFLOP/s	     16384 flops/call
+p3 A1 BenchmarkL1Sdot/n=256         	66164229	        17.17 ns/op	119245.60 MB/s	        29.81 GFLOP/s
+p3 A1 BenchmarkL1Sdot/n=256         	68666014	        16.97 ns/op	120670.27 MB/s	        30.17 GFLOP/s
+p3 A1 BenchmarkL1Sdot/n=256         	70444578	        17.08 ns/op	119934.77 MB/s	        29.98 GFLOP/s
+p3 A1 BenchmarkL1Sdot/n=4096        	10351606	       118.0 ns/op	277682.46 MB/s	        69.42 GFLOP/s
+p3 A1 BenchmarkL1Sdot/n=4096        	10056798	       118.3 ns/op	277097.23 MB/s	        69.27 GFLOP/s
+p3 A1 BenchmarkL1Sdot/n=4096        	10119415	       117.4 ns/op	279065.54 MB/s	        69.77 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=256        	53592874	        22.53 ns/op	136327.07 MB/s	        22.72 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=256        	52780201	        22.47 ns/op	136693.21 MB/s	        22.78 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=256        	53039179	        22.39 ns/op	137174.27 MB/s	        22.86 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=4096       	 4294837	       279.6 ns/op	175792.22 MB/s	        29.30 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=4096       	 4304404	       280.1 ns/op	175471.11 MB/s	        29.25 GFLOP/s
+p3 A1 BenchmarkL1Saxpy/n=4096       	 4304400	       279.4 ns/op	175944.51 MB/s	        29.32 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=256        	71591569	        17.05 ns/op	120116.16 MB/s	        15.01 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=256        	71747077	        17.01 ns/op	120407.36 MB/s	        15.05 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=256        	71183150	        17.04 ns/op	120168.21 MB/s	        15.02 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=4096       	 6488564	       182.6 ns/op	179500.26 MB/s	        22.44 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=4096       	 6646012	       180.7 ns/op	181315.19 MB/s	        22.66 GFLOP/s
+p3 A1 BenchmarkL1Sscal/n=4096       	 6667119	       180.6 ns/op	181433.56 MB/s	        22.68 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=256        	77841547	        15.02 ns/op	68183.36 MB/s	        17.05 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=256        	78279162	        15.03 ns/op	68142.44 MB/s	        17.04 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=256        	78731193	        15.11 ns/op	67790.17 MB/s	        16.95 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=4096       	14561530	        82.90 ns/op	197646.48 MB/s	        49.41 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=4096       	14524869	        82.80 ns/op	197883.78 MB/s	        49.47 GFLOP/s
+p3 A1 BenchmarkL1Sasum/n=4096       	14571164	        82.68 ns/op	198165.44 MB/s	        49.54 GFLOP/s
+p3 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1398933	       860.9 ns/op	19031.92 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1362892	       881.2 ns/op	18592.10 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=64/n=64         	 1359813	       879.0 ns/op	18639.54 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1730991	       695.7 ns/op	23550.82 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1697139	       704.7 ns/op	23249.03 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=64/n=64         	 1707586	       705.2 ns/op	23233.27 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  631964	      1879 ns/op	34886.35 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  630636	      1901 ns/op	34482.11 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=128/n=128       	  633012	      1907 ns/op	34371.79 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  662354	      1813 ns/op	36152.85 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  652080	      1821 ns/op	35997.76 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=128/n=128       	  625418	      1813 ns/op	36145.94 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  241257	      4897 ns/op	53531.10 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  242606	      4862 ns/op	53915.95 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvN/m=256/n=256       	  244618	      4875 ns/op	53777.57 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  214962	      5551 ns/op	47228.38 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  213657	      5574 ns/op	47030.29 MB/s	         1.000 workers/op
+p3 A1 BenchmarkL2Par/SgemvT/m=256/n=256       	  211742	      5552 ns/op	47214.92 MB/s	         1.000 workers/op
