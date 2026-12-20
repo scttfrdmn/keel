@@ -37,6 +37,7 @@ func PeakFamilyNEON() []PeakKernel {
 		{Name: "fo", Chains: ChainsFO, Lanes: 4, FlopsPerIter: ChainsFO * 4 * 2, Fused: true, Run: neonPeakFO},
 		{Name: "x44", Chains: ChainsNEON, Lanes: 4, FlopsPerIter: ChainsNEON * 4 * 2, Fused: true, Run: neonPeakX44},
 		{Name: "shared", Chains: ChainsNEON, Lanes: 4, FlopsPerIter: ChainsNEON * 4 * 2, Fused: true, Run: neonPeak},
+		{Name: "fo2", Chains: ChainsFO, Lanes: 4, FlopsPerIter: ChainsFO * 4 * 2, Fused: true, Run: neonPeakFO2},
 	}
 }
 
@@ -46,6 +47,7 @@ func PeakFamilyNEON64() []PeakKernel64 {
 		{Name: "fo", Chains: ChainsFO, Lanes: 2, FlopsPerIter: ChainsFO * 2 * 2, Fused: true, Run: neonPeakFOD},
 		{Name: "x44", Chains: ChainsNEON, Lanes: 2, FlopsPerIter: ChainsNEON * 2 * 2, Fused: true, Run: neonPeakX44D},
 		{Name: "shared", Chains: ChainsNEON, Lanes: 2, FlopsPerIter: ChainsNEON * 2 * 2, Fused: true, Run: neonPeakD},
+		{Name: "fo2", Chains: ChainsFO, Lanes: 2, FlopsPerIter: ChainsFO * 2 * 2, Fused: true, Run: neonPeakFO2D},
 	}
 }
 
@@ -270,6 +272,153 @@ func neonPeakTileD(kc int, a, b, c []float64, ldc int) {
 		av = a2
 		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
 		ap, bp = ap[3:], bp[12:]
+	}
+	r0 := c[0*ldc : 0*ldc+12]
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[0:2])).Add(c0_0).StoreArray((*[2]float64)(r0[0:2]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[2:4])).Add(c0_1).StoreArray((*[2]float64)(r0[2:4]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[4:6])).Add(c0_2).StoreArray((*[2]float64)(r0[4:6]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[6:8])).Add(c0_3).StoreArray((*[2]float64)(r0[6:8]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[8:10])).Add(c0_4).StoreArray((*[2]float64)(r0[8:10]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r0[10:12])).Add(c0_5).StoreArray((*[2]float64)(r0[10:12]))
+	r1 := c[1*ldc : 1*ldc+12]
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[0:2])).Add(c1_0).StoreArray((*[2]float64)(r1[0:2]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[2:4])).Add(c1_1).StoreArray((*[2]float64)(r1[2:4]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[4:6])).Add(c1_2).StoreArray((*[2]float64)(r1[4:6]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[6:8])).Add(c1_3).StoreArray((*[2]float64)(r1[6:8]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[8:10])).Add(c1_4).StoreArray((*[2]float64)(r1[8:10]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r1[10:12])).Add(c1_5).StoreArray((*[2]float64)(r1[10:12]))
+	r2 := c[2*ldc : 2*ldc+12]
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[0:2])).Add(c2_0).StoreArray((*[2]float64)(r2[0:2]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[2:4])).Add(c2_1).StoreArray((*[2]float64)(r2[2:4]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[4:6])).Add(c2_2).StoreArray((*[2]float64)(r2[4:6]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[6:8])).Add(c2_3).StoreArray((*[2]float64)(r2[6:8]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[8:10])).Add(c2_4).StoreArray((*[2]float64)(r2[8:10]))
+	archsimd.LoadFloat64x2Array((*[2]float64)(r2[10:12])).Add(c2_5).StoreArray((*[2]float64)(r2[10:12]))
+}
+
+// neonPeakFO2 is neonPeakFO over neonPeakTileU2; the Witness is the same.
+func neonPeakFO2(iters int) float32 {
+	var c [3 * 24]float32
+	for i := range c {
+		c[i] = float32(i/4 + 1)
+	}
+	for n := iters; n > 0; n -= peakChunk {
+		neonPeakTileU2(min(n, peakChunk), peakPanelA, peakPanelB, c[:], 24)
+	}
+	var s float32
+	for _, v := range c {
+		s += v
+	}
+	return s
+}
+
+// neonPeakFO2D is neonPeakFOD over neonPeakTileU2D.
+func neonPeakFO2D(iters int) float64 {
+	var c [3 * 12]float64
+	for i := range c {
+		c[i] = float64(i/2 + 1)
+	}
+	for n := iters; n > 0; n -= peakChunk {
+		neonPeakTileU2D(min(n, peakChunk), peakPanelAD, peakPanelBD, c[:], 12)
+	}
+	var s float64
+	for _, v := range c {
+		s += v
+	}
+	return s
+}
+
+// neonPeakTileU2 is neonPeakTile with its K-loop unrolled twice by hand (#210): 36 FMAs per
+// iteration against the same bookkeeping, and the odd K-step after the loop. neonPeakTile's
+// rate on Neoverse V1 follows its loop's 32-byte phase (archive/fo-layout/); this member asks
+// whether doubling the work per iteration removes that, as unrolling did for Sscal (T31).
+func neonPeakTileU2(kc int, a, b, c []float32, ldc int) {
+	var c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 archsimd.Float32x4
+	var c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 archsimd.Float32x4
+	var c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 archsimd.Float32x4
+	var b0, b1, b2, b3, b4, b5, av archsimd.Float32x4
+	ap := a[:kc*3]
+	bp := b[:kc*24]
+	b0, b1, b2, b3, b4, b5 = archsimd.LoadFloat32x4Array((*[4]float32)(bp[0:4])), archsimd.LoadFloat32x4Array((*[4]float32)(bp[4:8])), archsimd.LoadFloat32x4Array((*[4]float32)(bp[8:12])), archsimd.LoadFloat32x4Array((*[4]float32)(bp[12:16])), archsimd.LoadFloat32x4Array((*[4]float32)(bp[16:20])), archsimd.LoadFloat32x4Array((*[4]float32)(bp[20:24]))
+	a0, a1, a2 := archsimd.BroadcastFloat32x4(ap[0]), archsimd.BroadcastFloat32x4(ap[1]), archsimd.BroadcastFloat32x4(ap[2])
+	for len(ap) >= 6 && len(bp) >= 48 {
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
+		ap, bp = ap[6:], bp[48:]
+	}
+	if len(ap) >= 3 && len(bp) >= 24 { // the odd K-step, so every call does exactly kc
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
+	}
+	r0 := c[0*ldc : 0*ldc+24]
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[0:4])).Add(c0_0).StoreArray((*[4]float32)(r0[0:4]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[4:8])).Add(c0_1).StoreArray((*[4]float32)(r0[4:8]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[8:12])).Add(c0_2).StoreArray((*[4]float32)(r0[8:12]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[12:16])).Add(c0_3).StoreArray((*[4]float32)(r0[12:16]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[16:20])).Add(c0_4).StoreArray((*[4]float32)(r0[16:20]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r0[20:24])).Add(c0_5).StoreArray((*[4]float32)(r0[20:24]))
+	r1 := c[1*ldc : 1*ldc+24]
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[0:4])).Add(c1_0).StoreArray((*[4]float32)(r1[0:4]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[4:8])).Add(c1_1).StoreArray((*[4]float32)(r1[4:8]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[8:12])).Add(c1_2).StoreArray((*[4]float32)(r1[8:12]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[12:16])).Add(c1_3).StoreArray((*[4]float32)(r1[12:16]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[16:20])).Add(c1_4).StoreArray((*[4]float32)(r1[16:20]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r1[20:24])).Add(c1_5).StoreArray((*[4]float32)(r1[20:24]))
+	r2 := c[2*ldc : 2*ldc+24]
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[0:4])).Add(c2_0).StoreArray((*[4]float32)(r2[0:4]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[4:8])).Add(c2_1).StoreArray((*[4]float32)(r2[4:8]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[8:12])).Add(c2_2).StoreArray((*[4]float32)(r2[8:12]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[12:16])).Add(c2_3).StoreArray((*[4]float32)(r2[12:16]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[16:20])).Add(c2_4).StoreArray((*[4]float32)(r2[16:20]))
+	archsimd.LoadFloat32x4Array((*[4]float32)(r2[20:24])).Add(c2_5).StoreArray((*[4]float32)(r2[20:24]))
+}
+
+// neonPeakTileU2D is neonPeakTileU2 on Float64x2.
+func neonPeakTileU2D(kc int, a, b, c []float64, ldc int) {
+	var c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 archsimd.Float64x2
+	var c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 archsimd.Float64x2
+	var c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 archsimd.Float64x2
+	var b0, b1, b2, b3, b4, b5, av archsimd.Float64x2
+	ap := a[:kc*3]
+	bp := b[:kc*12]
+	b0, b1, b2, b3, b4, b5 = archsimd.LoadFloat64x2Array((*[2]float64)(bp[0:2])), archsimd.LoadFloat64x2Array((*[2]float64)(bp[2:4])), archsimd.LoadFloat64x2Array((*[2]float64)(bp[4:6])), archsimd.LoadFloat64x2Array((*[2]float64)(bp[6:8])), archsimd.LoadFloat64x2Array((*[2]float64)(bp[8:10])), archsimd.LoadFloat64x2Array((*[2]float64)(bp[10:12]))
+	a0, a1, a2 := archsimd.BroadcastFloat64x2(ap[0]), archsimd.BroadcastFloat64x2(ap[1]), archsimd.BroadcastFloat64x2(ap[2])
+	for len(ap) >= 6 && len(bp) >= 24 {
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
+		ap, bp = ap[6:], bp[24:]
+	}
+	if len(ap) >= 3 && len(bp) >= 12 { // the odd K-step, so every call does exactly kc
+		av = a0
+		c0_0, c0_1, c0_2, c0_3, c0_4, c0_5 = av.MulAdd(b0, c0_0), av.MulAdd(b1, c0_1), av.MulAdd(b2, c0_2), av.MulAdd(b3, c0_3), av.MulAdd(b4, c0_4), av.MulAdd(b5, c0_5)
+		av = a1
+		c1_0, c1_1, c1_2, c1_3, c1_4, c1_5 = av.MulAdd(b0, c1_0), av.MulAdd(b1, c1_1), av.MulAdd(b2, c1_2), av.MulAdd(b3, c1_3), av.MulAdd(b4, c1_4), av.MulAdd(b5, c1_5)
+		av = a2
+		c2_0, c2_1, c2_2, c2_3, c2_4, c2_5 = av.MulAdd(b0, c2_0), av.MulAdd(b1, c2_1), av.MulAdd(b2, c2_2), av.MulAdd(b3, c2_3), av.MulAdd(b4, c2_4), av.MulAdd(b5, c2_5)
 	}
 	r0 := c[0*ldc : 0*ldc+12]
 	archsimd.LoadFloat64x2Array((*[2]float64)(r0[0:2])).Add(c0_0).StoreArray((*[2]float64)(r0[0:2]))
