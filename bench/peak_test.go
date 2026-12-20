@@ -37,6 +37,21 @@ import (
 // the double-pump signature and is expected on Zen 4, not a bug — the gate prints
 // it either way rather than letting it pass unremarked.
 
+// ceilingKernels is vec.PeakKernels with each vector row's loop chosen for this host by
+// ceilingPick, and ceilingKernels64 is its float64 twin. Every ceiling row reads through
+// them: BenchmarkPeak, BenchmarkCeiling's compute arm, BenchmarkFMARoof64 and
+// BenchmarkWideRoof64. So all of them run the same loop within one process.
+func ceilingKernels() []vec.PeakKernel     { return ceilingPick(vec.PeakKernels()) }
+func ceilingKernels64() []vec.PeakKernel64 { return ceilingPick64(vec.PeakKernels64()) }
+
+// ceilingPick and ceilingPick64 are the identity unless a build's init replaces them. On
+// arm64 they return the per-host max of the family's ceiling loops
+// (ceiling_race_arm64_test.go, #210).
+var (
+	ceilingPick   = func(ks []vec.PeakKernel) []vec.PeakKernel { return ks }
+	ceilingPick64 = func(ks []vec.PeakKernel64) []vec.PeakKernel64 { return ks }
+)
+
 // peakItersPerOp is how many kernel iterations one benchmark op runs.
 //
 // Large enough that the indirect call through PeakKernel.Run and the loop
@@ -54,7 +69,7 @@ const peakItersPerOp = 1 << 16
 // benchmark name rather than silently averaged in.
 func BenchmarkPeak(b *testing.B) {
 	provenance()
-	for _, k := range vec.PeakKernels() {
+	for _, k := range ceilingKernels() {
 		b.Run(k.Name, func(b *testing.B) {
 			// The witness check is here, not just in internal/vec's tests,
 			// because this is the process that produces the denominator. A
@@ -86,7 +101,7 @@ var peakSink float32
 // then match it.
 func BenchmarkFMARoof64(b *testing.B) {
 	provenance()
-	for _, k := range vec.PeakKernels64() {
+	for _, k := range ceilingKernels64() {
 		b.Run(k.Name, func(b *testing.B) {
 			if got, want := k.Run(1000), k.Witness(1000); got != want {
 				b.Fatalf("%s: float64 witness Run(1000) = %v, want %v — accumulator chains "+

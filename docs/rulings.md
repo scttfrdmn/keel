@@ -2457,3 +2457,31 @@ every run.
 - **V2 Strsm's bar moves from 47.0 to 46.6.** Its registered median is 49.20, from r1 49.6 and r2
   48.8. That is looser by 0.4 points, and it is the cost of judging each row by its own median
   rather than by the fleet's argmin.
+
+## The arm64 ceiling is raced per process between fo and fo2 (#210, ruled 2026-12-20)
+
+**Ruling (Scott, 2026-12-20, in session):** remedy (d), the per-host max of `fo` and `fo2`, both
+measured every run. A second ruling the same day put the max in the benchmark process, as a race,
+rather than in gate shell ("recommendation approved"). The consumer map showed that the ceiling's
+row name is threaded through gate-p5's `compute_name`, readme-numbers.sh's label parser, the clock
+probe and every replay key. A gate-side max would have edited all of them; the race edits none.
+
+The evidence is `archive/fo-layout/` and `archive/fo-unroll/`: 13 layouts on V1/V2/V3 4xlarge,
+unjudged.
+- `fo2` is flat on V1 at 81.26–81.30 GFLOP/s.
+- `fo` is flat on V3 at 103.10–103.20, where `fo2` reads 99.5 in 12 of 13 layouts.
+- The per-layout max of the two spreads 0.05–0.22% across all six host×element cells.
+
+The max was computed after the run, not predicted, so the founding judged pair of eras
+`fomax`/`fomax64` is its confirmation.
+
+**Claimed under the published-evidence credit, +9 shell** (counter 19698 → 19707).
+- **The wrong published claim:** 18 Neoverse-V1 README rows, 9 float32 (denominator 78.15) and
+  9 float64 (39.06), state a percent-of-peak against a ceiling that `fo2` exceeds by 4.0% on the
+  same host. That is 81.27 against 78.18, and 40.64 against 39.08, the low-mode builds of
+  `archive/fo-unroll/tables.txt`.
+- **Re-derivable from:** `archive/fo-unroll/run-7186e4f.log` with `tabulate.py`.
+- **What the lines buy:** `ceiling_race` in gate-lib.sh (4 lines, called by `require_bench` and by
+  gate-p2), the `fo2` member in gate-p2's maximality loop, and one new baseline-test assertion.
+- **When the rows are corrected:** the credit is for the instrument fix. The rows themselves are
+  re-derived when the pair lands.

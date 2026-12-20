@@ -45,9 +45,16 @@
 require_bench() {
   local label miss
   label="$1"; shift
-  miss="$(bench_expect "$@")" && return 0
+  miss="$(bench_expect "$@")" && { ceiling_race "$label" "$1"; return 0; }
   unmeasured "$label $miss — a criterion cannot be resolved in either direction until every benchmark it reads has its rows, so this is neither a pass nor a miss"
   return 1
+}
+
+# ceiling_race LABEL LOG: the loop that won LOG's arm64 ceiling race, with both rates (#210).
+# Silent where no race ran: amd64, no ceiling row, or an archived log from before the race.
+ceiling_race() {
+  local r; r="$(grep -h '^keel-ceiling-race ' "$2" 2>/dev/null)" || return 0
+  info "$1: ceiling loop raced in this process (#210): ${r//$'\n'/; }"
 }
 
 # audit_ipf FUNC FILE -> that function's audited instructions per FMA.

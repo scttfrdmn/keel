@@ -147,13 +147,14 @@ is 'an unknown scope resolves nothing for arm64' "$(era_current "$T/led-scope-ty
 is 'an unknown scope resolves nothing for amd64' "$(era_current "$T/led-scope-typo.tsv" amd64)" ''
 # 5e. The shipped ledger, read as the gates read it.
 is 'the shipped ledger: amd64 is in famaxx86' "$(era_current scripts/measurement-eras.tsv amd64)" famaxx86
-is 'the shipped ledger: arm64 is in famax' "$(era_current scripts/measurement-eras.tsv arm64)" famax
+is 'the shipped ledger: arm64 is in fomax' "$(era_current scripts/measurement-eras.tsv arm64)" fomax
 era_provisional scripts/measurement-eras.tsv famax && no 'famax read provisional after its transition archive landed' || ok 'famax is closed: its both-arms transition archive landed with its registrations'
+era_provisional scripts/measurement-eras.tsv fomax && ok 'fomax is provisional until its founding judged pair lands (#210)' || no 'fomax read closed before its founding pair landed'
 era_provisional scripts/measurement-eras.tsv famaxx86 && no 'famaxx86 read provisional after its transition archive landed' || ok 'famaxx86 is closed: its both-arms transition archive landed with its registrations'
 # 5f. float64's own ledger (#193, Scott 2026-10-29): separate files, so neither element's
 #     state can reach the other.
 is 'the float64 ledger: amd64 is in f64init' "$(era_current scripts/measurement-eras-f64.tsv amd64)" f64init
-is 'the float64 ledger: arm64 is in f64init' "$(era_current scripts/measurement-eras-f64.tsv arm64)" f64init
+is 'the float64 ledger: arm64 is in fomax64' "$(era_current scripts/measurement-eras-f64.tsv arm64)" fomax64
 era_provisional scripts/measurement-eras-f64.tsv f64init && no 'f64init read provisional after its founding pair landed' || ok 'f64init is closed: its founding pair landed with its registry rows (#193, archive/p5-f64/)'
 is 'reg_file at float32 names the float32 registry' "$(KEEL_ELEM=f32 reg_file judged-runs)" judged-runs.tsv
 is 'reg_file unset is float32' "$(unset KEEL_ELEM; reg_file judged-runs)" judged-runs.tsv

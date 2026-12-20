@@ -166,23 +166,23 @@ case "$KEEL_ARCH/$KEEL_ELEM" in
     FAMILY="FMAFamily/f64" BENCH_FILTER="FMARoof64|Tile64/.*/.*/kc=128|$FAMILY" ;;
   arm64/f32)
     KERN_FUNCS="Kernel8x8,Kernel4x16,Kernel3x24,KernelPB5x16,KernelPB7x12" REF_FUNCS="Kernel8x12" ISA_TAG=neon
-    PEAK_FUNCS="neonPeakTile,neonPeak,scalarPeak" PEAK_IPF_CEILINGS="neonPeakTile:1.333334 neonPeak:2.1875 scalarPeak:1.30"
+    PEAK_FUNCS="neonPeakTile,neonPeakTileU2,neonPeak,scalarPeak" PEAK_IPF_CEILINGS="neonPeakTile:1.333334 neonPeakTileU2:1.166667 neonPeak:2.1875 scalarPeak:1.30"
     ANCHOR_FUNC="neonPeak" ANCHOR_ROW="FMAFamily/f32/shared"
     SWEEP_BEST_IPF=1.556
     GATE_KERNELS="Kernel/8x8/neon/kc=128 Kernel/4x16/neon/kc=128 Kernel/3x24/neon/kc=128 Kernel/5x16-pb/neon/kc=128 Kernel/7x12-pb/neon/kc=128"
     GATE_REF_KERNEL="Kernel/8x12/neon/kc=128" GATE_PEAK="Peak/neon"
     GATE_SHAPES="8x8:Kernel8x8 4x16:Kernel4x16 3x24:Kernel3x24 5x16-pb:KernelPB5x16 7x12-pb:KernelPB7x12" GATE_PEAK_FUNC="neonPeakTile"
-    FAMILY="FMAFamily/f32" BENCH_FILTER="$BENCH_FILTER|$FAMILY" ;;
+    FAMILY="FMAFamily/f32" FAMILY_MEMBERS="fo fo2 x44 shared" BENCH_FILTER="$BENCH_FILTER|$FAMILY" ;;
   arm64/f64)
     KERN_FUNCS="KernelD8x4,KernelD4x8,KernelD3x12,KernelDPB5x8,KernelDPB7x6" REF_FUNCS="KernelD8x6" ISA_TAG=neon
-    PEAK_FUNCS="neonPeakTileD,neonPeakD,scalarPeakD" PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 neonPeakD:2.1875 scalarPeakD:1.30"
+    PEAK_FUNCS="neonPeakTileD,neonPeakTileU2D,neonPeakD,scalarPeakD" PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 neonPeakTileU2D:1.166667 neonPeakD:2.1875 scalarPeakD:1.30"
     ANCHOR_FUNC="neonPeakD" ANCHOR_ROW="FMAFamily/f64/shared"
     SWEEP_BEST_IPF=1.556
     KPFX="Tile64/" COVER_MARK=keel-kern64-backends-exercised
     GATE_KERNELS="Tile64/8x4/neon/kc=128 Tile64/4x8/neon/kc=128 Tile64/3x12/neon/kc=128 Tile64/5x8-pb/neon/kc=128 Tile64/7x6-pb/neon/kc=128"
     GATE_REF_KERNEL="Tile64/8x6/neon/kc=128" GATE_PEAK="FMARoof64/neon"
     GATE_SHAPES="8x4:KernelD8x4 4x8:KernelD4x8 3x12:KernelD3x12 5x8-pb:KernelDPB5x8 7x6-pb:KernelDPB7x6" GATE_PEAK_FUNC="neonPeakTileD"
-    FAMILY="FMAFamily/f64" BENCH_FILTER="FMARoof64|Tile64/.*/.*/kc=128|$FAMILY" ;;
+    FAMILY="FMAFamily/f64" FAMILY_MEMBERS="fo fo2 x44 shared" BENCH_FILTER="FMARoof64|Tile64/.*/.*/kc=128|$FAMILY" ;;
   *) echo "gate-p2: KEEL_ARCH/KEEL_ELEM must be amd64|arm64 / f32|f64, not '$KEEL_ARCH/$KEEL_ELEM'" >&2; exit 2 ;;
 esac
 export KEEL_GOARCH="$KEEL_ARCH" # remote.sh cross-compiles every binary for this
@@ -510,9 +510,10 @@ else
     clock_post "$host" "$BENCHBIN" "$BENCHCSV" || continue
 
     info "[$host] peak   $(bench_describe "$GATE_PEAK" "$BENCHCSV" GFLOP/s)"
+    ceiling_race "[$host] peak" "$BENCHLOG"
     # arm64: the denominator is the family maximum (DESIGN.md P2, #198). A member that
     # beats the neon row by more than 1% net of CI means the row is not a ceiling here.
-    for m in fo x44 shared; do
+    for m in ${FAMILY_MEMBERS:-fo x44 shared}; do # arm64 adds fo2, the raced loop (#210)
       [[ -n "${FAMILY:-}" ]] || break
       mlo="$(bench_ratio_lo "$FAMILY/$m" "$GATE_PEAK" "$BENCHCSV" GFLOP/s)"
       if [[ -z "$mlo" ]]; then unmeasured "[$host] $FAMILY/$m has no CI, so the denominator's maximality is unwitnessed"

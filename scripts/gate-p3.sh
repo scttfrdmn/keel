@@ -259,14 +259,14 @@ if [[ "${KEEL_GOARCH:-amd64}" == arm64 ]]; then
   # DISPATCHED shape, so the zero-spill/no-calls/no-BCE criteria must cover it or a
   # shipped kernel goes unaudited on the host that runs it.
   KERN_FUNCS="Kernel8x8,Kernel4x16,Kernel3x24,KernelPB5x16,KernelPB7x12" # + the dispatched pre-broadcast shapes (#198)
-  PEAK_FUNCS="neonPeakTile,neonPeak,scalarPeak" # the family-max ceiling (DESIGN.md P2, 2026-10-27); neonPeak is the roofline anchor
+  PEAK_FUNCS="neonPeakTile,neonPeakTileU2,neonPeak,scalarPeak" # the family-max ceiling (DESIGN.md P2, 2026-10-27); neonPeak is the roofline anchor
   # arm64's own audited readings, not the amd64 ones: neonPeak 35 insns / 16 arith,
   # scalarPeak 13/10. scalarPeak's arm64 figure differs from amd64's 1.15 for a real
   # reason rather than noise -- arm64 fuses a*b+c (FMADDS) where amd64 does not, so
   # the two scalar ceilings are not the same quantity. This arm was UNMEASURABLE
   # until #173: the audit's arith rule was vector-only, so every scalar arm64
   # function read 0 arith and insns-per-arith rendered `n/a`.
-  PEAK_IPF_CEILINGS="neonPeakTile:1.333334 neonPeak:2.1875 scalarPeak:1.30" # neonPeakTile 24/18 (#198)
+  PEAK_IPF_CEILINGS="neonPeakTile:1.333334 neonPeakTileU2:1.166667 neonPeak:2.1875 scalarPeak:1.30" # neonPeakTile 24/18 (#198), U2 42/36 (#210)
   ANCHOR_FUNC="neonPeak" ANCHOR_ROW="FMAFamily/f32/shared"
   # 3x24 must be in the JUDGED set too, not just the audited one: criterion 5
   # fails when "Sgemm dispatches to a shape this gate did not benchmark", and the
@@ -301,8 +301,8 @@ case "${KEEL_GOARCH:-amd64}/$KEEL_ELEM" in
     SGEMM_BENCH_FILTER='(FMARoof64|Dgemm|OpenBLAS64)/(avx512|n=2048)' ;;
   arm64/f64)
     KERN_FUNCS="KernelD8x4,KernelD4x8,KernelD3x12,KernelDPB5x8,KernelDPB7x6"
-    PEAK_FUNCS="neonPeakTileD,neonPeakD,scalarPeakD"
-    PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 neonPeakD:2.1875 scalarPeakD:1.30"
+    PEAK_FUNCS="neonPeakTileD,neonPeakTileU2D,neonPeakD,scalarPeakD"
+    PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 neonPeakTileU2D:1.166667 neonPeakD:2.1875 scalarPeakD:1.30"
     ANCHOR_FUNC="neonPeakD"
     GATE_KERNELS="Tile64/8x4/neon/kc=128 Tile64/4x8/neon/kc=128 Tile64/3x12/neon/kc=128 Tile64/5x8-pb/neon/kc=128 Tile64/7x6-pb/neon/kc=128"
     GATE_PEAK_FUNC="neonPeakTileD" GATE_PEAK="FMARoof64/neon"

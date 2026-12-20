@@ -260,7 +260,7 @@ var streamSink = make([]float32, maxStreamThreads*16)
 func BenchmarkCeiling(b *testing.B) {
 	provenance()
 	b.Run("compute", func(b *testing.B) {
-		for _, k := range vec.PeakKernels() {
+		for _, k := range ceilingKernels() {
 			b.Run(k.Name, func(b *testing.B) {
 				for _, procs := range streamThreads {
 					b.Run(fmt.Sprint("threads=", procs), func(b *testing.B) {

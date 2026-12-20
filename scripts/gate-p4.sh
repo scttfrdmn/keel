@@ -135,8 +135,8 @@ if [[ "${KEEL_GOARCH:-amd64}" == arm64 ]]; then
   # duplicated rather than shared because each gate states its own source facts;
   # gate-lib's criterion now renders UNMEASURED if a caller forgets, which is how
   # this omission was found -- it killed gate-p4 under `set -u` on a judged run.
-  PEAK_IPF_CEILINGS="neonPeakTile:1.333334 scalarPeak:1.30" # the family-max ceiling (#198)
-  PEAK_FUNCS="neonPeakTile,scalarPeak"
+  PEAK_IPF_CEILINGS="neonPeakTile:1.333334 neonPeakTileU2:1.166667 scalarPeak:1.30" # the raced ceiling loops (#198, #210)
+  PEAK_FUNCS="neonPeakTile,neonPeakTileU2,scalarPeak"
   GATE_PEAK="Peak/neon"
   P4_BENCH_FILTER='(Peak|Sgemm|Ssyrk)/(neon|n=2048)'
 fi
@@ -155,7 +155,7 @@ case "${KEEL_GOARCH:-amd64}/$KEEL_ELEM" in
     GATE_PEAK="FMARoof64/avx512" P4_BENCH_FILTER='(FMARoof64|Dgemm|Dsyrk)/(avx512|n=2048)' ;;
   arm64/f64)
     KERN_FUNCS="KernelD8x4,KernelD4x8,KernelD3x12,KernelDPB5x8,KernelDPB7x6"
-    PEAK_FUNCS="neonPeakTileD,scalarPeakD" PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 scalarPeakD:1.30"
+    PEAK_FUNCS="neonPeakTileD,neonPeakTileU2D,scalarPeakD" PEAK_IPF_CEILINGS="neonPeakTileD:1.333334 neonPeakTileU2D:1.166667 scalarPeakD:1.30"
     GATE_PEAK="FMARoof64/neon" P4_BENCH_FILTER='(FMARoof64|Dgemm|Dsyrk)/(neon|n=2048)' ;;
   *) echo "gate-p4: KEEL_GOARCH/KEEL_ELEM must be amd64|arm64 / f32|f64, not '${KEEL_GOARCH:-amd64}/$KEEL_ELEM'" >&2; exit 2 ;;
 esac

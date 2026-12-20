@@ -9,6 +9,16 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
+- **The arm64 ceiling is the faster of two loop shapes, chosen per process** (#210, Scott's ruling (d); DESIGN.md P2, 2026-12-20). On Neoverse V1, `fo`'s
+  rate followed its loop's 32-byte phase: 78.2 or 80.7 GFLOP/s across 13 layouts (`archive/fo-layout/`).
+  - **The new member:** `fo2`, the same loop unrolled twice, reads 81.3 at both phases. On V3 it reads 3.6% under `fo` in 12 of 13
+    layouts (`archive/fo-unroll/`).
+  - **The mechanism:** the `neon` ceiling rows (`Peak`, `Ceiling/compute`, `FMARoof64`, `WideRoof64`) now run whichever loop wins
+    a short in-process race. Each process prints a `keel-ceiling-race` line, and the gates echo it. gate-p2's maximality check
+    includes `fo2`.
+  - **What it corrects:** 18 published Neoverse-V1 README rows (9 float32, 9 float64) divide by a ceiling about 4.0% below what
+    `fo2` achieves on the same host. They are re-derived by the founding judged pair of the new arm64 eras `fomax` and `fomax64`,
+    which are provisional until that pair lands.
 - **arm64 Sscal is unrolled four vectors per pass and no longer depends on code placement** (#210). Under go1.27.4 the
   old one-vector loop ran 20-43% slower than under go1.27.3, with byte-identical instructions.
   - **Cause:** its 48-byte loop spanned two or three 32-byte fetch blocks depending on where the linker put it

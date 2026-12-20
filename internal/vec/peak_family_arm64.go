@@ -30,8 +30,9 @@ import "simd/archsimd"
 const ChainsFO = 18
 
 // PeakFamilyNEON returns every member of the NEON float32 ceiling family, canonical
-// member first. Names are the member's: "fo" (canonical), "x44", and "shared", the
-// neonPeak that was the denominator before #198.
+// member first. Names are the member's: "fo" (canonical), "x44", "shared" (the neonPeak
+// that was the denominator before #198), and "fo2", fo unrolled twice. The bench package's
+// ceiling rows race fo against fo2 and run the winner (#210).
 func PeakFamilyNEON() []PeakKernel {
 	return []PeakKernel{
 		{Name: "fo", Chains: ChainsFO, Lanes: 4, FlopsPerIter: ChainsFO * 4 * 2, Fused: true, Run: neonPeakFO},

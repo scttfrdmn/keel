@@ -32,7 +32,7 @@ import (
 //	WideRoof64/family/<member>/threads=N    the float64 family (PeakFamily64)
 func BenchmarkWideRoof64(b *testing.B) {
 	provenance()
-	for _, k := range vec.PeakKernels64() {
+	for _, k := range ceilingKernels64() {
 		b.Run(k.Name, func(b *testing.B) {
 			for _, procs := range streamThreads {
 				b.Run(fmt.Sprint("threads=", procs), func(b *testing.B) { computeArm64(b, procs, k) })
