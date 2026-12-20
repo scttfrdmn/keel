@@ -54,3 +54,43 @@ unmeasured, not passed.
   (b).
 - **Prediction 3 fails** (`fo2` drops on V2/V3): `fo2` cannot be canonical as it stands, and that
   is reported.
+
+## Result (run `founroll-7186e4f`, 2026-12-20)
+
+**Run.** Started 07:14 and finished 07:41 UTC, with 780 rows per host (13 binaries × 2 passes × 30).
+- The hosts read back as V1 `0xd40`, V2 `0xd4f` and V3 `0xd84`.
+- Teardown printed "fleet is down", and a separate `spawn list` confirmed no `keel-` instance.
+- Files: `run-7186e4f.log` and `tables.txt` (from `tabulate.py`). `loop-phase.txt` gives each tile's
+  loop phase in each binary. Every tile's loop starts at entry+0x114, and `fo2`'s loop is 168 bytes.
+- Every phase claim has at least 4 binaries at each phase: `fo` 9 and 4, `fo2` 8 and 5, float64 `fo`
+  7 and 6, float64 `fo2` 6 and 7.
+
+| Prediction | Verdict | Reading |
+|---|---|---|
+| 1. `fo` on V1 bimodal, following its phase | **failed in 1 of 13** | At 20 mod 32: 78.17–78.18 (4 of 4). At 4 mod 32: 8 of 9 in 80.5–80.8, but s1 reads 80.34. Phase 20 is enough for the low mode; phase 4 is necessary but not enough for the high one. |
+| 2. `fo2` ≥ 80.5 at both phases on V1, spread ≤ 0.5% | **held** | 81.26–81.30 at both phases, spread 0.05%. This is **0.7% above `fo`'s high mode and 4.0% above its low mode.** |
+| 3. `fo2` within 0.5% of `fo` on V2 and V3 | **failed on V3** | V2: +0.07 to +0.30%. V3: −3.61 to −0.10%. `fo2` reads 99.5 in 12 of 13 binaries and 103.10 only in s4; `fo` is flat at 103.10–103.20. |
+| 4. float64 | **`fo` failed in 3 of 13; `fo2` held on V1, failed on V3** | V1 `fo`: 39.07–39.08 at phase 20 (6 of 6). At phase 4 it reads 40.34–40.36 in 4 of 7 and 40.14, 39.72 and 39.29 in the other three, so it is not bimodal. V1 `fo2`: 40.62–40.66 at both phases (0.10%). V2 `fo2`: +0.22 to +0.42% over `fo`. V3 `fo2`: within 0.5% only in d4. s4's six samples span 49.8–51.6, which is bistable inside one binary. |
+| 5. 5x16-pb control spread ≤ 0.5% | **held** | V1 0.23%, V2 0.08%, V3 0.10%. |
+
+**By the registered decision rule:** prediction 3 failed, so `fo2` cannot be canonical as it stands.
+Prediction 2 held, so unrolling does remove V1's sensitivity.
+
+**What the run shows that the rule did not anticipate:**
+- **Neither loop shape is a ceiling everywhere.** `fo2` is V1's (81.3) and `fo` is V3's (103.2).
+- **The per-binary maximum of the two is flat on every host and element** (computed after the run,
+  not pre-registered):
+
+  | Host | float32 | float64 |
+  |---|---|---|
+  | V1 | 81.26–81.30 (0.05%) | 40.62–40.66 (0.10%) |
+  | V2 | 87.75–87.88 (0.14%) | 43.86–43.96 (0.22%) |
+  | V3 | 103.10–103.20 (0.10%) | 51.58–51.61 (0.06%) |
+
+- **Remedy (b) as filed is refuted on V1.** It proposed two copies of `fo` at opposite phases. That
+  is bounded by `fo`'s high mode, which is 0.7% under `fo2`, and phase 4 alone did not reach that mode
+  in s1 or in three float64 binaries.
+- **The V1 understatement is larger than #210 filed.** `fo2` exceeds `Peak/neon` by 0.64% at best and
+  by 3.97% in the low-mode builds, the default go1.27.5 layout included. So against a ceiling of 81.3,
+  the 9 float32 V1 README rows overstate percent-of-peak by about 4.0%, not 3.3%. The float64 V1
+  denominator (39.06) is understated by the same 4.0% (40.64 / 39.08).
