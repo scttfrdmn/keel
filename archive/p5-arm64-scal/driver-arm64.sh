@@ -56,7 +56,13 @@ teardown() {
   say "TEARDOWN (driver rc=$rc) — \$$RATE/hr"
   timeout 900 scripts/aws-fleet.sh down || echo "!! 'down' FAILED — read 'spawn list' below"
   say "teardown verification — the LAUNCHER's own list"
-  if timeout 300 spawn list --state running 2>&1 | grep -i 'keel-'; then
+  # An unreadable inventory is UNKNOWN, never "down": this driver's fail-open grep let r2's
+  # fleet bill its whole 4h TTL on 2026-11-29 (prereg.md, #201); driver-c9g.sh already had this.
+  local inv
+  inv="$(timeout 300 spawn list --state running --output json 2>/dev/null || true)"
+  if ! jq -e 'type == "array"' >/dev/null 2>&1 <<<"$inv"; then
+    echo "!! COULD NOT READ 'spawn list': fleet state UNKNOWN, assume it is BILLING. Check by hand."
+  elif jq -e 'any(.[]; .name | startswith("keel-"))' >/dev/null <<<"$inv"; then
     echo "!! A keel- INSTANCE IS STILL RUNNING AND BILLING. Terminate it by hand."
   else
     echo "   no keel- instance in 'spawn list --state running' — fleet is down"

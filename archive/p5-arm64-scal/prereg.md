@@ -28,3 +28,24 @@ apart from header and SELF.
 **Landing** happens only from runs whose sub-gates are GREEN and whose FAILs are criterion 9 on
 Strsm rows. If V1's kernel share fails again, the V1+V2 pair does not land, and that becomes #210's
 next step. The V3 pair can land independently.
+
+## Result (2026-11-28/29, rev `2eed9f7`, go1.27.4): V1+V2 r1 complete, everything else unmeasured
+
+- **V1+V2 r1** completed: gate-p5 54 PASS / 1 FAIL. The FAIL is gate-p3 RED (carried up), on
+  prediction 1's stated unknown: V1 `5x16-pb/neon/kc=128` reached 83.6% net of CI, under 83.7%.
+  **The cause is the denominator, not the kernel.** In this one run, on the one V1 host, the
+  bench binaries cross-built by go1.27.4 read `BenchmarkPeak/neon` at 80.69 and 80.73
+  (`bench-gate-p3-…-2.txt`, `-5.txt`), and the OpenBLAS binary, built on the host by its go1.27.0,
+  read 78.18 (`-8.txt`). Each file's `keel-bench-toolchain` header says which. The kernel read 67.56 (`-2.txt`).
+  The founding runs (go1.27.3 cross-built, go1.27.0 on-host) read the peak at 78.19 in every binary, and the kernel at 86.3% × 78.19 ≈ 67.5.
+  86.25% × 78.19 / 80.7 = 83.6%, the reading. V2's peak read 84.4–84.5 in all three binaries.
+  Strsm passed criterion 9 on both hosts (V1 47.1%, V2 50.5% of 8× peak, REPORTED).
+- **V1+V2 r2** was killed by a signal at 01:56:36Z during provisioning (rc=143; the cause is not
+  established). Its teardown `down` refused, correctly, on an unreadable inventory. The verification
+  then printed "fleet is down": this driver carried #201's fail-open grep, which `driver-c9g.sh`
+  beside it did not. Cost Explorer reads c7g.16xlarge 5.85 h and c8g.48xlarge 5.84 h on 11-29 UTC.
+  That is r1's 1.8 h plus r2's full 4 h TTL, so r2's fleet billed until the TTL, about $41.
+- **V3 r1 and r2** never launched. EC2 was unreachable from the dev host at 01:56:37Z (`dial`
+  errors), and their fail-closed verification said UNKNOWN, as it should.
+- **Landing:** nothing lands. By the rule above, V1's kernel share is #210's next step, and the
+  V3 pair is relaunched from a re-frozen tree. `driver-arm64.sh` now carries the fail-closed check.

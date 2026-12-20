@@ -1,0 +1,193 @@
+keel-pin: mask=0,1,2,3,4,5,6,7 width=8 doms=0,0,0,0,0,0,0,0 nodedoms=1
+keel-bench-cpu: unknown (no model name in /proc/cpuinfo)
+keel-bench-cores: 8 logical
+keel-bench-governor: unknown (no cpufreq)
+keel-bench-clock-mhz: unknown (no cpu MHz field)
+keel-bench-platform: linux/arm64
+keel-bench-toolchain: go1.27.4-X:simd
+keel-bench-backend: neon (available: neon scalar)
+keel-bench-peak-method: measured on this host by BenchmarkPeak (register-only FMA saturation); the formula below is a cross-check, not the denominator (issue #11)
+keel-bench-peak-formula: neon: unavailable (no cpuinfo_max_freq)
+keel-bench-peak-formula: scalar: unavailable (no cpuinfo_max_freq)
+keel-bench-gomaxprocs: 8
+keel-bench-kern: 5x16-pb/neon (available: 8x8/neon 4x16/neon 3x24/neon 5x16-pb/neon 7x12-pb/neon 8x8/scalar 4x16/scalar 3x24/scalar 5x16-pb/scalar 7x12-pb/scalar)
+keel-bench-kern-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern-audit: 8x8/neon=5.750 4x16/neon=5.000 3x24/neon=4.111 5x16-pb/neon=1.556 7x12-pb/neon=1.571
+keel-bench-kern64: 5x8-pb/neon (available: 8x4/neon 4x8/neon 3x12/neon 5x8-pb/neon 7x6-pb/neon 8x4/scalar 4x8/scalar 3x12/scalar 5x8-pb/scalar 7x6-pb/scalar)
+keel-bench-kern64-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern64-audit: 8x4/neon=5.875 4x8/neon=5.000 3x12/neon=4.111 5x8-pb/neon=1.556 7x6-pb/neon=1.571
+keel-bench-openblas: not available (no cgo reference harness built; rebuild with -tags openblas on a host that has OpenBLAS)
+goos: linux
+goarch: arm64
+pkg: github.com/scttfrdmn/keel/bench
+BenchmarkFMAFamily/f32/shared-8         	    8835	    136404 ns/op	        61.50 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    7963	    133937 ns/op	        62.63 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    8598	    134148 ns/op	        62.53 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9493	    135513 ns/op	        61.90 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9477	    136747 ns/op	        61.34 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9428	    136642 ns/op	        61.39 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9339	    134484 ns/op	        62.38 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9018	    135594 ns/op	        61.87 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    9222	    134297 ns/op	        62.46 GFLOP/s
+BenchmarkFMAFamily/f32/shared-8         	    8762	    135043 ns/op	        62.12 GFLOP/s
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973845	       608.0 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1969138	       608.5 ns/op	        26.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973582	       608.3 ns/op	        26.93 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1974106	       607.9 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1974001	       608.0 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1974157	       607.9 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973113	       607.9 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973960	       608.0 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973923	       607.9 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/neon/kc=128-8       	 1973822	       607.9 ns/op	        26.95 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2556922	       469.3 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2556844	       469.3 ns/op	        34.91 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557179	       469.2 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2556672	       469.3 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557587	       469.2 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557188	       469.2 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557579	       469.3 ns/op	        34.91 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557411	       469.2 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557170	       469.3 ns/op	        34.91 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/neon/kc=128-8      	 2557636	       469.2 ns/op	        34.92 GFLOP/s	     16384 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2504067	       478.7 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506340	       478.7 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2503411	       478.8 ns/op	        38.49 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506414	       478.7 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2505810	       478.8 ns/op	        38.49 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506604	       478.8 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506622	       478.7 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2505620	       478.8 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506710	       478.8 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/neon/kc=128-8      	 2506261	       478.8 ns/op	        38.50 GFLOP/s	     18432 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4025246	       298.0 ns/op	        68.72 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4026559	       298.0 ns/op	        68.73 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4027250	       298.0 ns/op	        68.72 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4026633	       298.0 ns/op	        68.74 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4026649	       298.0 ns/op	        68.73 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4026076	       298.0 ns/op	        68.73 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4027263	       298.0 ns/op	        68.73 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4025534	       298.0 ns/op	        68.71 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4026219	       298.0 ns/op	        68.73 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/neon/kc=128-8   	 4027077	       298.0 ns/op	        68.72 GFLOP/s	     20480 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3758744	       319.2 ns/op	        67.37 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759388	       319.2 ns/op	        67.38 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759848	       319.2 ns/op	        67.37 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3760012	       319.2 ns/op	        67.36 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759433	       319.1 ns/op	        67.38 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759518	       319.2 ns/op	        67.37 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3758991	       319.2 ns/op	        67.38 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759662	       319.2 ns/op	        67.37 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3759638	       319.1 ns/op	        67.38 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/neon/kc=128-8   	 3760146	       319.1 ns/op	        67.38 GFLOP/s	     21504 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  237118	      5128 ns/op	         3.195 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  235323	      4945 ns/op	         3.313 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242608	      4945 ns/op	         3.313 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242822	      4947 ns/op	         3.312 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242568	      4944 ns/op	         3.314 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242952	      4947 ns/op	         3.312 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242874	      4943 ns/op	         3.314 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  239068	      4946 ns/op	         3.313 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  242804	      4947 ns/op	         3.312 GFLOP/s	     16384 flops/call
+BenchmarkKernel/8x8/scalar/kc=128-8     	  240021	      4957 ns/op	         3.305 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  270996	      4370 ns/op	         3.749 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274110	      4372 ns/op	         3.748 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274800	      4367 ns/op	         3.752 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274141	      4366 ns/op	         3.753 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274898	      4368 ns/op	         3.751 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274860	      4368 ns/op	         3.751 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274886	      4367 ns/op	         3.752 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274026	      4367 ns/op	         3.752 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274737	      4368 ns/op	         3.751 GFLOP/s	     16384 flops/call
+BenchmarkKernel/4x16/scalar/kc=128-8    	  274959	      4367 ns/op	         3.752 GFLOP/s	     16384 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  265947	      4571 ns/op	         4.033 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266121	      4522 ns/op	         4.076 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266018	      4524 ns/op	         4.074 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266088	      4511 ns/op	         4.086 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  265885	      4510 ns/op	         4.087 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  265936	      4510 ns/op	         4.087 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266108	      4521 ns/op	         4.077 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266080	      4511 ns/op	         4.086 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266028	      4512 ns/op	         4.085 GFLOP/s	     18432 flops/call
+BenchmarkKernel/3x24/scalar/kc=128-8    	  266130	      4540 ns/op	         4.060 GFLOP/s	     18432 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  205909	      5337 ns/op	         3.838 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  222901	      5326 ns/op	         3.846 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  223872	      5340 ns/op	         3.835 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  225339	      5325 ns/op	         3.846 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  193269	      5334 ns/op	         3.839 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  225198	      5325 ns/op	         3.846 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  222976	      5368 ns/op	         3.816 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  225224	      5327 ns/op	         3.844 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  224564	      5339 ns/op	         3.836 GFLOP/s	     20480 flops/call
+BenchmarkKernel/5x16-pb/scalar/kc=128-8 	  225177	      5326 ns/op	         3.845 GFLOP/s	     20480 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  210781	      5763 ns/op	         3.731 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  210339	      5938 ns/op	         3.621 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  211390	      5678 ns/op	         3.787 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  211928	      5869 ns/op	         3.664 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  203890	      5985 ns/op	         3.593 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  211902	      5663 ns/op	         3.797 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  204932	      5942 ns/op	         3.619 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  207093	      5760 ns/op	         3.733 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  208388	      5763 ns/op	         3.732 GFLOP/s	     21504 flops/call
+BenchmarkKernel/7x12-pb/scalar/kc=128-8 	  211082	      5707 ns/op	         3.768 GFLOP/s	     21504 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1710831	       701.5 ns/op	        35.03 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711090	       701.4 ns/op	        35.04 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711471	       701.3 ns/op	        35.04 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711824	       701.4 ns/op	        35.04 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1710331	       701.1 ns/op	        35.05 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1710344	       701.3 ns/op	        35.05 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711341	       701.1 ns/op	        35.05 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711122	       702.7 ns/op	        34.97 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711191	       701.2 ns/op	        35.05 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x12/neon/kc=128-8      	 1711224	       701.3 ns/op	        35.04 GFLOP/s	     24576 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.50 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.52 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.51 GFLOP/s	     32768 flops/call
+BenchmarkKernel/8x16/neon/kc=128-8      	 1000000	      1074 ns/op	        30.52 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1026 ns/op	        31.95 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1028 ns/op	        31.88 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.97 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.98 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.97 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.97 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.98 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.96 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.97 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x32/neon/kc=128-8      	 1000000	      1025 ns/op	        31.97 GFLOP/s	     32768 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4019920	       298.4 ns/op	        68.63 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4020363	       298.5 ns/op	        68.62 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021287	       298.3 ns/op	        68.66 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4020998	       298.4 ns/op	        68.62 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021056	       298.5 ns/op	        68.62 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021159	       298.2 ns/op	        68.69 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021374	       298.4 ns/op	        68.63 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021189	       298.3 ns/op	        68.66 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4020438	       298.4 ns/op	        68.62 GFLOP/s	     20480 flops/call
+BenchmarkKernel/4x20-pb/neon/kc=128-8   	 4021221	       298.4 ns/op	        68.62 GFLOP/s	     20480 flops/call
+BenchmarkPeak/neon-8                    	   10000	    111762 ns/op	        84.44 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111751 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111798 ns/op	        84.41 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111748 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111744 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111740 ns/op	        84.46 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111771 ns/op	        84.43 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111755 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111779 ns/op	        84.43 GFLOP/s
+BenchmarkPeak/neon-8                    	   10000	    111771 ns/op	        84.43 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12303	     97518 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12308	     97498 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12306	     97499 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12306	     97524 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12306	     97516 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12306	     97512 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12304	     97496 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12303	     97508 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12306	     97500 ns/op	        13.44 GFLOP/s
+BenchmarkPeak/scalar-8                  	   12304	     97510 ns/op	        13.44 GFLOP/s
+PASS

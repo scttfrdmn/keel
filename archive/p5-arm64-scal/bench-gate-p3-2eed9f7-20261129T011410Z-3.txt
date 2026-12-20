@@ -1,0 +1,44 @@
+keel-pin: mask=0,1,2,3,4,5,6,7 width=8 doms=0,0,0,0,0,0,0,0 nodedoms=1
+keel-bench-cpu: unknown (no model name in /proc/cpuinfo)
+keel-bench-cores: 8 logical
+keel-bench-governor: unknown (no cpufreq)
+keel-bench-clock-mhz: unknown (no cpu MHz field)
+keel-bench-platform: linux/arm64
+keel-bench-toolchain: go1.27.4-X:simd
+keel-bench-backend: neon (available: neon scalar)
+keel-bench-peak-method: measured on this host by BenchmarkPeak (register-only FMA saturation); the formula below is a cross-check, not the denominator (issue #11)
+keel-bench-peak-formula: neon: unavailable (no cpuinfo_max_freq)
+keel-bench-peak-formula: scalar: unavailable (no cpuinfo_max_freq)
+keel-bench-gomaxprocs: 1
+keel-bench-kern: 5x16-pb/neon (available: 8x8/neon 4x16/neon 3x24/neon 5x16-pb/neon 7x12-pb/neon 8x8/scalar 4x16/scalar 3x24/scalar 5x16-pb/scalar 7x12-pb/scalar)
+keel-bench-kern-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern-audit: 8x8/neon=5.750 4x16/neon=5.000 3x24/neon=4.111 5x16-pb/neon=1.556 7x12-pb/neon=1.571
+keel-bench-kern64: 5x8-pb/neon (available: 8x4/neon 4x8/neon 3x12/neon 5x8-pb/neon 7x6-pb/neon 8x4/scalar 4x8/scalar 3x12/scalar 5x8-pb/scalar 7x6-pb/scalar)
+keel-bench-kern64-class: fma insns-per-fma=1.556 (neon, no arm64 front-end fingerprint (class defaults to fma, §4's strict direction))
+keel-bench-kern64-audit: 8x4/neon=5.875 4x8/neon=5.000 3x12/neon=4.111 5x8-pb/neon=1.556 7x6-pb/neon=1.571
+keel-bench-openblas: not available (no cgo reference harness built; rebuild with -tags openblas on a host that has OpenBLAS)
+keel-bench-flops: name=Sgemm/n=2048 flops=17179869184 formula=2*m*n*k m=2048 n=2048 k=2048
+goos: linux
+goarch: arm64
+pkg: github.com/scttfrdmn/keel/bench
+BenchmarkSgemm/n=2048         	       4	 267269099 ns/op	        64.28 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 269418704 ns/op	        63.77 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 269180566 ns/op	        63.82 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 266882356 ns/op	        64.37 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 268735626 ns/op	        63.93 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 267236543 ns/op	        64.29 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 266987320 ns/op	        64.35 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 267016948 ns/op	        64.34 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 266818653 ns/op	        64.39 GFLOP/s
+BenchmarkSgemm/n=2048         	       4	 266976894 ns/op	        64.35 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111875 ns/op	        84.35 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111737 ns/op	        84.46 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111763 ns/op	        84.44 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111730 ns/op	        84.46 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111750 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111729 ns/op	        84.47 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111746 ns/op	        84.45 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111741 ns/op	        84.46 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111722 ns/op	        84.47 GFLOP/s
+BenchmarkPeak/neon            	   10000	    111740 ns/op	        84.46 GFLOP/s
+PASS

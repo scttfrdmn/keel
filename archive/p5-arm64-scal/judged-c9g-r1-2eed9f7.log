@@ -1,0 +1,17 @@
+
+========== preflight (arm64 c9g, tier=judged, tag=r1, TTL=4h, rate=$8.35/hr)  (01:56:37Z) ==========
+   HEAD=2eed9f7, tree clean, KEEL_GOARCH=arm64, OpenBLAS v0.3.34, era: famax
+
+========== co-tenant census at launch  (01:56:37Z) ==========
+   Searching all AWS regions...
+   failed to list instances: <no value>: failed to get regions: failed to describe regions: operation error EC2: DescribeRegions, https response error StatusCode: 0, RequestID: , request send failed, Post "https://ec2.us-east-1.amazonaws.com/": dial tcp: lookup ec2.us-east-1.amazonaws.com: no such host
+
+========== launch  (01:56:37Z) ==========
+aws-fleet: could not read the launcher's inventory ('spawn list'); refusing to act on an unknown fleet
+
+========== TEARDOWN (driver rc=1) — $8.35/hr  (01:56:38Z) ==========
+aws-fleet: could not read the launcher's inventory ('spawn list'); refusing to act on an unknown fleet
+!! 'down' FAILED — read 'spawn list' below
+
+========== teardown verification — the LAUNCHER's own list  (01:56:38Z) ==========
+!! COULD NOT READ 'spawn list': fleet state UNKNOWN, assume it is BILLING. Check by hand.
