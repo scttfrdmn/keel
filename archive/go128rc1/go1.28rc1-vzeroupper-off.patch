@@ -1,0 +1,20 @@
+diff --git a/src/cmd/compile/internal/amd64/vzeroupper.go b/src/cmd/compile/internal/amd64/vzeroupper.go
+index a4d15fb613..da22f16e7b 100644
+--- a/src/cmd/compile/internal/amd64/vzeroupper.go
++++ b/src/cmd/compile/internal/amd64/vzeroupper.go
+@@ -69,6 +69,7 @@ func vzeroupper(s *ssagen.State, avxEnsured bool) {
+ // of those (including scalar floating-point and 128-bit vector parameters).
+ // The call clobbers the flags, so a run-time AVX check is safe here too.
+ func vzeroupperBeforeCall(s *ssagen.State, call *ssa.Value) {
++	return // keel #210 A/B: compiler-placed VZEROUPPER disabled (CL 869767 arm off)
+ 	if !upperDirtyAtCall(s, call) {
+ 		// There is nothing to clear.
+ 		return
+@@ -99,6 +100,7 @@ func vzeroupperBeforeCall(s *ssagen.State, call *ssa.Value) {
+ // vzeroupperBeforeRet emits a VZEROUPPER immediately before returning from
+ // block b, if one is called for.
+ func vzeroupperBeforeRet(s *ssagen.State, b *ssa.Block) {
++	return // keel #210 A/B: compiler-placed VZEROUPPER disabled (CL 869767 arm off)
+ 	if !upperDirtyAtEnd(s, b) {
+ 		// There is nothing to clear.
+ 		return

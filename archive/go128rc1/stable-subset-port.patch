@@ -1,0 +1,838 @@
+diff --color -ruN headtree/bench/family_amd64_test.go rc1tree/bench/family_amd64_test.go
+--- headtree/bench/family_amd64_test.go	2026-12-19 18:46:58
++++ rc1tree/bench/family_amd64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package bench
+ 
+diff --color -ruN headtree/bench/family_arm64_test.go rc1tree/bench/family_arm64_test.go
+--- headtree/bench/family_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/bench/family_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package bench
+ 
+diff --color -ruN headtree/dispatch.go rc1tree/dispatch.go
+--- headtree/dispatch.go	2026-12-19 18:46:58
++++ rc1tree/dispatch.go	2026-12-19 18:53:14
+@@ -43,7 +43,7 @@
+ // implementation behind it. That is how #40 was found. A claim in a function can
+ // be read by a gate; a claim in a paragraph can only be believed.
+ 
+-// L1Chain and isaLadder are per-build (arch × goexperiment.simd): see
++// L1Chain and isaLadder are per-build (arch × (goexperiment.simd || (go1.28 && goexperiment.simdstable))): see
+ // dispatch_ladder_{amd64,arm64,scalar}.go. L1 is the ladder minus its own unbacked
+ // rungs, exactly as KernChain is for Level 3.
+ 
+diff --color -ruN headtree/dispatch_ladder_amd64.go rc1tree/dispatch_ladder_amd64.go
+--- headtree/dispatch_ladder_amd64.go	2026-12-19 18:46:58
++++ rc1tree/dispatch_ladder_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable))
+ 
+ package keel
+ 
+diff --color -ruN headtree/dispatch_ladder_arm64.go rc1tree/dispatch_ladder_arm64.go
+--- headtree/dispatch_ladder_arm64.go	2026-12-19 18:46:58
++++ rc1tree/dispatch_ladder_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable))
+ 
+ package keel
+ 
+diff --color -ruN headtree/dispatch_ladder_scalar.go rc1tree/dispatch_ladder_scalar.go
+--- headtree/dispatch_ladder_scalar.go	2026-12-19 18:46:58
++++ rc1tree/dispatch_ladder_scalar.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !goexperiment.simd || (!amd64 && !arm64)
++//go:build !(goexperiment.simd || (go1.28 && goexperiment.simdstable)) || (!amd64 && !arm64)
+ 
+ package keel
+ 
+diff --color -ruN headtree/internal/kern/class_amd64.go rc1tree/internal/kern/class_amd64.go
+--- headtree/internal/kern/class_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/class_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/kern/class_arm64.go rc1tree/internal/kern/class_arm64.go
+--- headtree/internal/kern/class_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/class_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/kern/class_nosimd.go rc1tree/internal/kern/class_nosimd.go
+--- headtree/internal/kern/class_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/class_nosimd.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !(goexperiment.simd && (amd64 || arm64))
++//go:build !((goexperiment.simd || (go1.28 && goexperiment.simdstable)) && (amd64 || arm64))
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/kern/kern_amd64.go rc1tree/internal/kern/kern_amd64.go
+--- headtree/internal/kern/kern_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/kern_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/kern/kern_arm64.go rc1tree/internal/kern/kern_arm64.go
+--- headtree/internal/kern/kern_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/kern_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/kern/kern_nosimd.go rc1tree/internal/kern/kern_nosimd.go
+--- headtree/internal/kern/kern_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/kern/kern_nosimd.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !(goexperiment.simd && (amd64 || arm64))
++//go:build !((goexperiment.simd || (go1.28 && goexperiment.simdstable)) && (amd64 || arm64))
+ 
+ package kern
+ 
+diff --color -ruN headtree/internal/l1/l1_amd64.go rc1tree/internal/l1/l1_amd64.go
+--- headtree/internal/l1/l1_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/l1/l1_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package l1
+ 
+diff --color -ruN headtree/internal/l1/l1_arm64.go rc1tree/internal/l1/l1_arm64.go
+--- headtree/internal/l1/l1_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/l1/l1_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package l1
+ 
+diff --color -ruN headtree/internal/l1/l1_nosimd.go rc1tree/internal/l1/l1_nosimd.go
+--- headtree/internal/l1/l1_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/l1/l1_nosimd.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !goexperiment.simd || (!amd64 && !arm64)
++//go:build !(goexperiment.simd || (go1.28 && goexperiment.simdstable)) || (!amd64 && !arm64)
+ 
+ package l1
+ 
+diff --color -ruN headtree/internal/l164/l1_amd64.go rc1tree/internal/l164/l1_amd64.go
+--- headtree/internal/l164/l1_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/l164/l1_amd64.go	2026-12-19 18:53:14
+@@ -4,7 +4,7 @@
+ // Code generated by tools/f64gen from internal/l1/l1_amd64.go. DO NOT EDIT.
+ // Its comments are the float32 original's, copied verbatim.
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package l164
+ 
+diff --color -ruN headtree/internal/l164/l1_arm64.go rc1tree/internal/l164/l1_arm64.go
+--- headtree/internal/l164/l1_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/l164/l1_arm64.go	2026-12-19 18:53:14
+@@ -4,7 +4,7 @@
+ // Code generated by tools/f64gen from internal/l1/l1_arm64.go. DO NOT EDIT.
+ // Its comments are the float32 original's, copied verbatim.
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package l164
+ 
+diff --color -ruN headtree/internal/l164/l1_nosimd.go rc1tree/internal/l164/l1_nosimd.go
+--- headtree/internal/l164/l1_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/l164/l1_nosimd.go	2026-12-19 18:53:14
+@@ -4,7 +4,7 @@
+ // Code generated by tools/f64gen from internal/l1/l1_nosimd.go. DO NOT EDIT.
+ // Its comments are the float32 original's, copied verbatim.
+ 
+-//go:build !goexperiment.simd || (!amd64 && !arm64)
++//go:build !(goexperiment.simd || (go1.28 && goexperiment.simdstable)) || (!amd64 && !arm64)
+ 
+ package l164
+ 
+diff --color -ruN headtree/internal/spill/spill_test.go rc1tree/internal/spill/spill_test.go
+--- headtree/internal/spill/spill_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/spill/spill_test.go	2026-12-19 18:53:14
+@@ -461,7 +461,7 @@
+ // f64CopyProbe is a loop whose body is one add and a two-register rotation, so its
+ // steady state holds exactly two vector register-to-register copies — at each
+ // element type, so the float64 count is read beside its float32 twin.
+-const f64CopyProbe = `//go:build goexperiment.simd && amd64
++const f64CopyProbe = `//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package spillprobe
+ 
+diff --color -ruN headtree/internal/vec/edge_amd64.go rc1tree/internal/vec/edge_amd64.go
+--- headtree/internal/vec/edge_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/edge_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/edge_amd64_test.go rc1tree/internal/vec/edge_amd64_test.go
+--- headtree/internal/vec/edge_amd64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/edge_amd64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/gemm64_amd64.go rc1tree/internal/vec/gemm64_amd64.go
+--- headtree/internal/vec/gemm64_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/gemm64_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -87,7 +87,7 @@
+ 	r = c[1*ldc : 1*ldc+16]
+ 	archsimd.LoadFloat64x8(r[0:8]).Add(c1l).Store(r[0:8])
+ 	archsimd.LoadFloat64x8(r[8:16]).Add(c1h).Store(r[8:16])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ // KernelD4x16 computes C += A·B for one 4x16 float64 tile, one k-step per pass:
+@@ -131,7 +131,7 @@
+ 	r = c[3*ldc : 3*ldc+16]
+ 	archsimd.LoadFloat64x8(r[0:8]).Add(c3l).Store(r[0:8])
+ 	archsimd.LoadFloat64x8(r[8:16]).Add(c3h).Store(r[8:16])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ // KernelD6x16 is the 12-accumulator reference tile, the float64 twin of
+@@ -252,5 +252,5 @@
+ 	r = c[5*ldc : 5*ldc+16]
+ 	archsimd.LoadFloat64x8(r[0:8]).Add(c5l).Store(r[0:8])
+ 	archsimd.LoadFloat64x8(r[8:16]).Add(c5h).Store(r[8:16])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+diff --color -ruN headtree/internal/vec/gemm64_neon.go rc1tree/internal/vec/gemm64_neon.go
+--- headtree/internal/vec/gemm64_neon.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/gemm64_neon.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/gemm_amd64.go rc1tree/internal/vec/gemm_amd64.go
+--- headtree/internal/vec/gemm_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/gemm_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -159,7 +159,7 @@
+ 	r = c[1*ldc : 1*ldc+32]
+ 	archsimd.LoadFloat32x16(r[0:16]).Add(c1l).Store(r[0:16])
+ 	archsimd.LoadFloat32x16(r[16:32]).Add(c1h).Store(r[16:32])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ // Kernel4x32 computes C += A·B for one 4x32 tile, one k-step per pass.
+@@ -214,7 +214,7 @@
+ 	r = c[3*ldc : 3*ldc+32]
+ 	archsimd.LoadFloat32x16(r[0:16]).Add(c3l).Store(r[0:16])
+ 	archsimd.LoadFloat32x16(r[16:32]).Add(c3h).Store(r[16:32])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ // Kernel6x32 is DESIGN.md §4/P2's tile — 12 accumulators, unrolled 4 — and it
+@@ -345,5 +345,5 @@
+ 	r = c[5*ldc : 5*ldc+32]
+ 	archsimd.LoadFloat32x16(r[0:16]).Add(c5l).Store(r[0:16])
+ 	archsimd.LoadFloat32x16(r[16:32]).Add(c5h).Store(r[16:32])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+diff --color -ruN headtree/internal/vec/gemm_neon.go rc1tree/internal/vec/gemm_neon.go
+--- headtree/internal/vec/gemm_neon.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/gemm_neon.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ // NEON SGEMM microkernels — the five #136 candidates. Each computes C += A·B for
+ // one MR×NR tile from k-major packed panels, in the reflected-tile broadcast-A
+diff --color -ruN headtree/internal/vec/loadprobe_arm64_test.go rc1tree/internal/vec/loadprobe_arm64_test.go
+--- headtree/internal/vec/loadprobe_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/loadprobe_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/pb_arm64_test.go rc1tree/internal/vec/pb_arm64_test.go
+--- headtree/internal/vec/pb_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/pb_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/peak_amd64.go rc1tree/internal/vec/peak_amd64.go
+--- headtree/internal/vec/peak_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/peak_arm64.go rc1tree/internal/vec/peak_arm64.go
+--- headtree/internal/vec/peak_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ // The NEON FMA ceiling — the arm64 compute arm of the measured denominator (#11).
+ // peak.go carries the reasoning for why the denominator is MEASURED, not derived,
+diff --color -ruN headtree/internal/vec/peak_family_amd64.go rc1tree/internal/vec/peak_family_amd64.go
+--- headtree/internal/vec/peak_family_amd64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_family_amd64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -249,7 +249,7 @@
+ 	r = c[3*ldc : 3*ldc+32]
+ 	archsimd.LoadFloat32x16(r[0:16]).Add(c3l).Store(r[0:16])
+ 	archsimd.LoadFloat32x16(r[16:32]).Add(c3h).Store(r[16:32])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ // avx512PeakTileD is avx512PeakTile at float64: 4x16/1 with the same hoisting.
+@@ -291,7 +291,7 @@
+ 	r = c[3*ldc : 3*ldc+16]
+ 	archsimd.LoadFloat64x8(r[0:8]).Add(c3l).Store(r[0:8])
+ 	archsimd.LoadFloat64x8(r[8:16]).Add(c3h).Store(r[8:16])
+-	archsimd.ClearAVXUpperBits()
++	// rc1 scratch: compiler places VZEROUPPER
+ }
+ 
+ func peakFamily() []PeakKernel { return PeakFamilyAVX512() }
+diff --color -ruN headtree/internal/vec/peak_family_amd64_test.go rc1tree/internal/vec/peak_family_amd64_test.go
+--- headtree/internal/vec/peak_family_amd64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_family_amd64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/peak_family_arm64.go rc1tree/internal/vec/peak_family_arm64.go
+--- headtree/internal/vec/peak_family_arm64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_family_arm64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/peak_family_arm64_test.go rc1tree/internal/vec/peak_family_arm64_test.go
+--- headtree/internal/vec/peak_family_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_family_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/peak_nosimd.go rc1tree/internal/vec/peak_nosimd.go
+--- headtree/internal/vec/peak_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/peak_nosimd.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !goexperiment.simd || (!amd64 && !arm64)
++//go:build !(goexperiment.simd || (go1.28 && goexperiment.simdstable)) || (!amd64 && !arm64)
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/portprobe_amd64_test.go rc1tree/internal/vec/portprobe_amd64_test.go
+--- headtree/internal/vec/portprobe_amd64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/portprobe_amd64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/probe_arm64_test.go rc1tree/internal/vec/probe_arm64_test.go
+--- headtree/internal/vec/probe_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/probe_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/rawneon_arm64_test.go rc1tree/internal/vec/rawneon_arm64_test.go
+--- headtree/internal/vec/rawneon_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/rawneon_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_amd64_f64_test.go rc1tree/internal/vec/vec_amd64_f64_test.go
+--- headtree/internal/vec/vec_amd64_f64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_amd64_f64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_amd64_test.go rc1tree/internal/vec/vec_amd64_test.go
+--- headtree/internal/vec/vec_amd64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_amd64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_arm64_f64_test.go rc1tree/internal/vec/vec_arm64_f64_test.go
+--- headtree/internal/vec/vec_arm64_f64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_arm64_f64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_arm64_test.go rc1tree/internal/vec/vec_arm64_test.go
+--- headtree/internal/vec/vec_arm64_test.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_arm64_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_avx2.go rc1tree/internal/vec/vec_avx2.go
+--- headtree/internal/vec/vec_avx2.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_avx2.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -69,12 +69,12 @@
+ func Abs256(x F32x8) F32x8 { return AbsWith256(x, AbsMask256()) }
+ 
+ // I32x8 is the 256-bit int32 vector; see I32x16 on why the alias exists.
+-type I32x8 = archsimd.Int32x8
++type I32x8 = archsimd.Uint32x8
+ 
+ // AbsMask256 returns every float32 bit except the sign, in every lane; see
+ // AbsMask512, which this mirrors including the reason it is the caller's job to
+ // hoist it and the 2026-08-28 change of which bits it holds.
+-func AbsMask256() I32x8 { return archsimd.BroadcastInt32x8(keepMaskI32) }
++func AbsMask256() I32x8 { return archsimd.BroadcastUint32x8(uint32(keepMaskI32)) }
+ 
+ // AbsWith256 is Abs256 with a caller-supplied mask; see AbsWith512, including the
+ // argument for And over AndNot (T27, #117).
+@@ -89,12 +89,12 @@
+ // these two are each other's differential reference, and a twin that diverges is a
+ // twin that stops checking anything.
+ func AbsWith256(x F32x8, mask I32x8) F32x8 {
+-	return x.AsInt32x8().And(mask).AsFloat32x8()
++	return x.ToBits().And(mask).BitsToFloat32()
+ }
+ 
+ // HSum256 sums all 8 lanes, in the fold order ScalarHSum specifies.
+ func HSum256(x F32x8) float32 {
+-	h4 := x.GetLo().Add(x.GetHi()) // lanes i + i+4
++	h4 := x.Lo().Add(x.Hi()) // lanes i + i+4
+ 	var a [4]float32
+ 	h4.StoreArray(&a)
+ 	a[0] += a[2] // lanes i + i+2
+diff --color -ruN headtree/internal/vec/vec_avx2_f64.go rc1tree/internal/vec/vec_avx2_f64.go
+--- headtree/internal/vec/vec_avx2_f64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_avx2_f64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -65,7 +65,7 @@
+ 
+ // I64x4 is the 256-bit int64 vector, aliased so a caller hoisting the abs mask
+ // can name its type.
+-type I64x4 = archsimd.Int64x4
++type I64x4 = archsimd.Uint64x4
+ 
+ // Abs256D clears the sign bit of every lane; see Abs512D on why it is not
+ // Float64x4.Abs().
+@@ -73,18 +73,18 @@
+ 
+ // AbsMask256D returns every float64 bit except the sign, in every lane.
+ // Loop-invariant; hoisting it is the caller's job (#54).
+-func AbsMask256D() I64x4 { return archsimd.BroadcastInt64x4(keepMaskI64) }
++func AbsMask256D() I64x4 { return archsimd.BroadcastUint64x4(uint64(keepMaskI64)) }
+ 
+ // AbsWith256D is Abs256D with a caller-supplied mask, in the And form of
+ // AbsWith256 and AbsWith512D (T27, #117).
+ func AbsWith256D(x F64x4, mask I64x4) F64x4 {
+-	return x.AsInt64x4().And(mask).AsFloat64x4()
++	return x.ToBits().And(mask).BitsToFloat64()
+ }
+ 
+ // HSum256D sums all 4 lanes in ScalarDHSum's halving order from its 4-lane
+ // level on: lanes i + i+2, then the final pair.
+ func HSum256D(x F64x4) float64 {
+-	h2 := x.GetLo().Add(x.GetHi()) // lanes i + i+2
++	h2 := x.Lo().Add(x.Hi()) // lanes i + i+2
+ 	var a [2]float64
+ 	h2.StoreArray(&a)
+ 	return a[0] + a[1] // final pair
+diff --color -ruN headtree/internal/vec/vec_avx512.go rc1tree/internal/vec/vec_avx512.go
+--- headtree/internal/vec/vec_avx512.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_avx512.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -118,7 +118,7 @@
+ // I32x16 is the 512-bit int32 vector, aliased for the same reason F32x16 is:
+ // a caller that hoists the abs mask out of its own loop has to be able to name
+ // the mask's type, and only this package may import simd/archsimd.
+-type I32x16 = archsimd.Int32x16
++type I32x16 = archsimd.Uint32x16
+ 
+ // AbsMask512 returns the mask AbsWith512 wants: every float32 bit EXCEPT the sign,
+ // in every lane. It is loop-invariant, and hoisting it is the *caller's* job because
+@@ -129,7 +129,7 @@
+ // It held the sign bit itself until 2026-08-28, when the op it feeds changed. A
+ // caller that hoists this must be rebuilt with it; nothing outside internal/vec
+ // and internal/l1 can name it, so that is the whole audit.
+-func AbsMask512() I32x16 { return archsimd.BroadcastInt32x16(keepMaskI32) }
++func AbsMask512() I32x16 { return archsimd.BroadcastUint32x16(uint32(keepMaskI32)) }
+ 
+ // AbsWith512 is Abs512 with the mask supplied by the caller rather than built
+ // per call. Same two instructions of real work, minus the broadcast.
+@@ -155,7 +155,7 @@
+ // shipped kernel: 9 VPANDND became 9 VPANDD at identical displacements, so no rate
+ // is re-measured.
+ func AbsWith512(x F32x16, mask I32x16) F32x16 {
+-	return x.AsInt32x16().And(mask).AsFloat32x16()
++	return x.ToBits().And(mask).BitsToFloat32()
+ }
+ 
+ // HSum512 sums all 16 lanes.
+@@ -167,8 +167,8 @@
+ // with; that is off the hot path (one HSum per dot product, never inside a
+ // K-loop).
+ func HSum512(x F32x16) float32 {
+-	h8 := x.GetLo().Add(x.GetHi())   // lanes i + i+8
+-	h4 := h8.GetLo().Add(h8.GetHi()) // lanes i + i+4
++	h8 := x.Lo().Add(x.Hi())   // lanes i + i+8
++	h4 := h8.Lo().Add(h8.Hi()) // lanes i + i+4
+ 	var a [4]float32
+ 	h4.StoreArray(&a)
+ 	a[0] += a[2] // lanes i + i+2
+diff --color -ruN headtree/internal/vec/vec_avx512_f64.go rc1tree/internal/vec/vec_avx512_f64.go
+--- headtree/internal/vec/vec_avx512_f64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_avx512_f64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && amd64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && amd64
+ 
+ package vec
+ 
+@@ -80,7 +80,7 @@
+ 
+ // I64x8 is the 512-bit int64 vector, aliased so a caller hoisting the abs mask
+ // can name its type (the I32x16 reasoning).
+-type I64x8 = archsimd.Int64x8
++type I64x8 = archsimd.Uint64x8
+ 
+ // Abs512D clears the sign bit of every lane.
+ //
+@@ -95,12 +95,12 @@
+ 
+ // AbsMask512D returns the mask AbsWith512D wants: every float64 bit except the
+ // sign, in every lane. Loop-invariant; hoisting it is the caller's job (#54).
+-func AbsMask512D() I64x8 { return archsimd.BroadcastInt64x8(keepMaskI64) }
++func AbsMask512D() I64x8 { return archsimd.BroadcastUint64x8(uint64(keepMaskI64)) }
+ 
+ // AbsWith512D is Abs512D with a caller-supplied mask; the one place the float64
+ // sign-bit trick is written. See AbsWith512 for why it is And and not AndNot.
+ func AbsWith512D(x F64x8, mask I64x8) F64x8 {
+-	return x.AsInt64x8().And(mask).AsFloat64x8()
++	return x.ToBits().And(mask).BitsToFloat64()
+ }
+ 
+ // HSum512D sums all 8 lanes in the halving order ScalarDHSum specifies (lanes
+@@ -108,8 +108,8 @@
+ // HSum512, every fold but the last stays in vector registers: Float64x4 has the
+ // GetLo/GetHi that Float32x4 lacks.
+ func HSum512D(x F64x8) float64 {
+-	h4 := x.GetLo().Add(x.GetHi())   // lanes i + i+4
+-	h2 := h4.GetLo().Add(h4.GetHi()) // lanes i + i+2
++	h4 := x.Lo().Add(x.Hi())   // lanes i + i+4
++	h2 := h4.Lo().Add(h4.Hi()) // lanes i + i+2
+ 	var a [2]float64
+ 	h2.StoreArray(&a)
+ 	return a[0] + a[1] // final pair
+diff --color -ruN headtree/internal/vec/vec_neon.go rc1tree/internal/vec/vec_neon.go
+--- headtree/internal/vec/vec_neon.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_neon.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ // NEON backend: the arm64 shim, 128-bit Float32x4 (four lanes). Structured to
+ // mirror vec_avx512.go exactly — a hot layer of native-typed one-instruction
+diff --color -ruN headtree/internal/vec/vec_neon_f64.go rc1tree/internal/vec/vec_neon_f64.go
+--- headtree/internal/vec/vec_neon_f64.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_neon_f64.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd && arm64
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64
+ 
+ package vec
+ 
+diff --color -ruN headtree/internal/vec/vec_nosimd.go rc1tree/internal/vec/vec_nosimd.go
+--- headtree/internal/vec/vec_nosimd.go	2026-12-19 18:46:58
++++ rc1tree/internal/vec/vec_nosimd.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build !goexperiment.simd || !amd64
++//go:build !(goexperiment.simd || (go1.28 && goexperiment.simdstable)) || !amd64
+ 
+ package vec
+ 
+diff --color -ruN headtree/tools/shapegen/audit_simd_test.go rc1tree/tools/shapegen/audit_simd_test.go
+--- headtree/tools/shapegen/audit_simd_test.go	2026-12-19 18:46:58
++++ rc1tree/tools/shapegen/audit_simd_test.go	2026-12-19 18:53:14
+@@ -1,7 +1,7 @@
+ // Copyright 2026 Scott Friedman
+ // SPDX-License-Identifier: Apache-2.0
+ 
+-//go:build goexperiment.simd
++//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable))
+ 
+ package main
+ 
+@@ -29,7 +29,7 @@
+ // that is toolchain-independent because both sides are built by whichever toolchain
+ // is running. The absolute readings are logged so a bump is visible in the run.
+ //
+-// Tagged goexperiment.simd because the emitted code imports simd/archsimd. The
++// Tagged (goexperiment.simd || (go1.28 && goexperiment.simdstable)) because the emitted code imports simd/archsimd. The
+ // target is always linux/amd64 regardless of host, per the audit's own rule.
+ func TestShippedShapesAuditIdentically(t *testing.T) {
+ 	root, err := repoRoot()
+diff --color -ruN headtree/tools/shapegen/emit.go rc1tree/tools/shapegen/emit.go
+--- headtree/tools/shapegen/emit.go	2026-12-19 18:46:58
++++ rc1tree/tools/shapegen/emit.go	2026-12-19 18:53:14
+@@ -220,7 +220,7 @@
+ 	p("// Copyright 2026 Scott Friedman")
+ 	p("// SPDX-License-Identifier: Apache-2.0")
+ 	p("")
+-	p("//go:build goexperiment.simd && %s", isa.Arch)
++	p("//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && %s", isa.Arch)
+ 	p("")
+ 	p("package vec")
+ 	p("")
+@@ -287,7 +287,7 @@
+ 	}
+ 	// VZEROUPPER on the way out: go1.27 never emits it, and the scalar pack after a
+ 	// kernel call ran 2.2-3.2x slower on janus without it (see internal/vec/gemm_amd64.go, #188).
+-	p("\tarchsimd.ClearAVXUpperBits()")
++	p("\t// rc1 scratch: compiler places VZEROUPPER")
+ 	p("}")
+ 	return b.String()
+ }
+@@ -317,7 +317,7 @@
+ 	p("// Copyright 2026 Scott Friedman")
+ 	p("// SPDX-License-Identifier: Apache-2.0")
+ 	p("")
+-	p("//go:build goexperiment.simd && arm64")
++	p("//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64")
+ 	p("")
+ 	p("package shapegencand")
+ 	p("")
+@@ -478,7 +478,7 @@
+ 	p("// Copyright 2026 Scott Friedman")
+ 	p("// SPDX-License-Identifier: Apache-2.0")
+ 	p("")
+-	p("//go:build goexperiment.simd && arm64")
++	p("//go:build (goexperiment.simd || (go1.28 && goexperiment.simdstable)) && arm64")
+ 	p("")
+ 	p("package shapegencand")
+ 	p("")
