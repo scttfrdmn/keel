@@ -1,0 +1,152 @@
+== gate-p4: Level 2 + derived Level 3 ==
+        rev 193ce364214af8a38adf541608587e238278cab4 tree=clean toolchain=go1.27.5 goexperiment=none
+
+  [32mPASS[0m  no stray git worktrees (this repo is the only registered checkout)
+-- builds --
+  [32mPASS[0m  make build (GOEXPERIMENT=simd)
+  [32mPASS[0m  make stock (scalar path, no experiment)
+  [32mPASS[0m  go vet (GOEXPERIMENT=simd)
+  [32mPASS[0m  go vet (GOEXPERIMENT=simd, linux/amd64)
+
+-- Level 2 and derived Level 3 vs the float64 oracle --
+        the local run exercises the scalar path only (darwin/arm64 has no archsimd);
+        every lattice below is audited from a host that ran it with neon live
+  [32mPASS[0m  [local darwin/arm64] all tests pass
+  [32mPASS[0m  [local, stock toolchain] all tests pass without GOEXPERIMENT=simd
+        assumed, unverifiable: the configured host set is the fleet this gate is meant to measure: .keel-hosts (or $KEEL_REMOTE_HOSTS) is the only statement of that intent, so there is no second source to check it against
+        assumed, unverifiable: each name reaches the machine it is meant to reach: every witness of a host's identity — cpuinfo, the CPU model that enters the record, the hostname itself — is reported BY the host under test, so a name pointed at the wrong machine reports consistently about the wrong machine
+        disk headroom: 3322078 MiB free on /System/Volumes/Data (scratch (mktemp -d)), floor 512 MiB
+        [keel-gvt5] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-gvt5] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+        [keel-gvt4] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-gvt4] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+        [keel-gvt3] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-gvt3] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+  [32mPASS[0m  cross-compiled linux/arm64 test binary (root package: P4 routines vs oracle)
+        builder toolchain go1.27.5-X:simd flags=[-buildmode=exe -compiler=gc -trimpath=true], read off keel.test and not off this shell's go
+        [keel-gvt5] Neoverse-V3 | instance=c9g.4xlarge | virt=? | 16 cpus | 16 cores | smt=1 | 1 sockets | governor=absent | load1=0.00 load5=0.00 load15=0.15 runnable=1/407 | tmux=yes | Linux 7.0.0-1021-aws | L2=2048K L1d=64K L3=49152K | spawn=i-037e34eda54c09960:c9g.4xlarge:ondemand
+  [32mPASS[0m  [keel-gvt5] the P4 lattices pass against the oracle
+        [keel-gvt4] Neoverse-V2 | instance=c8g.4xlarge | virt=? | 16 cpus | 16 cores | smt=1 | 1 sockets | governor=absent | load1=0.00 load5=0.03 load15=0.36 runnable=1/405 | tmux=yes | Linux 7.0.0-1021-aws | L2=2048K L1d=64K L3=36864K | spawn=i-0ae47bd5526815f3b:c8g.4xlarge:ondemand
+  [32mPASS[0m  [keel-gvt4] the P4 lattices pass against the oracle
+        [keel-gvt3] Neoverse-V1 | instance=c7g.4xlarge | virt=? | 16 cpus | 16 cores | smt=1 | 1 sockets | governor=absent | load1=0.00 load5=0.41 load15=0.80 runnable=1/360 | tmux=yes | Linux 7.0.0-1021-aws | L2=1024K L1d=64K L3=32768K | spawn=i-0faaebfcbb21573e2:c7g.4xlarge:ondemand
+  [32mPASS[0m  [keel-gvt3] the P4 lattices pass against the oracle
+  [32mPASS[0m  the lattices ran green with the neon microkernel live (target: keel-gvt3)
+
+-- lattice extent (criteria 1, 2, 3, 5 and 6: coverage is enforced, not trusted) --
+        P3's dispatched microkernel on this host: 5x8-pb/neon
+        Dgemv lattice: trans=N,T alpha=0,1,-0.75 beta=0,1,0.5 incx=1,2,-1 incy=1,2,-1 combos=162
+  [32mPASS[0m  Dgemv: every flag in this gate's statement of the lattice was swept
+  [32mPASS[0m  Dgemv: combination count matches the enumerated sets (162 = 162 over 5 dimensions)
+  [32mPASS[0m  Dgemv: every size this gate requires ran (1..17, 31/32/33, 63/64/65, 500)
+  [32mPASS[0m  Dgemv: every size declares its oracle verification mode (exact up to 65, >= 256 seeded exact entries above it)
+  [32mPASS[0m  Dgemv: differential across backends (neon,scalar)
+  [32mPASS[0m  Dgemv: edge coverage beyond the lattice (rectangular,ldpad,zerodim,argpanic,nonfinite)
+  [32mPASS[0m  Dgemv: derived on the dispatched Level-1 backend (neon), path=keel.Dgemv->internal/l264.Gemv->l164.Dot(row)
+        Dger lattice: alpha=0,1,-0.75 incx=1,2,-1 incy=1,2,-1 combos=27
+  [32mPASS[0m  Dger: every flag in this gate's statement of the lattice was swept
+  [32mPASS[0m  Dger: combination count matches the enumerated sets (27 = 27 over 3 dimensions)
+  [32mPASS[0m  Dger: every size this gate requires ran (1..17, 31/32/33, 63/64/65, 500)
+  [32mPASS[0m  Dger: every size declares its oracle verification mode (exact up to 65, >= 256 seeded exact entries above it)
+  [32mPASS[0m  Dger: differential across backends (neon,scalar)
+  [32mPASS[0m  Dger: edge coverage beyond the lattice (ldpad,rectangular,zerodim,argpanic,nonfinite)
+  [32mPASS[0m  Dger: derived on the dispatched Level-1 backend (neon), path=keel.Dger->internal/l264.Ger->l164.Axpy(row)
+        Dsyrk lattice: uplo=U,L trans=N,T alpha=0,1,-0.75 beta=0,1,0.5 combos=36
+  [32mPASS[0m  Dsyrk: every flag in this gate's statement of the lattice was swept
+  [32mPASS[0m  Dsyrk: combination count matches the enumerated sets (36 = 36 over 4 dimensions)
+  [32mPASS[0m  Dsyrk: every size this gate requires ran (1..17, 31/32/33, 63/64/65, 500)
+  [32mPASS[0m  Dsyrk: every size declares its oracle verification mode (exact up to 65, >= 256 seeded exact entries above it)
+  [32mPASS[0m  Dsyrk: differential across backends (neon,scalar)
+  [32mPASS[0m  Dsyrk: edge coverage beyond the lattice (untouched-triangle,rectangular,ldpad,zerodim,argpanic,nonfinite)
+  [32mPASS[0m  Dsyrk: derived on the same microkernel Dgemm dispatched (5x8-pb/neon), path=keel.Dsyrk->internal/block64.Syrk->block64.gemm(triMask)
+  [32mPASS[0m  Dsyrk: blocked with Dgemm's own parameters (kc=256 mc=70 nc=4096)
+        Dsymm lattice: side=L,R uplo=U,L alpha=0,1,-0.75 beta=0,1,0.5 combos=36
+  [32mPASS[0m  Dsymm: every flag in this gate's statement of the lattice was swept
+  [32mPASS[0m  Dsymm: combination count matches the enumerated sets (36 = 36 over 4 dimensions)
+  [32mPASS[0m  Dsymm: every size this gate requires ran (1..17, 31/32/33, 63/64/65, 500)
+  [32mPASS[0m  Dsymm: every size declares its oracle verification mode (exact up to 65, >= 256 seeded exact entries above it)
+  [32mPASS[0m  Dsymm: differential across backends (neon,scalar)
+  [32mPASS[0m  Dsymm: edge coverage beyond the lattice (unreferenced-triangle,rectangular,ldpad,zerodim,argpanic,nonfinite)
+  [32mPASS[0m  Dsymm: derived on the same microkernel Dgemm dispatched (5x8-pb/neon), path=keel.Dsymm->internal/block64.Symm->block64.gemm(sym-pack)
+  [32mPASS[0m  Dsymm: blocked with Dgemm's own parameters (kc=256 mc=70 nc=4096)
+        Dtrsm lattice: side=L,R uplo=U,L trans=N,T diag=N,U alpha=0,1,-0.75 combos=48
+  [32mPASS[0m  Dtrsm: every flag in this gate's statement of the lattice was swept
+  [32mPASS[0m  Dtrsm: combination count matches the enumerated sets (48 = 48 over 5 dimensions)
+  [32mPASS[0m  Dtrsm: every size this gate requires ran (1..17, 31/32/33, 63/64/65, 500)
+  [32mPASS[0m  Dtrsm: every size declares its oracle verification mode (exact up to 65, >= 256 seeded exact entries above it)
+  [32mPASS[0m  Dtrsm: differential across backends (neon,scalar)
+  [32mPASS[0m  Dtrsm: edge coverage beyond the lattice (unreferenced-triangle,unit-diagonal-ignored,rectangular,multi-block,ldpad,zerodim,argpanic,nonfinite)
+  [32mPASS[0m  Dtrsm: derived on the same microkernel Dgemm dispatched (5x8-pb/neon), path=keel.Dtrsm->internal/block64.Trsm->block64.gemm+unblocked
+  [32mPASS[0m  Dtrsm: blocked with Dgemm's own parameters (kc=256 mc=70 nc=4096)
+
+-- carried from P2 (criterion 4): the K-loop after triangular masking --
+        compile-time property, audited against the linux/arm64 object code the hosts run
+        github.com/scttfrdmn/keel/internal/vec.KernelD8x4: steady-state loop [132,504] 94 insns for 16 arith (5.88 per arith): 0 vector stack refs, 16 reg copies, 8 broadcasts, 32 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+        github.com/scttfrdmn/keel/internal/vec.KernelD4x8: steady-state loop [132,448] 80 insns for 16 arith (5.00 per arith): 0 vector stack refs, 8 reg copies, 4 broadcasts, 30 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+        github.com/scttfrdmn/keel/internal/vec.KernelD3x12: steady-state loop [144,732] 148 insns for 36 arith (4.11 per arith): 0 vector stack refs, 12 reg copies, 6 broadcasts, 63 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+        github.com/scttfrdmn/keel/internal/vec.KernelDPB5x8: steady-state loop [148,1140] 249 insns for 160 arith (1.56 per arith): 0 vector stack refs, 0 reg copies, 0 broadcasts, 0 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+        github.com/scttfrdmn/keel/internal/vec.KernelDPB7x6: steady-state loop [156,1208] 264 insns for 168 arith (1.57 per arith): 0 vector stack refs, 0 reg copies, 0 broadcasts, 0 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+  [32mPASS[0m  0 accumulator spills in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  0 calls in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  0 surviving bounds checks in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  every peak kernel's steady-state loop is still register-only (the denominator is still a ceiling)
+
+-- peak kernels: insns/FMA at or under its recorded ceiling (#145) --
+        the denominator's OWN instruction count. Inflating it lowers measured peak and so RAISES every percent-of-peak figure; the chain-independence and no-memory checks cannot see that
+  [32mPASS[0m  neonPeakTileD audits 1.333333 insns/FMA, at or under its recorded ceiling 1.333334
+  [32mPASS[0m  neonPeakTileU2D audits 1.166667 insns/FMA, at or under its recorded ceiling 1.166667
+  [32mPASS[0m  scalarPeakD audits 1.300000 insns/FMA, at or under its recorded ceiling 1.30
+        check_bce: 728 bounds check(s) across vec+kern+pack+block, all outside the K-loop (provenance; the criterion is the loop-body audit above)
+  [32mPASS[0m  check_bce output recorded as provenance
+
+-- Dsyrk vs Dgemm at 2048 (criterion 7): one invocation, both flop counts checked --
+        -count=10 -benchtime=1s; the bar counts as cleared only net of both confidence intervals
+  [32mPASS[0m  cross-compiled linux/arm64 bench binary (Dgemm + Dsyrk + peak)
+        [keel-gvt5] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+  [32mPASS[0m  every shipped shape's recorded insns/FMA matches the audited object code (8x4/neon=5.875 4x8/neon=5.000 3x12/neon=4.111 5x8-pb/neon=1.556 7x6-pb/neon=1.571)
+        [keel-gvt5] the Dsyrk/Dgemm ratio's inputs: ceiling loop raced in this process (#210): keel-ceiling-race f64 winner=fo fo=51.68 fo2=49.91 gflops best-of-5
+        [keel-gvt5] peak series GFLOP/s: head 51.595, middle 51.6, tail 51.59 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-gvt5] the peak series is bounded in every window and declines in one step but not across both: 1 of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.0120% against a 0.0175% floor, middle->tail +0.0290% against a 0.0246% floor), so the series is a non-monotone excursion and not the monotone decline §5 rule 5 names as throttling -- the resolved step is stated above rather than called a tie (#6, 2026-08-20)
+        [keel-gvt5] flop counts checked: Dgemm 17179869184 = 2*m*n*k, Dsyrk 8594128896 = k*n*(n+1), both at n=2048 k=2048
+        [keel-gvt5] Dsyrk 38.06 GFLOP/s +/- 0.4% [37.79, 38.14] D=2.059 (span 0.92% / interval 0.4467%), Dgemm 39.61 GFLOP/s +/- 0.1% [39.57, 39.64] D=1.4 (span 0.18% / interval 0.1262%), peak 51.6 GFLOP/s +/- 0.0% [51.57, 51.61] D=4 (span 0.08% / interval 0.0194%), one invocation
+        [keel-gvt5] Dsyrk = 73.8% of measured peak (73.4% net of CI) — reported, not a P4 criterion
+        [keel-gvt5] Dgemm = 76.8% of measured peak (76.6% net of CI) — reported, not a P4 criterion
+        [keel-gvt5] criterion 7 interval [95.7%, 96.3%] about a raw 96.1%, bar 85.0%; observed CI Dsyrk +/- 0.4%, Dgemm +/- 0.1%; flip-headroom +6.13% symmetric CI
+  [32mPASS[0m  [keel-gvt5] Dsyrk holds 96.1% of Dgemm's rate at n=2048, 95.7% net of CI (>= 85%)
+        [keel-gvt4] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+        [keel-gvt4] the Dsyrk/Dgemm ratio's inputs: ceiling loop raced in this process (#210): keel-ceiling-race f64 winner=fo2 fo=43.88 fo2=43.98 gflops best-of-5
+        [keel-gvt4] peak series GFLOP/s: head 43.97, middle 43.98, tail 43.97 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-gvt4] the peak series is bounded in every window and declines in one step but not across both: 1 of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.0219% against a 0.0144% floor, middle->tail +0.0219% against a 0.0126% floor), so the series is a non-monotone excursion and not the monotone decline §5 rule 5 names as throttling -- the resolved step is stated above rather than called a tie (#6, 2026-08-20)
+        [keel-gvt4] flop counts checked: Dgemm 17179869184 = 2*m*n*k, Dsyrk 8594128896 = k*n*(n+1), both at n=2048 k=2048
+        [keel-gvt4] Dsyrk 29.24 GFLOP/s +/- 0.5% [29.06, 29.43] D=1.423 (span 1.27% / interval 0.8892%), Dgemm 29.25 GFLOP/s +/- 0.6% [29.08, 29.45] D=1.276 (span 1.26% / interval 0.9915%), peak 43.98 GFLOP/s +/- 0.0% [43.92, 43.98] D=6 (span 0.14% / interval 0.0227%), one invocation
+        [keel-gvt4] Dsyrk = 66.5% of measured peak (66.2% net of CI) — reported, not a P4 criterion
+        [keel-gvt4] Dgemm = 66.5% of measured peak (66.2% net of CI) — reported, not a P4 criterion
+        [keel-gvt4] criterion 7 interval [98.9%, 100.9%] about a raw 100.0%, bar 85.0%; observed CI Dsyrk +/- 0.5%, Dgemm +/- 0.6%; flip-headroom +8.11% symmetric CI
+  [32mPASS[0m  [keel-gvt4] Dsyrk holds 100.0% of Dgemm's rate at n=2048, 98.9% net of CI (>= 85%)
+        [keel-gvt3] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+        [keel-gvt3] the Dsyrk/Dgemm ratio's inputs: ceiling loop raced in this process (#210): keel-ceiling-race f64 winner=fo2 fo=39.10 fo2=40.69 gflops best-of-5
+        [keel-gvt3] peak series GFLOP/s: head 40.63, middle 40.64, tail 40.63 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-gvt3] the peak series is bounded in every window and declines in one step but not across both: 1 of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.0232% against a 0.0388% floor, middle->tail +0.0340% against a 0.0306% floor), so the series is a non-monotone excursion and not the monotone decline §5 rule 5 names as throttling -- the resolved step is stated above rather than called a tie (#6, 2026-08-20)
+        [keel-gvt3] flop counts checked: Dgemm 17179869184 = 2*m*n*k, Dsyrk 8594128896 = k*n*(n+1), both at n=2048 k=2048
+        [keel-gvt3] Dsyrk 26.21 GFLOP/s +/- 0.6% [26.04, 26.45] D=1.281 (span 1.56% / interval 1.2209%), Dgemm 26.96 GFLOP/s +/- 0.6% [26.84, 27.13] D=1.16 (span 1.08% / interval 0.9273%), peak 40.64 GFLOP/s +/- 0.0% [40.57, 40.65] D=4 (span 0.20% / interval 0.0492%), one invocation
+        [keel-gvt3] Dsyrk = 64.5% of measured peak (64.1% net of CI) — reported, not a P4 criterion
+        [keel-gvt3] Dgemm = 66.3% of measured peak (66.1% net of CI) — reported, not a P4 criterion
+        [keel-gvt3] criterion 7 interval [96.0%, 98.2%] about a raw 97.2%, bar 85.0%; observed CI Dsyrk +/- 0.6%, Dgemm +/- 0.6%; flip-headroom +6.70% symmetric CI
+  [32mPASS[0m  [keel-gvt3] Dsyrk holds 97.2% of Dgemm's rate at n=2048, 96.0% net of CI (>= 85%)
+  [32mPASS[0m  every gate host cleared 85% of its own Dgemm (3/3)
+
+-- carried from P3 (criterion 8): the gate P4 edits the code of --
+        the Dsyrk/Dgemm ratio above is a ratio against a number P4 can move, so the
+        denominator's own bar is carried by running the gate that owns it — not by
+        restating a threshold in a second place
+        full output: build/gate-p3-under-p4-193ce36-20261220T153342Z.log (168 lines) — paste it verbatim into the umbrella issue beside this gate's own
+        31 PASS / 0 FAIL / 0 UNMEASURED / 3 BASELINE / 1 REPORTED, verdict: gate-p3: GREEN
+  [32mPASS[0m  gate-p3 is green on this commit (193ce36), so P4's denominator is still the Dgemm P3 measured
+
+-- stated assumptions (trusted, not verified; not verdicts) --
+        each line below is a precondition with no read-back mechanism, so it
+        carries no verdict. What the certificate asserts, it asserts ON these.
+          - the configured host set is the fleet this gate is meant to measure: .keel-hosts (or $KEEL_REMOTE_HOSTS) is the only statement of that intent, so there is no second source to check it against
+          - each name reaches the machine it is meant to reach: every witness of a host's identity — cpuinfo, the CPU model that enters the record, the hostname itself — is reported BY the host under test, so a name pointed at the wrong machine reports consistently about the wrong machine
+
+gate-p4 tally: 68 PASS / 0 FAIL / 0 UNMEASURED / 0 BASELINE / 0 REPORTED
+gate-p4: GREEN
