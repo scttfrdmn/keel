@@ -1,0 +1,14 @@
+neonPeakTile entry address and FMA-loop start per binary, from go tool objdump of the swept binaries. The loop start is the target of the BGE -23(PC); it sits at entry+0x114 and spans 96 bytes in all 13. Mode from tables.txt (V1).
+d0 entry=0x14c2f0 loop=0x14c404 loop%32=4
+d3 entry=0x14c7c0 loop=0x14c8d4 loop%32=20
+d4 entry=0x14c810 loop=0x14c924 loop%32=4
+d5 entry=0x14c860 loop=0x14c974 loop%32=20
+s1 entry=0x7dfb0 loop=0x7e0c4 loop%32=4
+s2 entry=0x6c4e0 loop=0x6c5f4 loop%32=20
+s3 entry=0x64fd0 loop=0x650e4 loop%32=4
+s4 entry=0x167aa0 loop=0x167bb4 loop%32=20
+s5 entry=0xc9790 loop=0xc98a4 loop%32=4
+s6 entry=0x639b0 loop=0x63ac4 loop%32=4
+s7 entry=0xd6dd0 loop=0xd6ee4 loop%32=4
+s8 entry=0xd7800 loop=0xd7914 loop%32=20
+s9 entry=0x62450 loop=0x62564 loop%32=4
