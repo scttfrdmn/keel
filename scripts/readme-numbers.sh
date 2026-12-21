@@ -85,7 +85,7 @@ SCALE_FLOOR_RETIRED=6.0
 ROUTINES='Sgemm Ssyrk Ssymm Strsm' FAM='Scale Peak Ceiling/compute'
 CF_LINE="CEIL_FRACTION=$CEIL_FRACTION"
 # Era f64init types no fraction, and gate-p5 resolves an era its case does not name to an empty bar.
-[[ -n "$S" ]] && { CEIL_FRACTION=""; CF_LINE='  *) CEIL_FRACTION="" ;;'; ROUTINES='Dgemm Dsyrk Dsymm Dtrsm' FAM='Level3F64 FMARoof64 WideRoof64'; }
+[[ -n "$S" ]] && { CEIL_FRACTION=""; CF_LINE='  *) CEIL_FRACTION="" CEIL_DERIVED_FROM="" ;;'; ROUTINES='Dgemm Dsyrk Dsymm Dtrsm' FAM='Level3F64 FMARoof64 WideRoof64'; }
 
 die() { echo "readme-numbers: $*" >&2; exit 1; }
 
@@ -295,7 +295,7 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
       vc = vd[host, r, FILENAME] = vclass(line, rest)
       if (vc == "PASS" || vc == "FAIL") { hasjudged[FILENAME] = 1; judgedBy[host, FILENAME] = 1 }
       # Each recorded pair names its own era, so a page spanning two architectures says both (#196).
-      if (vc == "BASELINE" && match(rest, /in era [a-z0-9]+/)) her[host] = substr(rest, RSTART + 7, RLENGTH - 7)
+      if ((vc == "BASELINE" && match(rest, /in era [a-z0-9]+/)) || match(rest, /NO FRACTION IN FORCE in era [a-z0-9]+/) || match(rest, /\(era [a-z0-9]+\)/)) { her[host] = substr(rest, RSTART, RLENGTH); sub(/^.*era /, "", her[host]); sub(/\)$/, "", her[host]) }
       # The fleet bar AS THE JUDGING LOG STATES IT. The caption named the constant in this script,
       # CEIL_FRACTION, which read 42.8 after era famax judged arm64 at 47.0 (#199).
       if ((vc == "PASS" || vc == "FAIL") && match(rest, /\(>= [0-9.]+%, the fleet bar/)) { b = substr(rest, RSTART + 4); sub(/%.*/, "", b); lfb[FILENAME] = b }
@@ -435,7 +435,7 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
     nfb = 0
     for (i = 1; i <= nh; i++) if ((order[i] in jfh) && (jfh[order[i]] in lfb)) { b = lfb[jfh[order[i]]]; if (!(b in fbs)) { fbs[b] = 1; nfb++; cfl = b } }
     if (nfb > 1) { printf "readme-numbers: the judging logs state %d different fleet bars, and this caption can name one\n", nfb > "/dev/stderr"; exit 3 }
-    if (nfb == 1) cf = cfl
+    cf = (nfb == 1 ? cfl : "")  # a bar no judging log states is not in force (#210: the fomax logs state none, and 42.8 leaked)
     nrb = 0; for (i = 1; i <= nh; i++) if ((order[i] in jfh) && ((order[i], jfh[order[i]]) in lrb)) nrb++
 
     print "| CPU | benchmark | threads | GFLOP/s | denominator |"
@@ -662,7 +662,7 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
     # The era is read off the log rather than named here: a generator that hardcodes the
     # era would keep publishing "pinned8" into the era after it.
     eras = ""; for (k = 1; k <= nbn; k++) eras = eras (k == 1 ? "" : (k == nbn ? " and " : ", ")) (nbn == 1 ? nbo[k] : sprintf("%s (%d)", nbo[k], nbe[nbo[k]]))
-    if (nbn > 0) era = eras
+    era0 = era; if (nbn > 0) era = eras
     bc = (nb == 0 ? "" : sprintf(" A further %d of those pairs %s RECORDED as a candidate baseline in era %s and judged by nothing, so those rows are published as measurements and not as passes (#6).", nb, (nb == 1 ? "is" : "are"), (era == "" ? "the one this log names no id for" : era)))
     # Second unjudged class, second sentence: these rows ran BEFORE the bars existed, so no
     # verdict is available to publish at any strictness. Saying so is not optional -- their
@@ -671,7 +671,7 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
     bc = bc (nu == 0 ? "" : sprintf(" A further %d %s measured under no bar at all -- %s -- so %s no verdict.", nu, (nu == 1 ? "pair was" : "pairs were"), wu, (nu == 1 ? "it is REPORTED and carries" : "they are REPORTED and carry")))
     bc = bc (nn == 0 ? "" : sprintf(" A further %d %s NOISE-LIMITED: %s own intervals cost more than the margin every bar is set by, so no bar could decide %s and %s no verdict (§5 rule 19).", nn, (nn == 1 ? "pair was" : "pairs were"), (nn == 1 ? "its" : "their"), (nn == 1 ? "it" : "them"), (nn == 1 ? "it carries" : "they carry")))
     bc = bc (nsplit == "" ? "" : " A second judged log of the same tree could not decide a row its owning log judged:" nsplit)
-    if (cf == "" && ns > 0) {
+    if (cf == "" && nrb == 0 && ns > 0) {  # a registry-judged host can fail with no fleet bar (#210)
       # The log disagrees with this tree about whether a bar exists. The constants readback
       # above compares this script with gate-p5.sh and cannot see this: the rows come from a
       # LOG, and a log written when a bar was in force carries FAIL verdicts no suspended bar
@@ -680,7 +680,7 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
       printf "readme-numbers: the bar for the judged class is suspended in this tree, but %s shortfall verdict(s) appear in %s -- that log was judged by a bar this tree does not have, so no caption over it can be true\n", ns, FILENAME > "/dev/stderr"
       exit 3
     }
-    if (cf == "") {
+    if (cf == "" && nrb == 0) {  # no fleet bar AND no registry verdict; amd64 is judged per host with no fleet bar (#210)
       # BOTH bars suspended: "clears the bars" would be vacuously true and would read as a
       # pass, which is the one sentence this caption may not print -- a check that could not
       # have come out otherwise is not evidence (DESIGN.md §5 rule 8). No row can fail here,
@@ -727,13 +727,13 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
     }
     # #203: the registry as it stands, read from it -- a founding run log predates its own rows landing.
     if (elem != "") {
-      rs = ""; nreg = 0
+      rs = ""; nreg = 0; nro = 0; res = ""
       for (i = 1; i <= nh; i++) {
-        h = order[i]; rc = 0
-        while ((getline L < reg) > 0) { split(L, F, "\t"); for (j = 1; j <= n; j++) if (F[1] == model[h] && F[3] == era && F[2] ~ ("^share/.*/" R[j] "$")) rc++ }
-        close(reg); nreg += rc; rs = rs (i == 1 ? "" : "; ") sprintf("%s %d of %d", model[h], rc, n)
+        h = order[i]; rc = 0; e = (her[h] != "" ? her[h] : era0)  # each host in the era its own judging log names (#210)
+        while ((getline L < reg) > 0) { split(L, F, "\t"); for (j = 1; j <= n; j++) if (F[1] == model[h] && F[3] == e && F[2] ~ ("^share/.*/" R[j] "$")) rc++ }
+        close(reg); nreg += rc; rs = rs (i == 1 ? "" : "; ") sprintf("%s %d of %d", model[h], rc, n); if (rc > 0 && !(e in rce)) ro[++nro] = e; rce[e] += rc
       }
-      printf "\nAs of this caption, `%s` registers a share baseline in era %s for %d of those %d pairs (%s) and none for the other %d.\n", reg, era, nreg, nr, rs, nr - nreg > "/dev/stderr"
+      for (k = 1; k <= nro; k++) res = res (k == 1 ? "" : (k == nro ? " and " : ", ")) (nro == 1 ? ro[k] : sprintf("%s (%d)", ro[k], rce[ro[k]])); printf "\nAs of this caption, `%s` registers a share baseline in era %s for %d of those %d pairs (%s) and none for the other %d.\n", reg, (nro ? res : era0), nreg, nr, rs, nr - nreg > "/dev/stderr"  # registry counts, not the log'"'"'s BASELINE counts era carries
     }
   }
 ' "${LOGS[@]}" 2>build/.readme-numbers.cap)" || { cat build/.readme-numbers.cap >&2; die "the logs did not yield a complete block; README.md is untouched"; }

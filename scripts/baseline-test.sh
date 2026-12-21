@@ -149,7 +149,7 @@ is 'an unknown scope resolves nothing for amd64' "$(era_current "$T/led-scope-ty
 is 'the shipped ledger: amd64 is in famaxx86' "$(era_current scripts/measurement-eras.tsv amd64)" famaxx86
 is 'the shipped ledger: arm64 is in fomax' "$(era_current scripts/measurement-eras.tsv arm64)" fomax
 era_provisional scripts/measurement-eras.tsv famax && no 'famax read provisional after its transition archive landed' || ok 'famax is closed: its both-arms transition archive landed with its registrations'
-era_provisional scripts/measurement-eras.tsv fomax && ok 'fomax is provisional until its founding judged pair lands (#210)' || no 'fomax read closed before its founding pair landed'
+era_provisional scripts/measurement-eras.tsv fomax && no 'fomax still reads provisional after its founding pair landed' || ok 'fomax is closed: its founding pair r1b + r2 landed 2026-12-21 (#210)'
 era_provisional scripts/measurement-eras.tsv famaxx86 && no 'famaxx86 read provisional after its transition archive landed' || ok 'famaxx86 is closed: its both-arms transition archive landed with its registrations'
 # 5f. float64's own ledger (#193, Scott 2026-10-29): separate files, so neither element's
 #     state can reach the other.
@@ -159,7 +159,7 @@ era_provisional scripts/measurement-eras-f64.tsv f64init && no 'f64init read pro
 is 'reg_file at float32 names the float32 registry' "$(KEEL_ELEM=f32 reg_file judged-runs)" judged-runs.tsv
 is 'reg_file unset is float32' "$(unset KEEL_ELEM; reg_file judged-runs)" judged-runs.tsv
 is 'reg_file at float64 names the float64 registry' "$(KEEL_ELEM=f64 reg_file judged-runs)" judged-runs-f64.tsv
-is 'every float64 registry row is in float64 era f64init, none in a float32 era' "$(awk -F'\t' 'FNR == 1 { c = (FILENAME ~ /judged/) ? 2 : 3 } !/^#/ && NF && $c != "f64init"' scripts/judged-runs-f64.tsv scripts/host-baselines-f64.tsv | wc -l | tr -d ' ')" 0
+is 'every float64 registry row is in a float64 era (measurement-eras-f64.tsv), none in a float32 era' "$(awk -F'\t' 'FILENAME ~ /eras/ { if (!/^#/ && NF) e[$1]; next } FNR == 1 { c = (FILENAME ~ /judged/) ? 2 : 3 } !/^#/ && NF && !($c in e)' scripts/measurement-eras-f64.tsv scripts/judged-runs-f64.tsv scripts/host-baselines-f64.tsv | wc -l | tr -d ' ')" 0
 
 echo "-- era_provisional: a disclosure about the archive, never a permission --"
 # 6. `—` and empty both mean the both-arms transition archive has not landed. The empty

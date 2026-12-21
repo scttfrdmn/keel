@@ -51,9 +51,9 @@ BASE="$(cd "$(mktemp -d)" && pwd -P)" || exit 1
 # test" -- and equally, the operator's real server must be neither read nor perturbed, because
 # case 2 below is BORN of a global variable set on a shared server. Setting one on the server
 # that is hosting a live gate run would reach every session it starts afterwards. TMUX_TMPDIR
-# moves the socket for this shell AND for the detach.sh children it spawns, which is what makes
-# one variable enough; kill-server then takes the whole thing with it.
-export TMUX_TMPDIR="$BASE/tmux"; mkdir -p "$TMUX_TMPDIR"
+# moves the socket for this shell AND the detach.sh children it spawns, once TMUX is unset: inside
+# a session TMUX outranks it, and kill-server took the operator's server down (#210, `make lint`).
+unset TMUX; export TMUX_TMPDIR="$BASE/tmux"; mkdir -p "$TMUX_TMPDIR"
 mkroot() { # mkroot [SED-EXPR] -> path to a root whose detach.sh is optionally mutated
   local t; t="$(mktemp -d "$BASE/rXXXXXX")"; mkdir -p "$t/scripts"
   if [[ $# -gt 0 ]]; then sed -E "$1" "$ROOT/scripts/detach.sh" >"$t/scripts/detach.sh"

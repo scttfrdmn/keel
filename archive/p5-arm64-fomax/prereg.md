@@ -479,3 +479,16 @@ Every tally equals r1b's:
 8. **Verdicts: held.** Exactly the rows in item 7, plus f32-v3's headline.
 
 **Next:** the landing commit over r1b + r2, as described under "After r2".
+
+## Landing (2026-12-21): done as described, and criterion 9 passes on every host
+
+- **Rows:** 65 baselines landed (32 `fomax`, 33 `fomax64`) as medians over r1b + r2. One row is
+  refused, V3 `rate/Sdot/n=1048576` (8.64% spread), and V3's float32 witness row is held with it.
+  Both eras are closed.
+- **A gate defect found by the landing:** V1 and V2 resolved `fleet` with no fleet bar in both eras,
+  so neither run founded their shares. That is fixed, and their 16 share rows land here.
+  `docs/rulings.md` (2026-12-21) has the defect and the float64 question it raises.
+- **README:** all 54 arm64 rows are re-derived, 9 per host per element. No other row moved.
+- **Criterion 9:** each r2 bench file, replayed against the landed README, PASSes on every host.
+  The V1 and V3 float32 corpora replayed against the pre-landing README FAIL, on arm B and on
+  Strsm 8T. That is the pre-registered condition, so #37 closes.

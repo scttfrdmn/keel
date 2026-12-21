@@ -9,6 +9,14 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
+- **The 54 arm64 README rows are re-derived over eras `fomax` and `fomax64`, both now closed** (#210, #37). Each row is pooled
+  over the founding pair r1b (`ac8a91f`) and r2 (`8fa6516`), `archive/p5-arm64-fomax/`. Neoverse-V1's 18 rows now divide by
+  the 81.25 / 40.61 GFLOP/s the raced ceiling measures, not 78.15 / 39.06. V1 Sgemm 1T reads 71.7% of peak, not 75.4%.
+  - **#37 is closed by these rows:** every published Strsm row now comes from a judged pair at MB=128. arm64 Strsm 8T
+    moves +4.1% (V1), +1.6% (V2) and +5.9% (V3) on its previous publication.
+  - **65 baselines land** (32 float32, 33 float64), as medians of the two runs. They include the first per-host shares for
+    V1 and V2 at both elements. One row is refused: V3 `rate/Sdot/n=1048576`, whose two draws are 8.64% apart. V3's
+    float32 witness row is held with it.
 - **The arm64 ceiling is one of two loop shapes, raced per process** (#210, Scott's ruling (d); DESIGN.md P2, 2026-12-20 and 2026-12-21). On Neoverse V1, `fo`'s
   rate followed its loop's 32-byte phase: 78.2 or 80.7 GFLOP/s across 13 layouts (`archive/fo-layout/`).
   - **The new member:** `fo2`, the same loop unrolled twice, reads 81.3 at both phases. On V3 it reads 3.6% under `fo` in 12 of 13
@@ -49,6 +57,21 @@ While the major version is 0, minor versions may contain breaking changes.
     - The arm64 Strsm rows are not yet re-derived. Their pairs were refuted by a go1.27.4 code-placement regression (#210).
 - **`gonumblas/v0.1.1` requires keel `v0.4.0`**, so a Gonum user who depends only on gonumblas gets v0.4.0's faster parallel
   GEMM. Its tests pass on both the simd and stock toolchains against the published module.
+
+### Fixed
+- **A suspended fleet bar now takes its derivation set with it** (#210). In every era without a fleet bar, gate-p5 emptied
+  `CEIL_FRACTION` but kept `CEIL_DERIVED_FROM`. So V1 and V2 resolved as `fleet` hosts with no fleet bar in `fomax` and
+  `fomax64`: their shares printed "NO FRACTION IN FORCE" and never became candidates. That undid #206's per-host ruling
+  at the era boundary.
+- **The README caption no longer states a bar or a count that no judging log does** (#210). Three generator fixes:
+  - **The fleet bar:** with no judging log stating a fleet bar, the caption fell back to gate-p5's 42.8%, which is in force
+    in no current era.
+  - **Judged pairs:** with no fleet bar, it printed "NONE … was judged" over 9 amd64 pairs that were judged against their
+    registered baselines.
+  - **The registry count:** it keyed V1 and V2 to the wrong era, printing "13 of those 24 pairs" for a registry holding 21.
+- **`make lint` no longer kills the operator's tmux server when run inside tmux** (#210). `detach-test.sh` isolates itself
+  by `TMUX_TMPDIR`, but inside a session `TMUX` outranks it, so the test's cleanup `kill-server` took down the default
+  server and the `detach.sh` run hosting it (which then read `died`). It now unsets `TMUX`, and inside a detached run it passes 16 of 16.
 
 ## [0.4.0] - 2026-11-25
 Faster parallel float32 GEMM on every AVX-512 and Graviton host, from two blocking changes. Each was pre-registered, staged and

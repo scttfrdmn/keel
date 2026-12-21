@@ -2517,3 +2517,72 @@ comparison only. The rate arm keeps 5%, because a rate is noisier than a ceiling
 
 **Booked +1 shell** (counter 19707 → 19708), as part of the same correction: arm B is the check that
 should have caught the 18 V1 rows `fo2` corrects. No second credit is claimed for that witness.
+
+## Eras fomax and fomax64 land; a suspended bar takes its derivation set with it (#210, 2026-12-21)
+
+**What landed.** The founding pair r1b (`ac8a91f`) and r2 (`8fa6516`) registers 32 float32 rows in
+`fomax` and 33 float64 rows in `fomax64`. Each row is a median of the two runs, admitted under the
+#178 same-claim ruling (spread ≤ `README_TOL`, 5%). One row is refused: V3 `rate/Sdot/n=1048576`
+(8.64%). V3's float32 witness row is held with it, as V3's was in famax, so that row reads `new`
+and not `owing`. Both eras' transition columns are filled, and both are closed.
+
+**The defect.** gate-p5's era case ended `*) CEIL_FRACTION="" ;;`. It emptied the bar and kept
+`CEIL_DERIVED_FROM="Neoverse-V1|Neoverse-V2"`, so in `fomax` and `fomax64` V1 and V2 resolved
+`fleet` with no fleet bar. Their shares printed "REPORTED, NO FRACTION IN FORCE" and never became
+candidates. famax's case had emptied both on #206's ruling, and the next era boundary undid it.
+- **Exercised by `baseline_state` at production arguments.** At HEAD, V1 and V2 resolve `fleet` in both
+  eras. With the fix, they resolve `new` before the rows land and `registered` after (32 of 32 and 33 of 33).
+  - **Controls:** V3 Sdot reads `new`. Removing V1's Sdot and Ddot rows from a copy reads `owing`. famax's
+    V1 share still reads `registered`.
+- **Not exercisable by replay:** under `KEEL_REPLAY=replay` the share criterion renders UNMEASURED, because
+  no instance identity is read. So the share arm was not replayed.
+- **amd64 unchanged:** `gate-witness.sh` renders of the skx corpus are byte-identical across the fix.
+- **One unreachable side effect.** V1's share in era f64init now reads `owing`, where it read `fleet`, because
+  f64init also takes the `*)` arm. gate-p5 judges only a host's current era, so no run reads that state.
+
+**V1 and V2 float64 shares follow #206 at float64.** #206 ruled per-host baselines for V1 and V2 at float32.
+Under the defect, no float64 share for them was ever founded, and f64init recorded "V1's share reads
+`fleet`". This landing registers their 8 float64 shares by the same convergence (V1 Dgemm 70.70, Dsymm
+70.50, Dsyrk 74.10, Dtrsm 54.20; V2 67.70, 67.65, 67.30, 54.00). That extends a float32 ruling to float64,
+which Scott has not ruled. It is put to him on #210, and removing the 8 rows reverses it.
+
+**The README generator, three caption fixes**, found by regenerating over the new logs:
+- **(a) The fleet bar:** with no judging log stating a fleet bar, the caption fell back to gate-p5's
+  `CEIL_FRACTION`, 42.8. That bar is in force in no current era. amd64's `famaxx86` and arm64's `fomax`
+  both take the `*)` arm.
+- **(b) Judged pairs:** with no fleet bar, the caption took the "NONE … was judged" branch. Over these
+  logs that is false: 9 amd64 pairs PASS against their registered baselines. It also dropped the
+  disclosure of 6 RECORDED, 8 REPORTED and 1 NOISE-LIMITED pairs. That branch now needs no registry
+  verdict either.
+- **(c) The registry count:** the count keyed each host to the era its BASELINE lines name, else to the
+  first log's era. V1 and V2 print no BASELINE line, so they keyed to `f64init`, and the sentence read
+  "13 of those 24 pairs … Neoverse-V2 0 of 4; Neoverse-V1 0 of 4" over a registry holding 21. The
+  count now keys on any line naming the host's era. Its per-era parentheticals are now registry counts,
+  where they had been the log's BASELINE counts.
+- **Neutral on the published page:** at `b260b81` (README unchanged since), the fixed generator and the
+  fixed gate-p5 reproduce both blocks byte-identically, including the single-era count sentence.
+
+**Criterion 9 on the landed rows** (pre-registered r2 item 4): each of r2's six bench files (V1, V2
+and V3 at both elements) was replayed through gate-p5 against the landed README. Criterion 9 PASSes on
+every host, 9 rows each, and each host's denominators reduce to that run's own peak.
+- **Positive control:** the V1 and V3 float32 corpora, replayed against the pre-landing README, FAIL.
+  V1 fails arm B (78.15 is 3.83% from 81.26, past the 1% band). V3 fails Strsm 8T (393.5 lies outside
+  its reference CI [415.6, 418.7]).
+- **What the replay cannot see** (§5 rule 12): its other FAILs are host calls with no corpus entry,
+  rendered unmeasured. Those are the full test suite and gate-p4 and gate-p3. Only criterion 9 was read.
+- **What the replay found:** its readers' self-test failed 3 of 157, because the landing had broken three
+  `baseline-test.sh` assertions. Two came from marking the old eras' README archives `superseded`.
+  `canonical` is per (cpu, era), as ceil8's rows stayed when famax opened, so that was reverted. The
+  third pinned every float64 row to f64init, and it now reads the float64 era ledger. With a planted
+  `fomax` row it counts 1, and over the landed registry it counts 0. 157 of 157 pass.
+- **A second defect, found by running these checks:** `make lint` inside a `detach.sh` session killed the
+  operator's tmux server. detach-test isolates itself by `TMUX_TMPDIR`, which `TMUX` outranks inside a
+  session, so its cleanup `kill-server` reached the default server. The hosting run then read `died`,
+  and detach-test failed its own isolation arms 2 of 16. It now unsets `TMUX`. Re-run inside a detached
+  session, it passes 16 of 16 and the run's status lands (`status=0`). No measured run was live.
+
+**Booked +2 shell** (counter 19708 → 19710): the gate-p5 comment above the fixed era case. The generator,
+baseline-test and detach-test edits are net 0. Paid by the published-evidence fix this commit lands, the 54
+re-derived arm64 README rows. No second credit is claimed, because the 2026-12-20 entry claimed it for the
+instrument.
+

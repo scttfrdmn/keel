@@ -219,7 +219,9 @@ case "$P5_ERA" in
   # Sgemm back to the unbalanced 64.8% would clear 47.0 by 17.8 points. Both Graviton models leave
   # the derivation set and are judged by their own registered rows, as V3 and every amd64 host are.
   famax) CEIL_FRACTION="" CEIL_DERIVED_FROM="" CEIL_NONE_WHY="judged per host: era famax's fleet bar (47.0%, typed 2026-10-28) is RETIRED for per-host baselines (ruled 2026-11-05, #206), because a fleet fraction is set by Strsm and cannot see a GEMM-shaped regression. Every host here is judged by its own registered row in scripts/host-baselines.tsv, less BASELINE_MARGIN" ;;
-  *) CEIL_FRACTION="" ;;
+  # A suspended bar takes its derivation set with it (§5 rule 17(d)). Left set, it kept V1/V2
+  # `fleet` in fomax and fomax64, where no bar is in force, so their shares were never founded (#210).
+  *) CEIL_FRACTION="" CEIL_DERIVED_FROM="" ;;
 esac
 
 # ONE JUDGED CLASS as of 2026-10-05 (ruled on #177; DESIGN.md §4/P5). There were two
