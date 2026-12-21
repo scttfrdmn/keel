@@ -15,12 +15,12 @@ import (
 	"github.com/scttfrdmn/keel/internal/vec"
 )
 
-// THE ARM64 CEILING IS RACED, NOT FIXED (#210, ruling (d), 2026-12-20).
+// THE ARM64 CEILING IS RACED, NOT FIXED (#210, ruling (d), 2026-12-20; margin 2026-12-21).
 //
 // Which loop runs. The "neon" rows of BenchmarkPeak, BenchmarkCeiling/compute,
-// BenchmarkFMARoof64 and BenchmarkWideRoof64 run whichever of the family's two FMA-only
-// loop shapes is faster on this host:
-//   - fo is neonPeakTile;
+// BenchmarkFMARoof64 and BenchmarkWideRoof64 run one of the family's two FMA-only loop
+// shapes:
+//   - fo is neonPeakTile, and runs unless fo2 wins the race by more than raceMargin;
 //   - fo2 is the same loop unrolled twice, neonPeakTileU2.
 //
 // The choice is made once per process by the race below. Neither shape is a ceiling
@@ -34,13 +34,19 @@ import (
 //
 // The one exception to peak_test.go's rule. This choice is made in-process and carries no
 // confidence interval, which is the only place the denominator's process decides anything.
-//   - Where the choice matters, the race cannot lose: on V1 and V3 the gap is 0.6–4%,
-//     against a spread of 0.05–0.10%.
-//   - Where it can lose, the loss is harmless: on V2 the shapes are within 0.07–0.30% of
-//     each other, so either pick is within that of the max. Two processes may disagree by
-//     that much.
-//   - A wrong pick is caught by gate-p2's maximality check, which reads both shapes'
-//     FMAFamily rows every run.
+//   - Why there is a margin: a strict max lost once on V3 (archive/p5-arm64-fomax/, r1
+//     ee89bec). There fo2 is bistable, and its fast mode ties fo. A race caught it fast
+//     (51.69 against 51.60) and picked it, and the row then measured its slow mode, 49.81:
+//     3.5% low. The first version of this comment said the race "cannot lose" on V3; that
+//     claim is VOID.
+//   - Why 1%: it is gate-p2's maximality tolerance (DESIGN.md P2, 2026-10-27). A member
+//     within 1% of the neon row already counts as not beating it, so fo is the max on any
+//     host where fo2 cannot beat it by more.
+//   - What each host picks: V1 fo2, which won all 12 of its r1 races by 3.9–4.2%. V2 fo, since
+//     fo2 is at most 0.43% ahead, inside that tolerance. V3 fo, since fo2's fast mode only
+//     ties it.
+//   - The margin should also make every process on a host pick the same loop. The r1 re-run
+//     tests that (archive/p5-arm64-fomax/prereg.md).
 //
 // What is printed. The winner and both race rates go out as a keel-ceiling-race line, which
 // the gates echo per host (require_bench). The line has no colon after its first word, so it
@@ -48,8 +54,9 @@ import (
 var ceilingRaceLoops = [2]string{"fo", "fo2"}
 
 const (
-	raceRounds = 5  // measured rounds; one warm-up round before them is discarded
-	raceOps    = 64 // peakItersPerOp ops per loop per round, ~7 ms at 81 GFLOP/s
+	raceRounds = 5    // measured rounds; one warm-up round before them is discarded
+	raceOps    = 64   // peakItersPerOp ops per loop per round, ~7 ms at 81 GFLOP/s
+	raceMargin = 0.01 // fo2 must beat fo by more than this, gate-p2's maximality tolerance
 )
 
 // raceBest returns each candidate's best rate over raceRounds rounds, in GFLOP/s.
@@ -79,16 +86,22 @@ func raceBest(runs []func(iters int), flopsPerIter []int) []float64 {
 	return best
 }
 
-// raceWinner returns the index of the faster candidate and its keel-ceiling-race line. A
-// tie keeps index 0, fo.
+// racePick returns 1 only if candidate 1's rate beats candidate 0's by more than
+// raceMargin, and 0 otherwise.
+func racePick(best []float64) int {
+	if best[1] > best[0]*(1+raceMargin) {
+		return 1
+	}
+	return 0
+}
+
+// raceWinner races the candidates and returns racePick's index with the keel-ceiling-race
+// line.
 func raceWinner(elem string, runs []func(iters int), flopsPerIter []int) (int, string) {
 	best := raceBest(runs, flopsPerIter)
-	w := 0
-	if best[1] > best[0] {
-		w = 1
-	}
-	return w, fmt.Sprintf("keel-ceiling-race %s winner=%s %s=%.2f %s=%.2f gflops best-of-%d",
-		elem, ceilingRaceLoops[w], ceilingRaceLoops[0], best[0], ceilingRaceLoops[1], best[1], raceRounds)
+	w := racePick(best)
+	return w, fmt.Sprintf("keel-ceiling-race %s winner=%s %s=%.2f %s=%.2f gflops best-of-%d margin=%g",
+		elem, ceilingRaceLoops[w], ceilingRaceLoops[0], best[0], ceilingRaceLoops[1], best[1], raceRounds, raceMargin)
 }
 
 // member returns the family member with that name, by index. It panics on an absent
@@ -185,6 +198,25 @@ func TestRaceWinnerPicksTheFasterLoop(t *testing.T) {
 	}
 	if w, line := raceWinner("t", []func(int){fast, slow}, []int{1, 1}); w != 0 {
 		t.Errorf("fast, slow: winner %d, want 0 (%s)", w, line)
+	}
+}
+
+// TestRacePickNeedsTheMargin pins the decision on exact rates, so timing noise cannot flake
+// it. The rows are r1's V3 mis-pick (fo2 0.17% ahead, in its fast mode), V2's widest fo2
+// lead so far (0.43%), and V1's narrowest (3.9%). A strict max picks fo2 on the first two.
+func TestRacePickNeedsTheMargin(t *testing.T) {
+	for _, c := range []struct {
+		fo, fo2 float64
+		want    int
+	}{
+		{51.60, 51.69, 0},
+		{84.20, 84.56, 0},
+		{78.20, 81.25, 1},
+		{81.25, 78.20, 0},
+	} {
+		if got := racePick([]float64{c.fo, c.fo2}); got != c.want {
+			t.Errorf("fo=%.2f fo2=%.2f: picked %d, want %d (margin %g)", c.fo, c.fo2, got, c.want, raceMargin)
+		}
 	}
 }
 

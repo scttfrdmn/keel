@@ -448,6 +448,9 @@ esac
 # comparing intervals instead of points. Still narrower than any optimistic rounding, so once the
 # intervals miss it stays a "same claim" test.
 README_TOL=0.05
+# Arm B's own band (ruled 2026-12-20, #210): the published 1-thread peak against this run's.
+# A ceiling reproduces within 0.19% across 40 judged runs on 6 hosts; 5% hid V1's 3.81% error.
+README_PEAK_TOL=0.01
 # At KEEL_ELEM=f64 criterion 9 re-measures README's float64 block, which has markers of its own (#203).
 README_SFX=""; [[ "$KEEL_ELEM" == f64 ]] && README_SFX=-f64
 README_BEGIN="<!-- keel-numbers$README_SFX: begin -->"
@@ -1883,12 +1886,10 @@ else
         # not `<`: readme-numbers.sh prints p1 ROUNDED and computes p8 from the UNROUNDED value,
         # so Intel's 192.6 / 1541.2 pair sits exactly ON the 8·hw(p1) endpoint — written `<`
         # this arm would refuse a correct row in the first data it ever saw. PEAK1 is the
-        # measured tie and require_bench guarantees it resolves; the tolerance against it is
-        # README_TOL because that comparison is a published median against one run's reading,
-        # which is the same kind of comparison the rate arm already makes at 5%.
+        # measured tie and require_bench guarantees it resolves; its band is README_PEAK_TOL.
         RDV=""
         [[ "$RMATCH" -gt 0 ]] && RDV="$(awk -v o="$RDEN1" -v m="$RDENT" -v t="$P5_THREADS" \
-          -v p="$PEAK1" -v tol="$README_TOL" -v pk="$GATE_PEAK" 'BEGIN{
+          -v p="$PEAK1" -v tol="$README_PEAK_TOL" -v pk="$GATE_PEAK" 'BEGIN{
           n=split(o,A," "); k=split(m,B," ")
           for(i=1;i<=n;i++) if(A[i]!=A[1]){printf "its 1-thread rows divide by %s and also by %s, so this host publishes more than one peak", A[1], A[i]; exit}
           for(i=1;i<=k;i++) if(B[i]!=B[1]){printf "its %d-thread rows divide by %s and also by %s, so this host publishes more than one peak", t, B[1], B[i]; exit}
@@ -1906,7 +1907,7 @@ else
           e=2*(int(b*10^D+0.5)-t*int(a*10^D+0.5)); if(e<0)e=-e
           if(!(e<=t*10^(D-da))){printf "%s at 1 thread and %s at %d differ from that peak times %d by %.4g, past the %.4g its own printed resolution allows", a, b, t, t, e/(2*10^D), t/(2*10^da); exit}
           f=(a-p)/p; if(f<0)f=-f
-          if(!(f<=tol)){printf "published peak %s is %.2f%% from the %s this run measured (%s)", a, 100*f, pk, p; exit}
+          if(!(f<=tol)){printf "published peak %s is %.2f%% from the %s this run measured (%s), past the %g%% band", a, 100*f, pk, p, 100*tol; exit}
           printf "ok %s / %s", a, b }')"
         # Fail CLOSED on an absent verdict: RMATCH>0 means the awk above ran, so an empty RDV is a
         # broken arm, and reading empty as "nothing to report" would pass the column silently.

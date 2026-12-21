@@ -9,16 +9,22 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
-- **The arm64 ceiling is the faster of two loop shapes, chosen per process** (#210, Scott's ruling (d); DESIGN.md P2, 2026-12-20). On Neoverse V1, `fo`'s
+- **The arm64 ceiling is one of two loop shapes, raced per process** (#210, Scott's ruling (d); DESIGN.md P2, 2026-12-20 and 2026-12-21). On Neoverse V1, `fo`'s
   rate followed its loop's 32-byte phase: 78.2 or 80.7 GFLOP/s across 13 layouts (`archive/fo-layout/`).
   - **The new member:** `fo2`, the same loop unrolled twice, reads 81.3 at both phases. On V3 it reads 3.6% under `fo` in 12 of 13
     layouts (`archive/fo-unroll/`).
-  - **The mechanism:** the `neon` ceiling rows (`Peak`, `Ceiling/compute`, `FMARoof64`, `WideRoof64`) now run whichever loop wins
-    a short in-process race. Each process prints a `keel-ceiling-race` line, and the gates echo it. gate-p2's maximality check
-    includes `fo2`.
+  - **The mechanism:** the `neon` ceiling rows (`Peak`, `Ceiling/compute`, `FMARoof64`, `WideRoof64`) now run `fo` unless `fo2`
+    beats it by more than 1% in a short in-process race. Each process prints a `keel-ceiling-race` line, and the gates echo it.
+    gate-p2's maximality check includes `fo2`.
+  - **Why the margin:** a strict max lost once in the first judged run. On V3 `fo2` is bistable, and its fast mode ties `fo`. One
+    race picked it fast, and the row then read its slow mode, 3.5% low. gate-p2 passed that row, a blind spot filed as #211.
   - **What it corrects:** 18 published Neoverse-V1 README rows (9 float32, 9 float64) divide by a ceiling about 4.0% below what
     `fo2` achieves on the same host. They are re-derived by the founding judged pair of the new arm64 eras `fomax` and `fomax64`,
     which are provisional until that pair lands.
+- **Criterion 9 checks a host's published 1-thread peak against this run's at 1%, not 5%** (#210, ruled 2026-12-20).
+  A ceiling reproduces within 0.19% across 40 judged runs on 6 hosts, but the 5% band let V1's published 78.15 pass
+  3.81% under the 81.245 the first judged `fomax` run measured. Replaying that run's V1 log fails the check at 1% and
+  passes it at 5%.
 - **arm64 Sscal is unrolled four vectors per pass and no longer depends on code placement** (#210). Under go1.27.4 the
   old one-vector loop ran 20-43% slower than under go1.27.3, with byte-identical instructions.
   - **Cause:** its 48-byte loop spanned two or three 32-byte fetch blocks depending on where the linker put it

@@ -2485,3 +2485,35 @@ The max was computed after the run, not predicted, so the founding judged pair o
   gate-p2), the `fo2` member in gate-p2's maximality loop, and one new baseline-test assertion.
 - **When the rows are corrected:** the credit is for the instrument fix. The rows themselves are
   re-derived when the pair lands.
+
+## The race keeps fo unless fo2 wins by more than 1%, and arm B gets its own 1% band (#210, ruled 2026-12-20 and 2026-12-21)
+
+**Rulings (Scott, in session):** on criterion 9, "recommendation accepted - proceed" (2026-12-20). On
+the race, "approved" (2026-12-21, recorded on #210). Four parts: the race takes a 1% margin, r1 is
+re-run on all three fleets, the maximality blind spot is filed (#211) and not fixed now, and arm B's
+band lands with the race fix.
+
+**The margin.** r1 (`ee89bec`) ran 36 races. One picked the wrong loop: gate-p2's float64 process on
+V3 raced `fo2` 51.69 against `fo` 51.60, and `FMARoof64/neon` then read 49.81 [49.78, 51.49], 3.5%
+under `fo`. `fo2` is bistable on V3 (`archive/fo-unroll/`), and the race caught its fast mode. A 1%
+margin is gate-p2's maximality tolerance (DESIGN.md P2, 2026-10-27). It keeps `fo` on V3, where
+`fo2`'s fast mode only ties it, and on V2, where `fo2` led by 0.06–0.43%. It keeps `fo2` on V1, which
+led by 3.9–4.2% in all 12 r1 races. Two claims in DESIGN.md's 2026-12-20 bullet are VOID: "It is
+decided wherever it matters" and "a wrong pick is caught per host".
+
+**Arm B's band.** Criterion 9's arm B compared a host's published 1-thread peak against this run's
+at `README_TOL`, 5%. Across 40 archived judged runs on 6 hosts, each host's ceiling reproduces
+within 0.19% (V1's two layout modes aside), so 5% is 26 times the spread it guards. It let V1's
+published 78.15 pass 3.81% under r1's measured 81.245. `README_PEAK_TOL=0.01` is the band for this
+comparison only. The rate arm keeps 5%, because a rate is noisier than a ceiling.
+- **Positive control:** gate-p5 replayed against r1's V1 float32 bench file
+  (`bench-gate-p5-ee89bec-keel-gvt3-20261220T165849Z-2.txt`). It FAILs arm B at 1% ("published peak
+  78.15 is 3.81% from the Peak/neon this run measured (81.245), past the 1% band") and passes it at 5%.
+- **amd64 unchanged:** `gate-witness.sh` renders of the skx corpus, with HEAD's gate-p5 and the new
+  one in the same tree, differ in one line: the `, past the 1% band` suffix on skx's arm-B FAIL,
+  which fails at both bands (208.7 published against 192.6, 8.36%).
+- **What 1% catches:** 2 of the 6 published arm64 peaks, V1's 78.15 and 39.06, which are 3.8–3.9%
+  under r1's 81.25 and 40.63. The other four are within 0.26%.
+
+**Booked +1 shell** (counter 19707 → 19708), as part of the same correction: arm B is the check that
+should have caught the 18 V1 rows `fo2` corrects. No second credit is claimed for that witness.
