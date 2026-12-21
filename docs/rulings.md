@@ -2493,12 +2493,12 @@ the race, "approved" (2026-12-21, recorded on #210). Four parts: the race takes 
 re-run on all three fleets, the maximality blind spot is filed (#211) and not fixed now, and arm B's
 band lands with the race fix.
 
-**The margin.** r1 (`ee89bec`) ran 36 races. One picked the wrong loop: gate-p2's float64 process on
+**The margin.** r1 (`ee89bec`) ran 54 races, counted from its raw bench files. One picked the wrong loop: gate-p2's float64 process on
 V3 raced `fo2` 51.69 against `fo` 51.60, and `FMARoof64/neon` then read 49.81 [49.78, 51.49], 3.5%
 under `fo`. `fo2` is bistable on V3 (`archive/fo-unroll/`), and the race caught its fast mode. A 1%
 margin is gate-p2's maximality tolerance (DESIGN.md P2, 2026-10-27). It keeps `fo` on V3, where
 `fo2`'s fast mode only ties it, and on V2, where `fo2` led by 0.06–0.43%. It keeps `fo2` on V1, which
-led by 3.9–4.2% in all 12 r1 races. Two claims in DESIGN.md's 2026-12-20 bullet are VOID: "It is
+led by 3.9–4.2% in all 22 of its r1 races. Two claims in DESIGN.md's 2026-12-20 bullet are VOID: "It is
 decided wherever it matters" and "a wrong pick is caught per host".
 
 **Arm B's band.** Criterion 9's arm B compared a host's published 1-thread peak against this run's

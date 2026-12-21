@@ -320,3 +320,120 @@ That commit re-freezes the driver for r2, TAG `r2`.
 4. **After the README is re-derived** from r1b and r2, with the float32 and float64 arm64 rows and
    #37's Strsm rows, a gate-p5 replay of each r2 log passes criterion 9 on every host. That replay
    is the check that the regenerated rows are the ones the pair measured. #37 then closes.
+
+## r1b result (`ac8a91f`, 2026-12-21, judged sizes, go1.27.5): the margin held in all 54 races
+
+**Run.** The three RUNs ran from 05:51 to 13:27 UTC, 2h36m + 1h22m + 3h36m, about $106.
+- Every fleet was verified down, by its teardown and by a separate `spawn list` (0 `keel-` instances
+  running).
+- Files: `judged-r1b-<RUN>-ac8a91f.log` with its sub-gate logs, the per-host `bench-gate-p5-…`
+  files, and every candidate TSV. The three RUN logs concatenate byte-exactly to the chain's log.
+
+| RUN | gate-p2 | gate-p4 | gate-p3 | gate-p5 |
+|---|---|---|---|---|
+| f32-v1v2 | GREEN 27/0 | GREEN 65/0 | GREEN 28/0, 2 BASELINE | RED: 52 PASS / 1 FAIL / 0 UNMEASURED / 2 BASELINE / 2 REPORTED |
+| f32-v3 | GREEN 24/0 | GREEN 62/0 | GREEN 25/0, 1 BASELINE | RED: 34 PASS / 1 FAIL / 1 UNMEASURED / 5 BASELINE / 1 REPORTED |
+| f64 | GREEN 30/0 | GREEN 68/0 | GREEN 31/0, 3 BASELINE | RED: 59 PASS / 3 FAIL / 0 UNMEASURED / 7 BASELINE / 3 REPORTED |
+
+**Against the predictions:**
+1. **Race winners: held, 54 of 54.** These are the raw `keel-ceiling-race` lines of every bench file
+   gate-p2 to p5 wrote, not only those the gates echoed. The hosts ran different numbers of bench
+   processes.
+   - V1 picked `fo2` in 22 of 22, by 3.78–4.12%.
+   - V2 picked `fo` in 14 of 14. `fo2` led in every one, by 0.06–0.44%, and never cleared the margin.
+   - V3 picked `fo` in 18 of 18. `fo2` read 96.4–98.2% of `fo` in 17 of them. In the 18th
+     (gate-p3, float32) it read 103.12 against `fo`'s 103.16, its fast mode. That is a near-tie a
+     strict max could have resolved either way.
+   - **Correction to r1's item 1:** counted the same way, r1 also ran 54 races.
+     - V1 picked `fo2` in 22 of 22, by 3.90–4.17%.
+     - V2 picked `fo2` in 14 of 14, by 0.06–0.43%.
+     - V3 picked `fo` in 17 of 18.
+
+     The counts "12", "11 of 12" and "36 races" in that item, in `0da617b`'s commit message and in
+     its first rulings and DESIGN.md text were wrong. The ranges and the one wrong pick stand.
+2. **1-thread ceilings: held.** The gate-p2 readings, all inside ±0.3%:
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 81.25 | 40.61 |
+   | V2 | 84.37 | 42.23 |
+   | V3 | 103.2 | 51.61 |
+
+   - The peak series (head/middle/tail) of every gate had V3 at 103.1–103.2 and 51.52–51.64, above
+     the 102.8/51.4 floors. No slow mode was read.
+   - V2 ranged 84.275–84.395 and 42.175–42.24.
+3. **8-thread ceilings: failed on V1 float32 alone.**
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | **584** | 282.9 |
+   | V2 | 673.9 | 337.6 |
+   | V3 | 824 | 411.9 |
+
+   - V1 float32 read 584, outside 570 ±1.5% (561.5–578.6).
+   - r1's samples on another c7g.16xlarge, with the same loop, were 565.9–574.9. r1b's were
+     580.4–584.9: disjoint, 2.5% apart, while the 1-thread ceiling agreed within 0.01%.
+   - So V1's 8-thread ceiling is a property of the instance, which one run could not show. I
+     anchored ±1.5% on a single draw.
+4. **Maximality: held, at both readings.** gate-p2 failed no member. The largest
+   `family … at X%` line was 100.3% (V2's `fo2`, at both elements), under 101.0.
+5. **Kernel-share candidates: held.**
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 82.9 | 82.9 |
+   | V2 | 81.4 | 81.3 |
+   | V3 | 81.2 | 81.4 |
+
+   - V2 rose 0.2 points on r1, as its denominator moved from `fo2` to `fo`.
+   - My sentence "every gate-p3 and gate-p5 per-host criterion is BASELINE" was too broad, here and in
+     r1. V1's and V2's scaling lines render PASS, "measured and REPORTED, NO FRACTION IN FORCE"
+     (#206). Every per-host *baseline* criterion is BASELINE.
+6. **Criterion 9: held.**
+   - V1's arm B FAILs at both elements: `published peak 78.15 is 3.82% from the Peak/neon this run
+     measured (81.25)` and `39.06 is 3.84% from … (40.62)`.
+   - Arm B PASSes on V2 and V3.
+   - The four #209 rows FAIL. V2 Dgemm 229.1 and Dsymm 228.55, against 214.1 and 213.6. V3 Dgemm
+     309.45 and Dsymm 309.15, against 288.4 and 287.8.
+   - V3 Strsm 8-thread, not predicted, FAILed: 418.6, CI [415.3, 420.8], against the published 393.5.
+     It has two draws now, r1 at 412.9 (a pass) and r1b at 418.6.
+   - Every other rate row PASSes.
+7. **Verdicts: held.** The sub-gates are GREEN on every RUN. gate-p5 is RED:
+   - f32-v1v2 through V1's arm B alone;
+   - f32-v3 through the one-host headline UNMEASURED, and Strsm 8-thread;
+   - f64 through V1's arm B and the four #209 rows.
+
+**VOID: "Between r1b and r2. A reviewed commit registers r1b's candidates," and r2 prediction 2.**
+The same error is in this file's opening plan: "A reviewed commit then registers them… Confirmation
+run r2: judged against r1's registrations." A single run cannot land a baseline. Every candidate
+row says `SINGLE DRAW … NOT landable as-is (§5 rule 16): re-reduce as a median over N archived runs`.
+gate-p5 prints the rule: "landing is BOTH-OR-NEITHER … A single run cannot supply the baseline
+half". The f64init pair followed it (`archive/p5-f64/prereg.md`, "r2 is the second draw … so r2 is
+not judged against a bar either"). r2 is therefore a second draw with nothing landed before it, and
+the rows land over r1b + r2. r2's predictions, corrected before it runs, follow. They replace the
+r2 predictions above.
+
+## r2 predictions (corrected, written from r1b, before r2)
+
+r2 is the second draw on the same three fleets, TAG `r2`, at the commit that adds this section and
+re-freezes the driver. Nothing is registered before it.
+1. **Race winners** as in r1b: V1 `fo2`, V2 and V3 `fo`, in every race.
+2. **1-thread ceilings** within ±0.3% of r1b's item 2. No V3 process reads a `neon` ceiling under
+   102.8 or 51.4.
+3. **8-thread ceilings** within ±1.5% of r1b's item 3, except V1 float32. For V1 float32, r1 and r1b
+   are disjoint, so I predict only that r2 lands within ±1.5% of one of them: 561.5–592.8.
+4. **Maximality.** No member above `neon` by more than 1% net of CI, and every family line at most
+   101.0%.
+5. **Kernel shares** within ±0.5 points of r1b's item 5.
+6. **Per-host baseline criteria all render BASELINE again.** f32-v3's headline is UNMEASURED again.
+   V1's and V2's scaling lines PASS, reported with no fraction.
+7. **Criterion 9 as in r1b.** V1's arm B FAILs at both elements, and the four #209 rows FAIL. V3
+   Strsm 8-thread is not predicted.
+8. **Verdicts.** gate-p2, gate-p4 and gate-p3 are GREEN. gate-p5 is RED on all three RUNs, through
+   exactly the rows in item 7 and f32-v3's headline.
+
+**After r2.** A reviewed commit lands the rows as medians over r1b and r2, by `host-baselines.tsv`'s
+rules: host baselines at both elements, the judged-runs witness rows, the README archives, and both
+eras' transition columns. The README's arm64 rows are re-derived at both elements, including #37's
+Strsm rows. A gate-p5 replay of each r2 log must then pass criterion 9 on every host, and #37
+closes. The first run judged against the landed rows comes after that.

@@ -42,7 +42,7 @@ import (
 //   - Why 1%: it is gate-p2's maximality tolerance (DESIGN.md P2, 2026-10-27). A member
 //     within 1% of the neon row already counts as not beating it, so fo is the max on any
 //     host where fo2 cannot beat it by more.
-//   - What each host picks: V1 fo2, which won all 12 of its r1 races by 3.9–4.2%. V2 fo, since
+//   - What each host picks: V1 fo2, which won all 22 of its r1 races by 3.9–4.2%. V2 fo, since
 //     fo2 is at most 0.43% ahead, inside that tolerance. V3 fo, since fo2's fast mode only
 //     ties it.
 //   - The margin should also make every process on a host pick the same loop. The r1 re-run
