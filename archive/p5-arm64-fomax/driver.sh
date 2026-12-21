@@ -15,6 +15,7 @@
 #   driver.sh RUN TIER TAG   RUN is f32-v1v2, f32-v3 or f64. TIER is explore (4xlarge, the
 #                            whole path, no verdict) or judged. TAG labels the run.
 # Re-frozen for judged r1, after the exploration pass at 193ce36 (prereg.md); SELF below requires it.
+# Re-frozen for the r1 re-run, TAG r1b, under the 1% race margin of 0da617b (prereg.md).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

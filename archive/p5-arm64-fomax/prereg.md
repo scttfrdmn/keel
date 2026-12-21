@@ -237,3 +237,86 @@ c8g.48xlarge reads lower than c8g.4xlarge (84.41 against 87.65).
    - f32-v3: RED, but not through criterion 9. With one host, all of it BASELINE in a fresh era, the
      headline criterion has no host it may judge, so it is UNMEASURED. That is the founding-run
      shape of a one-host fleet, which I did not predict.
+
+## r1 re-run (r1b) and r2 predictions, under the 1% race margin (`0da617b`, judged sizes, go1.27.5)
+
+**Why a re-run.** Scott's ruling of 2026-12-21 on #210 gives the race a 1% margin: `fo2` runs only
+where it beats `fo` by more than 1%. Then r1 is re-run on all three fleets, so that the founding
+pair shares one instrument. The `ee89bec` r1 above stays as evidence and founds nothing. The re-run
+is TAG `r1b`, at the commit that adds this section, which also re-freezes `driver.sh`. The three
+RUNs chain as r1's did, about $105. Arm B of criterion 9 now has its own 1% band
+(`README_PEAK_TOL`, same commit `0da617b`).
+
+**r1b predictions.**
+1. **Race winners**, in every `keel-ceiling-race` line, at both elements:
+   - V1 `fo2`, by at least 3%.
+   - V2 `fo`. `fo2` led by 0.06–0.43% in r1, so it never clears the margin.
+   - V3 `fo`. No V3 process picks `fo2`.
+
+   Every process on a host picks the same loop. A single race off this list fails the prediction.
+2. **1-thread ceilings**, within ±0.3% of these values:
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 81.25 | 40.63 |
+   | V2 | 84.41 | 42.22 |
+   | V3 | 103.2 | 51.59 |
+
+   - V2's values are famax's and f64init's published judged values, which were measured with `fo`.
+   - No V3 process, gate-p2's included, reads a `neon` ceiling under 102.8 or 51.4. Those floors
+     are 0.4% under the values above, against the 3.5% drop of the slow mode.
+3. **8-thread ceilings**, within ±1.5% of these values:
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 570 | 283.8 |
+   | V2 | 675 | 337.4 |
+   | V3 | 824 | 412.1 |
+
+   V1 and V3 are r1's readings. V2's are the published `fo` rows.
+4. **Maximality.** gate-p2 shows no member above `neon` by more than 1% net of CI. Because #211
+   shows that check can be blind, there is a second prediction. Every `family … at X% of …/neon`
+   line reads X ≤ 101.0, on every host at both elements.
+5. **Kernel-share candidates**, `peak/5x16-pb` and `peak/5x8-pb`, are r1's ±0.5 points. V2 rises by up
+   to 0.4, because its denominator moves from `fo2` to `fo`:
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 82.4–83.4 | 82.3–83.3 |
+   | V2 | 80.7–82.1 | 80.6–82.0 |
+   | V3 | 80.8–81.8 | 80.8–81.8 |
+
+   Every gate-p3 and gate-p5 per-host criterion is BASELINE, because neither era has a registration.
+6. **Criterion 9.**
+   - **Arm B fails on V1 at both elements:** 78.15 against about 81.25 (3.8%), and 39.06 against
+     about 40.63 (3.9%), past 1%. This is the correction the campaign exists to make. It passed at 5%
+     in r1.
+   - **Arm B passes on V2 and V3:** each published peak is within 0.3% of item 2's values.
+   - **float64 FAILs on V2 and V3 Dgemm/Dsymm 8-thread, at about +7%**, as in r1. That is #209's
+     balanced partition, and no float64 routine has changed since r1.
+   - **float32 V3 Strsm 8-thread is not predicted.** r1 read +4.9%, 0.1 under the band, so its
+     verdict is a draw from the noise. It is recorded either way.
+   - Every other row's rate arm PASSes, as in r1. The race does not move a routine's rate.
+7. **Verdicts.** gate-p2, gate-p4 and gate-p3 are GREEN on every RUN. gate-p5:
+   - f32-v1v2: RED, through V1's arm B only.
+   - f32-v3: RED, because the headline criterion is UNMEASURED, the one-host fresh-era shape r1
+     showed. It is also red through Strsm 8-thread if that row fails.
+   - f64: RED, through V1's arm B and the four #209 rows.
+
+**Between r1b and r2.** A reviewed commit registers r1b's candidates:
+- host baselines, judged runs and README archives;
+- each era's transition column.
+
+That commit re-freezes the driver for r2, TAG `r2`.
+
+**r2 predictions**, judged against r1b's registrations:
+1. Race winners as in r1b item 1. Ceilings within ±0.3% (1 thread) and ±1.5% (8 threads) of
+   r1b's own readings.
+2. Every per-host criterion r1b registered is judged, and PASSes. No criterion is BASELINE, and on
+   f32-v3 the headline criterion is judged, not UNMEASURED.
+3. Criterion 9 fails as in r1b: V1's arm B at both elements, and the four float64 #209 rows. V3 Strsm
+   8-thread is again not predicted. gate-p5 is RED on f32-v1v2 and f64 through those rows alone.
+   f32-v3 is GREEN unless Strsm 8-thread fails.
+4. **After the README is re-derived** from r1b and r2, with the float32 and float64 arm64 rows and
+   #37's Strsm rows, a gate-p5 replay of each r2 log passes criterion 9 on every host. That replay
+   is the check that the regenerated rows are the ones the pair measured. #37 then closes.
