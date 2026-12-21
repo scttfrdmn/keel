@@ -161,3 +161,79 @@ c8g.48xlarge reads lower than c8g.4xlarge (84.41 against 87.65).
    - float64: PASS on all three. float64 MB is held at 64, and no float64 routine changed.
 7. **Every sub-gate (p4, p3) is GREEN.** gate-p5's verdict is then decided by criterion 9 alone:
    RED on f32-v3, and GREEN on f32-v1v2 and f64 if nothing else fails.
+
+## r1 result (`ee89bec`, 2026-12-20/21, judged sizes, go1.27.5): the race made one wrong pick on V3
+
+**Run.** The three RUNs ran from 16:37 to 00:18 UTC.
+- Every fleet was verified down, both by teardown and by a separate `spawn list`.
+- Files: `judged-r1-<RUN>-ee89bec.log` with its sub-gate logs, the per-host `bench-gate-p5-…`
+  files, and every candidate TSV.
+
+| RUN | gate-p2 | gate-p4 | gate-p5 |
+|---|---|---|---|
+| f32-v1v2 | GREEN | GREEN | **GREEN**: 53 PASS / 0 FAIL / 2 BASELINE / 2 REPORTED |
+| f32-v3 | GREEN | GREEN | RED: 35 PASS / 0 FAIL / 1 UNMEASURED / 5 BASELINE |
+| f64 | GREEN | GREEN | RED: 60 PASS / 2 FAIL / 7 BASELINE / 3 REPORTED |
+
+**Against the predictions:**
+1. **Race winners: failed on V3.**
+   - V1 picked `fo2` in all 12 races, by 3.9–4.2%.
+   - V2 picked `fo2` in all 12, by 0.06–0.43%.
+   - V3 picked `fo` in 11 of 12. The gate-p2 float64 process picked `fo2` (51.69 against `fo`'s
+     51.60). Its `FMARoof64/neon` row then read **49.81, CI [49.78, 51.49]**, about 3.5% under
+     `fo`.
+   - A second V3 race, the float32 gate-p5 sweep, saw `fo2` at 103.23 against `fo`'s 103.38 and
+     picked `fo` by 0.15%.
+   - So on V3, `fo2`'s fast mode ties `fo`, and a race can catch it there and pick it. This is the
+     bistability `archive/fo-unroll/` recorded on s4, where six samples spanned 49.8–51.6. The
+     slow mode then reads during the measurement.
+   - **VOID:** the claim that "the race cannot lose" on V1 and V3, in DESIGN.md P2 (2026-12-20)
+     and `bench/ceiling_race_arm64_test.go`. It is false on V3.
+2. **1-thread ceilings: held**, except that one process.
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 81.25 | 40.63 |
+   | V2 | 84.59 | 42.33 |
+   | V3 | 103.2 | 51.59 |
+
+   The exception is gate-p2's V3 float64 reading, 49.81, the wrong pick above.
+3. **8-thread ceilings: held**, every one within 0.4% of its prediction.
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 570 | 283.8 |
+   | V2 | 676.5 | 338.4 |
+   | V3 | 824 | 412.1 |
+
+4. **Maximality: GREEN, but blind to the wrong pick.**
+   - gate-p2 printed `family fo at 103.6% of FMARoof64/neon` on V3 and did not fail.
+   - The check compares each member's interval with the `neon` row's, and the bimodal `neon` row's
+     interval reaches the fast mode (51.49). So a denominator in two modes widens its own interval
+     and shields itself from the check.
+5. **Kernel-share candidates: held.**
+
+   | | float32 | float64 |
+   |---|---|---|
+   | V1 | 82.9 | 82.8 |
+   | V2 | 81.2 | 81.1 |
+   | V3 | 81.3 | 81.3 |
+
+   Every per-host criterion is BASELINE.
+   - Every V3 process whose readings feed a candidate (gate-p3, gate-p4, gate-p5) raced `fo`. The
+     one wrong pick was in gate-p2, which registers nothing.
+6. **Criterion 9: failed twice.**
+   - **float32 V3 Strsm 8-thread PASSED**, where the prediction was FAIL. It read 412.9, CI
+     [399.8, 421.2], which is +4.9% on the README's 393.5. That is under the 5% band by 0.1.
+   - **float64 FAILED on V2 and V3 Dgemm/Dsymm 8-thread**, where the prediction was PASS:
+     - V2: Dgemm 229.3 against the README's 214.1 (+7.1%), and Dsymm 228.55 against 213.6 (+7.0%).
+     - V3: Dgemm 309.75 against 288.4 (+7.4%), and Dsymm 309.35 against 287.8 (+7.5%).
+   - My clause "no float64 routine changed" was wrong. CHANGELOG [0.4.0] records that the
+     balanced partition reaches the generated float64 nest, unmeasured (#209). This is #209's
+     first judged arm64 reading.
+7. **Sub-gates GREEN: held.** gate-p5's verdicts:
+   - f32-v1v2: GREEN, as predicted.
+   - f64: RED, through criterion 9 as just described.
+   - f32-v3: RED, but not through criterion 9. With one host, all of it BASELINE in a fresh era, the
+     headline criterion has no host it may judge, so it is UNMEASURED. That is the founding-run
+     shape of a one-host fleet, which I did not predict.
