@@ -69,6 +69,9 @@ While the major version is 0, minor versions may contain breaking changes.
   - **Judged pairs:** with no fleet bar, it printed "NONE … was judged" over 9 amd64 pairs that were judged against their
     registered baselines.
   - **The registry count:** it keyed V1 and V2 to the wrong era, printing "13 of those 24 pairs" for a registry holding 21.
+  - **The run's rev:** it took each log's rev from the last sample path anywhere in the log, which can be a registered
+    baseline's citation. Since `1ebbcd3` the float32 caption has named wrong revs: at `b260b81`, 4 of its 6 (`f18f110` for
+    `736f05c`, `f3bbe01` for `e37aa43`). It now reads the run's own `samples archived:` line. The float64 caption was right.
 - **`make lint` no longer kills the operator's tmux server when run inside tmux** (#210). `detach-test.sh` isolates itself
   by `TMUX_TMPDIR`, but inside a session `TMUX` outranks it, so the test's cleanup `kill-server` took down the default
   server and the `detach.sh` run hosting it (which then read `died`). It now unsets `TMUX`, and inside a detached run it passes 16 of 16.

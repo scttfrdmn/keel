@@ -205,8 +205,8 @@ BLOCK="$(awk -v routines="$ROUTINES" -v cf="$CEIL_FRACTION" -v fam="$FAM" -v ele
   {
     line = strip($0)
     # Run-wide provenance, before the host-tag guard or the guard skips it. The sha comes off
-    # a sample path: "green on this commit (sha)" prints only when GREEN, so reds lost the rev.
-    if (match(line, /bench-gate-p5-[0-9a-f]{7,40}-/)) { frev[FILENAME] = substr(line, RSTART + 14, RLENGTH - 15) }
+    # the OWN sample path of the run: any path let the archive a baseline cites name f18f110 for 736f05c (#210).
+    if (match(line, /samples archived: [^ ]*bench-gate-p5-[0-9a-f]{7,40}-/)) { frev[FILENAME] = substr(line, RSTART, RLENGTH); sub(/.*bench-gate-p5-/, "", frev[FILENAME]); sub(/-$/, "", frev[FILENAME]) }
     if (match(line, /^-- scaling at 8 cores on [0-9]+\^3/)) { nsz = substr(line, RSTART + 25, RLENGTH - 27) }
     if (era == "" && match(line, /in era [a-z0-9]+/)) { era = substr(line, RSTART + 7, RLENGTH - 7) }
     if (match(line, /\[[a-zA-Z0-9_.-]+\]/) == 0) next

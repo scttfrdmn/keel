@@ -2561,6 +2561,17 @@ which Scott has not ruled. It is put to him on #210, and removing the 8 rows rev
   where they had been the log's BASELINE counts.
 - **Neutral on the published page:** at `b260b81` (README unchanged since), the fixed generator and the
   fixed gate-p5 reproduce both blocks byte-identically, including the single-era count sentence.
+- **(d) The run's rev, found after the landing commit (`6136eae`), and wrong in published output.** Each
+  log's rev was the last `bench-gate-p5-<sha>-` path anywhere in the log. A registered baseline's
+  "recomputable from" citation is such a path, so the float32 caption has dated rows by the wrong runs
+  since `1ebbcd3` (2026-11-02).
+  - **Witness:** at `b260b81`, 4 of the caption's 6 named revs were wrong: `f18f110` twice for `736f05c`
+    (whose log reads `HEAD=736f05c, tree clean`), and `f3bbe01` twice for `e37aa43`. In `6136eae`, 2 of 6
+    are wrong.
+  - **The fix:** the rev now comes from the run's own `samples archived:` line. Every one of the 39 logs
+    in both manifests carries exactly one such rev, equal to its filename's. Replayed at `b260b81`, the
+    fix changes exactly those 4 revs and nothing else. The float64 caption's revs were already right.
+  - **Net 0 shell**, so no credit is claimed.
 
 **Criterion 9 on the landed rows** (pre-registered r2 item 4): each of r2's six bench files (V1, V2
 and V3 at both elements) was replayed through gate-p5 against the landed README. Criterion 9 PASSes on
