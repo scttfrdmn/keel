@@ -437,3 +437,45 @@ rules: host baselines at both elements, the judged-runs witness rows, the README
 eras' transition columns. The README's arm64 rows are re-derived at both elements, including #37's
 Strsm rows. A gate-p5 replay of each r2 log must then pass criterion 9 on every host, and #37
 closes. The first run judged against the landed rows comes after that.
+
+## r2 result (`8fa6516`, 2026-12-21, judged sizes, go1.27.5): all eight predictions held
+
+**Run.** The three RUNs ran from 13:39 to 21:17 UTC, 2h36m + 1h23m + 3h37m, about $106.
+- Every fleet was verified down, by its teardown and by a separate `spawn list` (0 `keel-` instances
+  running).
+- Files: `judged-r2-<RUN>-8fa6516.log` with its sub-gate logs, the per-host `bench-gate-p5-…`
+  files, and every candidate TSV. The RUN logs concatenate byte-exactly to the chain's log.
+- Each RUN log names the gate-p4 log archived beside it, and each gate-p4 log names its gate-p3 log.
+
+Every tally equals r1b's:
+
+| RUN | gate-p2 | gate-p4 | gate-p3 | gate-p5 |
+|---|---|---|---|---|
+| f32-v1v2 | GREEN 27/0 | GREEN 65/0 | GREEN 28/0, 2 BASELINE | RED: 52 PASS / 1 FAIL / 0 UNMEASURED / 2 BASELINE / 2 REPORTED |
+| f32-v3 | GREEN 24/0 | GREEN 62/0 | GREEN 25/0, 1 BASELINE | RED: 34 PASS / 1 FAIL / 1 UNMEASURED / 5 BASELINE / 1 REPORTED |
+| f64 | GREEN 30/0 | GREEN 68/0 | GREEN 31/0, 3 BASELINE | RED: 59 PASS / 3 FAIL / 0 UNMEASURED / 7 BASELINE / 3 REPORTED |
+
+1. **Race winners: held, 54 of 54.**
+   - V1 picked `fo2` in 22 of 22, by 3.91–4.17%.
+   - V2 picked `fo` in 14 of 14, with `fo2` ahead by 0.05–0.47%.
+   - V3 picked `fo` in 18 of 18. Three of those were near-ties, with `fo2` at 99.92, 99.92 and
+     99.98% of `fo` (its fast mode). The margin kept `fo` each time.
+2. **1-thread ceilings: held.** From gate-p2: V1 81.26/40.61, V2 84.35/42.22, V3 103.2/51.59, each
+   within 0.04% of r1b. V3's peak series stayed at or above 103.1 and 51.535.
+3. **8-thread ceilings: held.**
+   - V1 582.9/287, V2 674.1/337.3, V3 824/412.
+   - V1 float32 sits in the 561.5–592.8 hull, beside r1b's 584 rather than r1's 570.
+   - V1 float64's 287 is +1.45% on r1b, just inside the band. Across three c7g.16xlarge instances,
+     V1 read 570/584/582.9 and 283.8/282.9/287, while its 1-thread ceiling agreed within 0.02%.
+4. **Maximality: held.** No member failed, and the largest family line was 100.3%.
+5. **Kernel shares: held.** V1 83.0/82.9, V2 81.4/81.3, V3 81.3/81.4, all within 0.1 of r1b.
+6. **Baselines: held.** Every per-host baseline criterion is BASELINE again, and f32-v3's headline
+   is UNMEASURED.
+7. **Criterion 9: held.**
+   - V1's arm B: 3.83% (81.26) and 3.82% (40.61).
+   - The four #209 rows: V2 229.4/228.8 and V3 309.55/308.9.
+   - V3 Strsm 8-thread, not predicted, FAILed again: 415.75, CI [413.8, 417.5]. It now has three
+     draws: 412.9, 418.6 and 415.75.
+8. **Verdicts: held.** Exactly the rows in item 7, plus f32-v3's headline.
+
+**Next:** the landing commit over r1b + r2, as described under "After r2".
