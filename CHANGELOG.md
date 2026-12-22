@@ -72,6 +72,9 @@ While the major version is 0, minor versions may contain breaking changes.
   - **The run's rev:** it took each log's rev from the last sample path anywhere in the log, which can be a registered
     baseline's citation. Since `1ebbcd3` the float32 caption has named wrong revs: at `b260b81`, 4 of its 6 (`f18f110` for
     `736f05c`, `f3bbe01` for `e37aa43`). It now reads the run's own `samples archived:` line. The float64 caption was right.
+- **gate-p2's maximality check compares points, not CI ends** (#211). It failed a member only when the member's low end
+  beat the `neon` row's high end by 1%. On a two-mode row that high end is the fast mode, so V3 float64 passed `fo` at
+  103.6% of the row it divides by. Of 210 archived member lines, the fix flips that one alone.
 - **`make lint` no longer kills the operator's tmux server when run inside tmux** (#210). `detach-test.sh` isolates itself
   by `TMUX_TMPDIR`, but inside a session `TMUX` outranks it, so the test's cleanup `kill-server` took down the default
   server and the `detach.sh` run hosting it (which then read `died`). It now unsets `TMUX`, and inside a detached run it passes 16 of 16.

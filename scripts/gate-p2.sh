@@ -511,14 +511,14 @@ else
 
     info "[$host] peak   $(bench_describe "$GATE_PEAK" "$BENCHCSV" GFLOP/s)"
     ceiling_race "[$host] peak" "$BENCHLOG"
-    # arm64: the denominator is the family maximum (DESIGN.md P2, #198). A member that
-    # beats the neon row by more than 1% net of CI means the row is not a ceiling here.
+    # The denominator is the family maximum (DESIGN.md P2, #198): a member more than 1% above the neon row's
+    # POINT means the row is not a ceiling. Net of CI, a two-mode row's interval was its mode gap and passed fo at 103.6% (#211).
     for m in ${FAMILY_MEMBERS:-fo x44 shared}; do # arm64 adds fo2, the raced loop (#210)
       [[ -n "${FAMILY:-}" ]] || break
-      mlo="$(bench_ratio_lo "$FAMILY/$m" "$GATE_PEAK" "$BENCHCSV" GFLOP/s)"
+      mlo="$(bench_ratio_lo "$FAMILY/$m" "$GATE_PEAK" "$BENCHCSV" GFLOP/s)" mpt="$(bench_ratio "$FAMILY/$m" "$GATE_PEAK" "$BENCHCSV" GFLOP/s)"
       if [[ -z "$mlo" ]]; then unmeasured "[$host] $FAMILY/$m has no CI, so the denominator's maximality is unwitnessed"
-      elif awk -v r="$mlo" 'BEGIN{exit !(r > 1.01)}'; then fail "[$host] $FAMILY/$m beats $GATE_PEAK by $(awk -v r="$mlo" 'BEGIN{printf "%.1f", (r-1)*100}')% net of CI: the denominator is not the family maximum (#198)"
-      else info "[$host] family $m at $(awk -v r="$(bench_ratio "$FAMILY/$m" "$GATE_PEAK" "$BENCHCSV" GFLOP/s)" 'BEGIN{printf "%.1f", r*100}')% of $GATE_PEAK"; fi
+      elif awk -v r="$mpt" 'BEGIN{exit !(r > 1.01)}'; then fail "[$host] $FAMILY/$m reads $(awk -v r="$mpt" 'BEGIN{printf "%.1f", r*100}')% of $GATE_PEAK, past the 1% band: the denominator is not the family maximum (#198, #211)"
+      else info "[$host] family $m at $(awk -v r="$mpt" 'BEGIN{printf "%.1f", r*100}')% of $GATE_PEAK"; fi
     done
     # DESIGN.md's tile, printed on every host so the cost of the T10 register
     # ceiling is a number in the gate log rather than an assertion in a doc.

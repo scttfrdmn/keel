@@ -2543,8 +2543,11 @@ candidates. famax's case had emptied both on #206's ruling, and the next era bou
 **V1 and V2 float64 shares follow #206 at float64.** #206 ruled per-host baselines for V1 and V2 at float32.
 Under the defect, no float64 share for them was ever founded, and f64init recorded "V1's share reads
 `fleet`". This landing registers their 8 float64 shares by the same convergence (V1 Dgemm 70.70, Dsymm
-70.50, Dsyrk 74.10, Dtrsm 54.20; V2 67.70, 67.65, 67.30, 54.00). That extends a float32 ruling to float64,
-which Scott has not ruled. It is put to him on #210, and removing the 8 rows reverses it.
+70.50, Dsyrk 74.10, Dtrsm 54.20; V2 67.70, 67.65, 67.30, 54.00). That extends a float32 ruling to float64.
+**Ruled 2026-12-21** (Scott, in session, "recommendations accepted"): per host at float64 too. No
+fleet bar has ever been typed at float64, so the alternative judged those 8 rows by nothing. A fleet bar
+derived the precedent way would be set by Dtrsm, near 54%, which lets V2 Dgemm (67.7%) regress about 16
+points unseen. That is #206's reason, at float64.
 
 **The README generator, three caption fixes**, found by regenerating over the new logs:
 - **(a) The fleet bar:** with no judging log stating a fleet bar, the caption fell back to gate-p5's
@@ -2596,4 +2599,36 @@ every host, 9 rows each, and each host's denominators reduce to that run's own p
 baseline-test and detach-test edits are net 0. Paid by the published-evidence fix this commit lands, the 54
 re-derived arm64 README rows. No second credit is claimed, because the 2026-12-20 entry claimed it for the
 instrument.
+
+## gate-p2's maximality check compares points, not CI ends (#211, ruled 2026-12-21)
+
+**Ruling (Scott, in session):** "recommendations accepted" (2026-12-21). The recommendation was to fix #211
+before any further arm64 judged run.
+
+**The defect.** gate-p2 failed a host when a family member beat the `neon` row "by more than 1% net of CI".
+That ratio is the member's CI low over the row's CI high. On a two-mode row the high end is the fast mode,
+but every percent-of-peak divides by the row's point. In r1 (`ee89bec`), V3 float64 printed `peak 49.81
+[49.78, 51.49]` and `family fo at 103.6%`, and it passed.
+
+**The fix.** A member fails when it reads more than 1% above the row's point (`bench_ratio`, the number
+the PASS line already printed). That is the standard criterion 9's arm B adopted on 2026-12-20, and the
+race's, because ceilings reproduce within 0.19%. DESIGN.md P2's "net of CI" is VOID.
+
+**Witnesses.**
+- **The archive:** 210 member lines across all archived logs print the point. Only the target exceeds
+  101.0%, and the next highest is 100.6%. No archived maximality FAIL exists. So the change flips 1 of
+  210 archived verdicts, exactly the one #211 names, and the printed tenth decides each line exactly.
+- **The production path:** gate-p2's loop, extracted verbatim from HEAD and the fix, was run through
+  `bench_csv`/`benchci` on synthetic sweeps.
+  - **Two-mode row** (49.81 [49.78, 51.6]; fo at 51.60): HEAD reproduces the archived line, "family fo at
+    103.6%", and the fix FAILs it.
+  - **Unimodal row:** fo at 100.0% and V2's 0.43% `fo2` lead read the same in both.
+  - **The band edge:** 101.0% passes and 101.1% fails in both.
+- **Nearest unjudged reading:** pollux (GB10, an unpinned lab witness, `build/p2w-94cc629.log`) read x44
+  and shared at 101.0% of FMARoof64/neon. That passes at the band edge under either form.
+
+**Not changed:** the peak series check, which passed the same run as "declines in one step but not across
+both". It judges drift, not modality, and #211 did not ask for it.
+
+**Net 0 shell** (counter 19710). No ledger row is needed.
 
