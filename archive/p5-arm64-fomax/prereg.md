@@ -492,3 +492,39 @@ Every tally equals r1b's:
 - **Criterion 9:** each r2 bench file, replayed against the landed README, PASSes on every host.
   The V1 and V3 float32 corpora replayed against the pre-landing README FAIL, on arm B and on
   Strsm 8T. That is the pre-registered condition, so #37 closes.
+
+## r3: the first run judged against the landed rows (predictions)
+
+**Why.** r1b and r2 founded `fomax` and `fomax64`, so nothing in them was judged. r3 is the first
+run judged against the 65 landed rows, the first in which V1/V2 shares are judged per host at
+float64 (ruled 2026-12-21), and the first under #211's point-against-point maximality check
+(`e38e424`).
+
+**Run.** The same three RUNs and this driver, tag r3, at about $106. It sits between the amd64
+float64 pair's r1 and r2 in one chain on one frozen tree (`archive/p5-f64-balanced/prereg.md`).
+
+**Predictions:**
+1. **Races:** 54 of 54 as before. V1 picks `fo2`; V2 and V3 pick `fo`.
+2. **gate-p2:** GREEN with 0 FAIL on every RUN. The largest family line is at most 100.5% (r2's
+   was 100.3%).
+3. **Ceilings:** 1T within 0.2% of r2 (V1 81.26/40.61, V2 84.35/42.22, V3 103.2/51.59). V1's 8T
+   stays in its hull: 561.5–592.8 at float32, 280–290 at float64.
+4. **gate-p5 verdicts:**
+   - **Shares:** every share PASSes against its registered row. V1 and V2 are judged at both
+     elements (8 + 8), and V3 is judged for the first time (4 + 4).
+   - **L1:** every host reads "6 held, 0 first-sight", except V3 float32, which reads "5 held, 1
+     first-sight" (Sdot, refused at landing).
+   - **Criterion 9:** PASS on every host at both elements.
+   - **Headline:** f32-v3's headline criterion, UNMEASURED in r1b and r2, judges V3 and passes.
+   - **Tally:** no FAIL and no UNMEASURED, so all three RUNs are GREEN. REPORTED is the sub-tier
+     L1 lines only.
+5. **At risk, by their landed spreads:** V3 Saxpy n=1048576 (4.85%), V1 Strsm share (3.09%) and
+   V3 Dnrm2 n=1048576 (2.67%).
+6. **V3 Sdot:** r3's draw is recorded. No value is predicted: the two earlier draws are 15.62 and
+   14.27.
+
+**REFUTED if** a FAIL or an UNMEASURED appears, or a sub-gate is RED.
+
+**Nothing lands from r3.** It is a judged run: the README is not re-derived from it. One run
+cannot found a baseline (§5 rule 16), so V3 Sdot stays `new`.
+

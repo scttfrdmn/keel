@@ -1901,13 +1901,13 @@ else
           # Intel pair 192.6 / 1541.2: 8*192.6 lands at 1540.79999999999995, so the delta reads
           # 0.40000000000009 against a band of 0.40000000000000 — the row that motivated `<=`
           # failing under `<=`. Both figures are decimals the README printed, so scaling each to
-          # units-in-its-last-place settles it exactly instead of picking an epsilon. Products
-          # stay under 1e8 here, nowhere near 2^53.
+          # units-in-its-last-place settles it exactly instead of picking an epsilon. Both are ROUNDED, so the
+          # band is t half-ULPs of a PLUS one of b; without b, 58.53 / 468.3 and 61.14 / 489.2 failed (#209).
           da=index(a,"."); da=(da==0)?0:length(a)-da
           db=index(b,"."); db=(db==0)?0:length(b)-db
           D=(da>db)?da:db
-          e=2*(int(b*10^D+0.5)-t*int(a*10^D+0.5)); if(e<0)e=-e
-          if(!(e<=t*10^(D-da))){printf "%s at 1 thread and %s at %d differ from that peak times %d by %.4g, past the %.4g its own printed resolution allows", a, b, t, t, e/(2*10^D), t/(2*10^da); exit}
+          e=2*(int(b*10^D+0.5)-t*int(a*10^D+0.5)); if(e<0)e=-e; w=t*10^(D-da)+10^(D-db)
+          if(!(e<=w)){printf "%s at 1 thread and %s at %d differ from that peak times %d by %.4g, past the %.4g its own printed resolution allows", a, b, t, t, e/(2*10^D), w/(2*10^D); exit}
           f=(a-p)/p; if(f<0)f=-f
           if(!(f<=tol)){printf "published peak %s is %.2f%% from the %s this run measured (%s), past the %g%% band", a, 100*f, pk, p, 100*tol; exit}
           printf "ok %s / %s", a, b }')"

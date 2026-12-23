@@ -17,6 +17,8 @@
 # Re-frozen for judged r1, after the exploration pass at 193ce36 (prereg.md); SELF below requires it.
 # Re-frozen for the r1 re-run, TAG r1b, under the 1% race margin of 0da617b (prereg.md).
 # Re-frozen for r2, the second draw, after the r1b result (prereg.md).
+# Re-frozen for r3, the first run judged against the landed rows, chained with the amd64 float64
+# pair of archive/p5-f64-balanced/ on one tree (prereg.md).
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

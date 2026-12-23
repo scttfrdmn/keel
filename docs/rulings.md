@@ -2632,3 +2632,35 @@ both". It judges drift, not modality, and #211 did not ask for it.
 
 **Net 0 shell** (counter 19710). No ledger row is needed.
 
+## Criterion 9's peak-times-cores identity counts both roundings (#209, 2026-12-21)
+
+**Found by the path witness for the amd64 float64 pair** (`archive/p5-f64-balanced/prereg.md`).
+f64init r2's Zen 4 bench file, replayed through gate-p5 at HEAD, failed arm B: `58.53 at 1 thread
+and 468.3 at 8 differ from that peak times 8 by 0.06, past the 0.04 its own printed resolution
+allows`.
+
+**Not a wrong row.** readme-numbers prints the 1-thread peak rounded, and computes the 8-thread
+figure from the unrounded value before rounding that too. So |b − t·a| ≤ t·hw(a) + hw(b), where
+hw is half a unit in the last printed place. For Zen 4 that band is 0.04 + 0.05 = 0.09, against a
+delta of 0.06. Both figures are consistent with one peak near 58.534. The check allowed only
+t·hw(a).
+
+**It had misfired before.** strsm-refresh arm64 r1 and r2 (`3745b72`, `5948dda`, 2026-10-11/12)
+failed V2 float32's 61.14 / 489.2 (delta 0.08, band 0.09). Each time the failure shared a FAIL line
+with a real Strsm 8T shortfall, in a run predicted RED, so it was never read as its own finding.
+Zen 4's float64 pair has been published since `cbee68e` (2026-10-31), and no live amd64 float64 run
+has happened since.
+
+**Witnesses:**
+- **The production text:** arm B's awk, extracted from HEAD and from the fix, was run on four
+  correct pairs and three planted ones.
+  - Correct pairs: Zen 4 58.53/468.3 passes only with the fix. Intel 192.6/1541.2 (the `<=` case),
+    V2 42.22/337.8 (at the old edge) and V1 40.61/324.9 pass in both.
+  - Planted pairs, which fail in both: 468.4 and 468.1 (deltas 0.16 and 0.14), and 1541.4 (0.6 > 0.45).
+- **All 12 published pairs:** only Zen 4's verdict changes.
+- **The archive:** the only other FAILs of this check are the two 61.14 / 489.2 lines. Both pass
+  under the corrected band.
+- **The gate:** Zen 4's replay now passes criterion 9.
+
+**Net 0 shell:** the new term folds into the existing comment.
+
