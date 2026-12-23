@@ -2064,7 +2064,7 @@ else
   # TWO clauses, because BASELINE is per criterion: one sentence for both would assert the
   # exclusion of a host the aggregate just judged.
   BASE_NOTE=""
-  [[ "$SCALE_HOSTS_BASEONLY" -gt 0 ]] && BASE_NOTE=" — and a further $SCALE_HOSTS_BASEONLY of $NHOSTS configured host(s) sit outside that denominator entirely, BASELINE being the whole of their verdict (#6)"
+  [[ "$SCALE_HOSTS_BASEONLY" -gt 0 ]] && BASE_NOTE=" — and a further $SCALE_HOSTS_BASEONLY of $NHOSTS configured host(s) sit outside that denominator entirely: each rendered BASELINE on some criterion and neither cleared nor missed (#6)"
   [[ $((SCALE_HOSTS_BASE - SCALE_HOSTS_BASEONLY)) -gt 0 ]] && BASE_NOTE="$BASE_NOTE — and $((SCALE_HOSTS_BASE - SCALE_HOSTS_BASEONLY)) host(s) rendered BASELINE on one criterion while being judged on another, so they remain inside it and their per-host lines above say which was which (#6)"
   # On BASE_NOTE's precedent and for its reason: empty when the class did not fire. Appended to
   # EVERY branch including pass — a pass over hosts three of whose twelve rows were out-resolved

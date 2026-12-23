@@ -9,6 +9,10 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
+- **gate-p5's headline no longer calls a host's verdict "BASELINE being the whole" of it when the host PASSed routines** (#209).
+  Any BASELINE routine puts a host in the baseline-only bucket. In both runs at `43ad90c`, that excluded Zen 5 (3 PASS) and
+  Zen 4 (2 PASS) under that wording. The note now says the host rendered BASELINE on some criterion and neither cleared nor
+  missed. Only the message changed.
 - **The 27 amd64 float64 README rows are re-derived after the balanced partition** (#209). Each row is pooled over a judged
   pair at `43ad90c` (`archive/p5-f64-balanced/`), which supersedes f64init's founding pair on amd64. Dgemm / Dsymm 8T rise
   +8.9% / +9.7% (Zen 5), +7.6% / +7.9% (Zen 4) and +11.5% / +11.4% (Skylake-SP).
