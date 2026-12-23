@@ -99,3 +99,105 @@ float32's stage-C delta to within 0.6 points (V2 +7.0/7.1% against +6.8, V3 +7.3
 - **Witnesses:** Zen 5's and Zen 4's witness rows are released if every one of their rows settles.
 - **Then:** a replay of each r2 bench file must pass criterion 9 against the landed README, and #209
   closes.
+
+## r1 and r2 result (`43ad90c`, 2026-12-23, go1.27.5): REFUTED on the identity clause; every other item held
+
+**Runs.** One detached chain, `p5chain-43ad90c`, ran 01:46–15:28 UTC: amd64 r1 (2h59m), arm64's r3
+(three RUNs, 7h49m), then amd64 r2 (2h54m). The two amd64 runs cost about $142.
+- Every fleet was verified down, by its teardown and by a separate `spawn list` (0 `keel-`
+  instances running).
+- Files: `judged-r{1,2}-43ad90c.log` with their sub-gate logs, the six per-host `bench-gate-p5-…`
+  files, and every candidate TSV. The five RUN logs concatenate byte-exactly to the chain's log.
+
+| run | gate-p2 | gate-p4 | gate-p3 | gate-p5 |
+|---|---|---|---|---|
+| r1 | GREEN 29/0 | GREEN 67/0 | GREEN 55/0 | RED: 69 PASS / 3 FAIL / 0 UNMEASURED / 3 BASELINE / 3 REPORTED |
+| r2 | GREEN 29/0 | GREEN 67/0 | GREEN 55/0 | RED: 67 PASS / 3 FAIL / 0 UNMEASURED / 2 BASELINE / 6 REPORTED |
+
+1. **Sub-gates: held.** No family member failed #211's 1% check. The largest family line was 100.0%
+   in r1 and 100.1% in r2.
+2. **Moved rates: held, 12 of 12 in band.**
+
+   | host | Dgemm 8T (band) | Dsymm 8T (band) |
+   |---|---|---|
+   | Zen 5 | 623.05 / 611.65 (592–629) | 613.8 / 621.8 (586–622) |
+   | Zen 4 | 369.15 / 373.3 (368–391) | 370.6 / 367.85 (365–387) |
+   | Skylake-SP | 254.7 / 248.9 (242–257) | 249.65 / 249.5 (238–253) |
+
+   Borrowing float32's stage-C delta survives on all six rows.
+3. **Identity rows: REFUTED as written.**
+   - The 1T peaks are within 0.24% of the README, so arm B passes. The 8T ceilings are within 0.11%.
+   - Six row-instances fall outside the 2% band:
+     - Skylake-SP r1: Dgemm 1T +3.2%, Dsyrk 1T +3.4%, Dsymm 1T +3.6% and Dsyrk 8T +2.2%;
+     - Zen 5 r2: Dsyrk 8T +2.9%;
+     - Zen 4 r2: Dtrsm 8T −2.1%. Its r1 reading is −2.0%, which sits on the band's edge.
+   - **The first five reproduce values f64init's pair had already drawn.** Skylake-SP's 1-thread
+     rows read at two values about 3% apart:
+     - Dgemm 1T read 34.86 / 33.76 in f64init's pair and 34.91 / 33.81 in this one. The pooled
+       median the README printed (33.83) sits at the lower value, so a draw at the upper value
+       reads +3.2%. Dsyrk and Dsymm 1T behave the same way.
+     - Dsyrk 8T's 245.6 sits beside f64init's 244.4.
+     - Zen 5's 606.15 is inside its README row's own CI, [587.6, 608].
+     - So the prediction compared one draw with a pooled median at 2%, which is narrower than
+       those rows' own published intervals (Skylake-SP Dgemm 1T's is [33.74, 34.82], 3.2% wide).
+   - **Zen 4 Dtrsm 8T is not explained.** Both new draws (259.7, 259.35) sit below both of
+     f64init's (263.7, 266.6). That fits a small partition effect on Dtrsm's update GEMM. But with
+     two draws a side, "both below both" happens by chance 1 time in 6, so one pair cannot settle it.
+4. **Criterion 9: held.** Each run has exactly one FAIL line per host, naming Dgemm and Dsymm 8T and
+   nothing else. Arm B passes on every host.
+5. **Shares: held for verdicts, with two partial misses.**
+   - **Verdicts:** in r1, every registered share PASSes. In r2, Zen 5 Dsyrk and Dsymm are
+     NOISE-LIMITED (3.50 and 3.00 points lost to the intervals). They are REPORTED, not judged, so
+     "every registered share PASSes" misses in r2, and no share FAILs.
+   - **Values against the table:**
+
+     | host | Dgemm | Dsymm |
+     |---|---|---|
+     | Zen 5 | 53.5 / 52.3 (about 52.6) | 51.8 / 51.3 (about 52.4) |
+     | Zen 4 | 76.9 / 78.0 (about 79.9) | 77.7 / 77.4 (about 79.7) |
+     | Skylake-SP | 32.4 / 31.5 (about 31.5) | 31.8 / 31.8 (about 31.1) |
+
+     Zen 4's two shares came in 2–3 points under the table's figures.
+   - **Unregistered shares: never FAIL, as predicted.**
+     - Zen 5 Dtrsm read BASELINE in both runs (39.0, 40.4).
+     - Zen 4 Dtrsm read BASELINE in both runs (52.9, 54.4).
+     - Zen 4 Dsyrk read BASELINE in r1 (77.0) and NOISE-LIMITED in r2.
+6. **L1: held.** Every host reads "6 held, 0 first-sight" in both runs.
+7. **Tally: held.**
+   - The FAILs are exactly item 4's three per run, and there are no UNMEASURED lines.
+   - The headline judges Skylake-SP (1/1) and passes.
+   - REPORTED is the three sub-tier L1 lines, plus r2's three NOISE-LIMITED shares.
+
+**Not predicted.** The headline excluded Zen 5 and Zen 4 as "BASELINE being the whole of their
+verdict", although they PASSed 3 and 2 routines. Any one BASELINE routine sets the host's cleared flag
+to 0, so the host falls in the baseline-only bucket.
+
+## Landing (2026-12-23)
+
+The landing was done as planned, except where noted. The REFUTED clause refutes a prediction about
+which rows would move, not the data: every draw is a judged run in era f64init, and every row landed
+below agrees across its pair within #178's 5%.
+- **Manifest:** f64init's six amd64 rows in `readme-archives-f64.tsv` are `superseded`, and this
+  pair's six are `canonical`.
+- **README:** the float64 block is regenerated over this pair plus fomax64's r1b and r2.
+  - All 27 amd64 rows are re-derived (each one's text changes, if only in its pooled denominator), and no
+    arm64 row moved.
+  - The caption now dates the page by the judged run: 9 of 24 pairs cleared their bars, and 23 of
+    24 have a registered share.
+- **Baselines:**
+  - Five of the six Dgemm/Dsymm shares are re-landed: Zen 5 Dgemm 52.90; Zen 4 Dgemm 77.45 and
+    Dsymm 77.55; Skylake-SP Dgemm 31.95 and Dsymm 31.80.
+  - **Zen 5 Dsymm is not re-landed.** Its r2 draw is NOISE-LIMITED, and one admissible draw cannot
+    land a row, so it keeps f64init's 48.80. That leaves its bar about 3 points under where this pair
+    reads.
+  - **Founded:** Zen 5 Dtrsm 39.70 (3.47% spread) and Zen 4 Dtrsm 53.65 (2.76%).
+  - **Zen 4 Dsyrk stays `new`.** Its draws are 77.3 in f64init's r2 and 77.0 here. They agree, but
+    this pre-registration founds a row only from this pair's two draws.
+- **Witnesses:** Zen 5's lands, because every Zen 5 row is now registered. Zen 4's stays held, for
+  Dsyrk.
+- **Then: criterion 9 passes.** A replay of each r2 bench file against the landed README passes on all three
+  hosts.
+- **Exercised with `baseline_state` at production arguments:**
+  - Zen 5 and Zen 4 Dtrsm moved `new` → `registered`, and Zen 4 Dsyrk stays `new`.
+  - An absent-row control on Zen 5 moved `new` → `owing`, proving the witness landed.
+  - Skylake-SP is unchanged.

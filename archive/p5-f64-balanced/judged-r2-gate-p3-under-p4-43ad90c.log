@@ -1,0 +1,191 @@
+== gate-p3: packing + blocking -> full Dgemm ==
+        rev 43ad90ce8d9ac1848a235dd9e7b1d28f16bc6db3 tree=clean toolchain=go1.27.5 goexperiment=none
+
+  [32mPASS[0m  no stray git worktrees (this repo is the only registered checkout)
+-- builds --
+  [32mPASS[0m  make build (GOEXPERIMENT=simd)
+  [32mPASS[0m  make stock (scalar path, no experiment)
+  [32mPASS[0m  go vet (GOEXPERIMENT=simd)
+  [32mPASS[0m  go vet (GOEXPERIMENT=simd, linux/amd64)
+
+-- Dgemm vs the float64 oracle: size sweep x transpose x alpha x beta --
+        the local run exercises this host's NEON path (go1.27 ships arm64 archsimd);
+        the sweep's extent is audited below from a host that ran it with avx512 live
+  [32mPASS[0m  [local darwin/arm64] all tests pass
+  [32mPASS[0m  [local, stock toolchain] all tests pass without GOEXPERIMENT=simd
+        assumed, unverifiable: the configured host set is the fleet this gate is meant to measure: .keel-hosts (or $KEEL_REMOTE_HOSTS) is the only statement of that intent, so there is no second source to check it against
+        assumed, unverifiable: each name reaches the machine it is meant to reach: every witness of a host's identity — cpuinfo, the CPU model that enters the record, the hostname itself — is reported BY the host under test, so a name pointed at the wrong machine reports consistently about the wrong machine
+        disk headroom: 3311272 MiB free on /System/Volumes/Data (scratch (mktemp -d)), floor 512 MiB
+        [keel-zen5] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-zen5] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+        [keel-zen5] admission class: evidentiary (instance=c8a.48xlarge, virt=guest, spawn=i-056faf3fb44f8a25f:c8a.48xlarge:ondemand) — c8a.48xlarge is admitted to the evidentiary class by KEEL_EVIDENTIARY_SIZES, whose members are full-size types added one justifying read-back at a time, and the launcher independently records this host as c8a.48xlarge on-demand (i-056faf3fb44f8a25f)
+        [keel-zen4] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-zen4] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+        [keel-zen4] admission class: evidentiary (instance=c7a.48xlarge, virt=guest, spawn=i-047976927b8ea4d36:c7a.48xlarge:ondemand) — c7a.48xlarge is admitted to the evidentiary class by KEEL_EVIDENTIARY_SIZES, whose members are full-size types added one justifying read-back at a time, and the launcher independently records this host as c7a.48xlarge on-demand (i-047976927b8ea4d36)
+        [keel-skx] no cpufreq interface at all, so §5 rule 5's governor instrument does not exist on this host rather than having failed on it — the usual reason is a virtualized guest, which does not own the knob. Stability is established here by its ruled substitute instead: BenchmarkPeak at the head, middle and tail of the sweep, judged after the sweep runs
+          [keel-skx] separate from 'present and unreadable' by ruling: that is a defect on a host that has the knob, this is a host that has none
+        [keel-skx] admission class: evidentiary (instance=c5n.18xlarge, virt=guest, spawn=i-00c6fef66269f94bb:c5n.18xlarge:ondemand) — c5n.18xlarge is admitted to the evidentiary class by KEEL_EVIDENTIARY_SIZES, whose members are full-size types added one justifying read-back at a time, and the launcher independently records this host as c5n.18xlarge on-demand (i-00c6fef66269f94bb)
+  [32mPASS[0m  cross-compiled linux/amd64 test binary (root package: Dgemm vs oracle)
+        builder toolchain go1.27.5-X:simd flags=[-buildmode=exe -compiler=gc -trimpath=true], read off keel.test and not off this shell's go
+        [keel-zen5] AMD EPYC 9R45 | instance=c8a.48xlarge | virt=guest | 192 cpus | 192 cores | smt=1 | 2 sockets | governor=absent | load1=0.00 load5=0.08 load15=0.14 runnable=1/2110 | tmux=yes | Linux 7.0.0-1021-aws | L2=1024K L1d=48K L3=32768K | spawn=i-056faf3fb44f8a25f:c8a.48xlarge:ondemand
+  [32mPASS[0m  [keel-zen5] Dgemm sweep passes
+        [keel-zen5] backends exercised: avx512 scalar
+  [32mPASS[0m  [keel-zen5] KEEL_FORCE=scalar: the sweep passes with dispatch overridden
+        [keel-zen4] AMD EPYC 9R14 | instance=c7a.48xlarge | virt=guest | 192 cpus | 192 cores | smt=1 | 2 sockets | governor=absent | load1=0.00 load5=0.07 load15=0.21 runnable=1/2078 | tmux=yes | Linux 7.0.0-1021-aws | L2=1024K L1d=32K L3=32768K | spawn=i-047976927b8ea4d36:c7a.48xlarge:ondemand
+  [32mPASS[0m  [keel-zen4] Dgemm sweep passes
+        [keel-zen4] backends exercised: avx512 scalar
+  [32mPASS[0m  [keel-zen4] KEEL_FORCE=scalar: the sweep passes with dispatch overridden
+        [keel-skx] Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz | instance=c5n.18xlarge | virt=guest | 72 cpus | 36 cores | smt=2 | 2 sockets | governor=absent | load1=0.00 load5=0.09 load15=0.41 runnable=1/828 | tmux=yes | Linux 7.0.0-1021-aws | L2=1024K L1d=32K L3=25344K | spawn=i-00c6fef66269f94bb:c5n.18xlarge:ondemand
+  [32mPASS[0m  [keel-skx] Dgemm sweep passes
+        [keel-skx] backends exercised: avx512 scalar
+  [32mPASS[0m  [keel-skx] KEEL_FORCE=scalar: the sweep passes with dispatch overridden
+  [32mPASS[0m  the sweep ran green with the avx512 Dgemm live (target: keel-skx)
+  [32mPASS[0m  every host that attempted it proved the scalar fallback under KEEL_FORCE=scalar (3/3)
+
+-- sweep extent (criteria 1 and 2: coverage is enforced, not trusted) --
+        config: mr=2 nr=16 kc=512 mc=144 nc=4096 edge=zero-padded-panels+temp-tile beta-variants=3 pack=go-copy+scalar-transpose
+  [32mPASS[0m  every size in DESIGN.md §4/P3's sweep ran (1..17, 63, 64, 65, 500, 1000, 2048)
+        combinations: trans=NN,NT,TN,TT alpha=0,1,-0.75 beta=0,1,0.5 combos=36
+  [32mPASS[0m  transpose lattice complete (NN NT TN TT)
+  [32mPASS[0m  alpha covers 0, 1 and a general value (0,1,-0.75)
+  [32mPASS[0m  beta covers 0, 1 and a general value (0,1,0.5)
+  [32mPASS[0m  combination count matches the enumerated sets (36 = 36)
+  [32mPASS[0m  every size declares its oracle verification mode: exact up to 65, >= 256 seeded exact entries above it
+        size=63 mode=exact n=3969
+        size=64 mode=exact n=4096
+        size=65 mode=exact n=4225
+        size=500 mode=sampled n=256 seed=0x6b33
+        size=1000 mode=sampled n=256 seed=0x6b33
+        size=2048 mode=sampled n=256 seed=0x6b33
+  [32mPASS[0m  edge coverage beyond the sweep: rectangular ldpad zerodim argpanic nonfinite
+  [32mPASS[0m  packing differential-tested against its scalar reference (operands=A,B trans=false,true alpha=1,general ragged=full,partial combos=420)
+
+-- carried from P2 (criterion 4): the K-loop after packing and blocking --
+        compile-time property, audited against the linux/amd64 object code the hosts run
+        github.com/scttfrdmn/keel/internal/vec.KernelD2x16: steady-state loop [70,430] 74 insns for 16 arith (4.62 per arith): 0 vector stack refs, 8 reg copies, 8 broadcasts, 8 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+        github.com/scttfrdmn/keel/internal/vec.KernelD4x16: steady-state loop [101,341] 50 insns for 8 arith (6.25 per arith): 0 vector stack refs, 12 reg copies, 4 broadcasts, 2 anchor nops, 0 calls, 0 bounds-check exits, 0 other mem refs
+  [32mPASS[0m  0 accumulator spills in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  0 calls in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  0 surviving bounds checks in the steady-state K-loop (P2 property held)
+  [32mPASS[0m  every peak kernel's steady-state loop is still register-only (the denominator is still a ceiling)
+
+-- peak kernels: insns/FMA at or under its recorded ceiling (#145) --
+        the denominator's OWN instruction count. Inflating it lowers measured peak and so RAISES every percent-of-peak figure; the chain-independence and no-memory checks cannot see that
+  [32mPASS[0m  avx512PeakX44D audits 1.187500 insns/FMA, at or under its recorded ceiling 1.1875
+  [32mPASS[0m  avx512PeakD audits 2.250000 insns/FMA, at or under its recorded ceiling 2.25
+  [32mPASS[0m  scalarPeakD audits 1.150000 insns/FMA, at or under its recorded ceiling 1.15
+        check_bce: 277 bounds check(s) across vec+kern+pack+block, all outside the K-loop (provenance; the criterion is the loop-body audit above)
+  [32mPASS[0m  check_bce output recorded as provenance
+  [32mPASS[0m  SWEEP_BEST_IPF=4.625 reconciles against shapegen -frontier: 4.625 from 2x16 u=4 broadcast, best of 36 emittable zero-spill shapes
+
+-- throughput sentinel (criteria 5 and 5b): P2's floor re-run on the dispatched shape --
+  [32mPASS[0m  roofline verdict controls (79 fixtures)
+        audited insns/FMA: 2x16 4.625, 4x16 6.250, avx512PeakX44D 1.188
+        sentinel declaration: every fleet host and nothing else ($KEEL_SENTINEL_OUT_OF_FLEET unset)
+        note: .keel-sentinel exists (mtime 2026-08-11T19:50:40Z) and is NOT read — retired as a selection input (#146)
+        judged as sentinels: keel-zen5 keel-zen4 keel-skx 
+  [32mPASS[0m  every shipped shape's recorded insns/FMA matches the audited object code (4x16/avx512=6.250 2x16/avx512=4.625)
+        [keel-zen5] the ratio's two terms, same invocation: 4x16/avx512/kc=128 93.88 GFLOP/s over FMARoof64/avx512 143.8 GFLOP/s
+        [keel-zen5] ceiling spread 1.093x, interval [1.078x, 1.109x] against the 1.10 bar, over a 2.056x insns/FMA spread -> fma-bound (why=falsifiedanyway)
+        [keel-zen5] attainment 164.4%..167.2% of the 39.3% roofline (a whole interval above 100% falsifies the ceiling; one that crosses it cannot decide)
+  [32mPASS[0m  [keel-zen5] the library's fma-bound classification matches this gate's measured verdict — insns-per-fma=6.250 (avx512 with vbmi2+vpopcntdq (Ice Lake / Zen 4 or later))
+  [32mPASS[0m  [keel-zen5] no other shipped shape beats the dispatched 4x16/avx512/kc=128 here (same invocation, net of CI)
+  [32mPASS[0m  [keel-zen5] sentinel: dispatched 4x16/avx512/kc=128 holds P2's floor — 65.3% of peak, 64.6% net of CI, fma-bound (>= 55%)
+        [keel-zen4] the ratio's two terms, same invocation: 4x16/avx512/kc=128 56.745000000000005 GFLOP/s over FMARoof64/avx512 58.51 GFLOP/s
+        [keel-zen4] ceiling spread 1.916x, interval [1.908x, 1.926x] against the 1.10 bar, over a 2.056x insns/FMA spread -> fma-bound (why=diverge)
+  [32mPASS[0m  [keel-zen4] the library's fma-bound classification matches this gate's measured verdict — insns-per-fma=6.250 (avx512 with vbmi2+vpopcntdq (Ice Lake / Zen 4 or later))
+  [32mPASS[0m  [keel-zen4] no other shipped shape beats the dispatched 4x16/avx512/kc=128 here (same invocation, net of CI)
+  [32mPASS[0m  [keel-zen4] sentinel: dispatched 4x16/avx512/kc=128 holds P2's floor — 97.0% of peak, 96.8% net of CI, fma-bound (>= 55%)
+        [keel-skx] the ratio's two terms, same invocation: 2x16/avx512/kc=128 44.21 GFLOP/s over FMARoof64/avx512 104.5 GFLOP/s
+        [keel-skx] ceiling spread 1.012x, interval [1.008x, 1.018x] against the 1.10 bar, over a 2.778x insns/FMA spread -> issue-bound (why=-)
+        [keel-skx] attainment 96.4%..96.8% of the 43.8% roofline (a whole interval above 100% falsifies the ceiling; one that crosses it cannot decide)
+  [32mPASS[0m  [keel-skx] the library's issue-bound classification matches this gate's measured verdict — insns-per-fma=4.625 (avx512 without vbmi2+vpopcntdq (Skylake-X / Cascade Lake / Cooper Lake generation))
+  [32mPASS[0m  [keel-skx] no other shipped shape beats the dispatched 2x16/avx512/kc=128 here (same invocation, net of CI)
+  [32mPASS[0m  [keel-skx] sentinel: dispatched 2x16/avx512/kc=128 holds P2's floor — 42.3% of peak (42.2% net of CI) = 96.4% of its 43.8% issue roofline (>= 90%)
+
+-- Dgemm at 2048^3: percent of measured peak, and >= 60% of single-thread OpenBLAS --
+        -count=10 -benchtime=1s; the bar counts as cleared only net of both confidence intervals
+        each host is also run once more with KEEL_KERN_CLASS pinned to the other class (criterion 5b), which is where the extra Dgemm time goes
+  [32mPASS[0m  cross-compiled linux/amd64 bench binary (Dgemm + peak)
+        [keel-zen5] Dgemm 2048^3 87.7 GFLOP/s +/- 2.0% [85.83, 88] D=1.08 (span 2.47% / interval 2.2918%), peak 143.7 GFLOP/s +/- 0.0% [143.4, 143.7] D=inf (span 0.21% / interval 0.0000%)
+        [keel-zen5] = 61.0% of measured peak (59.8% net of CI) — reported, not a P3 criterion
+        [keel-zen5] retention: the blocked loop nest keeps 93% of its own 4x16/avx512/kc=128 microkernel (61.0% of peak blocked vs 65.3% unblocked; point estimates from two invocations) — reported, never judged; P5 baseline for #26
+  [32mPASS[0m  [keel-zen5] the dispatched 4x16/avx512 is no slower than 2x16/avx512 at 2048^3 (87.7 vs 67.7 GFLOP/s, 67.2 net of CI; separate invocations)
+        [keel-zen4] Dgemm 2048^3 53.63 GFLOP/s +/- 3.3% [51.13, 53.82] D=1.394 (span 5.02% / interval 3.5987%), peak 58.5 GFLOP/s +/- 0.1% [58.37, 58.51] D=1.556 (span 0.24% / interval 0.1538%)
+        [keel-zen4] = 91.7% of measured peak (88.6% net of CI) — reported, not a P3 criterion
+        [keel-zen4] retention: the blocked loop nest keeps 95% of its own 4x16/avx512/kc=128 microkernel (91.7% of peak blocked vs 97.0% unblocked; point estimates from two invocations) — reported, never judged; P5 baseline for #26
+  [32mPASS[0m  [keel-zen4] the dispatched 4x16/avx512 is no slower than 2x16/avx512 at 2048^3 (53.6 vs 47.3 GFLOP/s, 47.1 net of CI; separate invocations)
+        [keel-skx] Dgemm 2048^3 33.45 GFLOP/s +/- 3.4% [32.29, 34.64] D=1.049 (span 7.02% / interval 6.6956%), peak 104.7 GFLOP/s +/- 0.2% [104.4, 104.8] D=1.333 (span 0.38% / interval 0.2865%)
+        [keel-skx] = 32.0% of measured peak (30.8% net of CI) — reported, not a P3 criterion
+        [keel-skx] retention: the blocked loop nest keeps 76% of its own 2x16/avx512/kc=128 microkernel (32.0% of peak blocked vs 42.3% unblocked; point estimates from two invocations) — reported, never judged; P5 baseline for #26
+  [32mPASS[0m  [keel-skx] the dispatched 2x16/avx512 is no slower than 4x16/avx512 at 2048^3 (33.5 vs 30.4 GFLOP/s, 29.6 net of CI; separate invocations)
+        [keel-zen5] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+        [keel-zen5] distro=ubuntu go=go1.27.0 libopenblas=/usr/lib/x86_64-linux-gnu/libopenblas.so
+        [keel-zen5] building the openblas-tagged harness natively from git archive HEAD (43ad90c)
+        [keel-zen5] coretype sweep, best of 10 at -benchtime=1s:
+          [keel-zen5] OPENBLAS_CORETYPE=default -> corename=Cooperlake, 115.50 GFLOP/s
+          [keel-zen5] OPENBLAS_CORETYPE=Zen -> corename=Zen, 68.02 GFLOP/s
+          [keel-zen5] OPENBLAS_CORETYPE=Haswell -> corename=Haswell, 68.62 GFLOP/s
+          [keel-zen5] OPENBLAS_CORETYPE=SkylakeX -> corename=SkylakeX, 116.10 GFLOP/s
+          [keel-zen5] OPENBLAS_CORETYPE=Cooperlake -> corename=Cooperlake, 115.20 GFLOP/s
+          [keel-zen5] OPENBLAS_CORETYPE=SapphireRapids -> corename=Cooperlake, 116.60 GFLOP/s
+        [keel-zen5] no cross-family winner beyond drift: the best family the library did not already choose is SkylakeX (OPENBLAS_CORETYPE=SkylakeX) at 116.10 GFLOP/s against the default's 115.50, a difference of +0.60 GFLOP/s inside a measured same-family drift of 1.40
+        [keel-zen5] the reference therefore runs UNPINNED, the way the library runs itself (corename=Cooperlake, 115.50 GFLOP/s) — the pin is an intervention justified by a measured effect, and there is none here (#35)
+        [keel-zen5] openblas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake MAX_THREADS=64 corename=Cooperlake threads=1 procs=192 | gomaxprocs: 1
+        [keel-zen5] reference kernel family: cooperlake (on the AVX2-or-better allowlist, unpinned and matching the sweep's unpinned candidate)
+        [keel-zen5] peak series GFLOP/s: head 143.6, middle 143.9, tail 144.1 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-zen5] the peak series is bounded in every window and not ordered: neither of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.1943% against a 0.4983% floor, middle->tail -0.1582% against a 0.6348% floor), so the windows are ties and a tie is not an order (#6, 2026-08-20)
+        [keel-zen5] keel 88.19 GFLOP/s +/- 1.8% [86.44, 88.9] D=1.281 (span 2.79% / interval 2.1772%) vs OpenBLAS 116.1 GFLOP/s +/- 0.1% [113.9, 116.2] D=11.5 (span 1.98% / interval 0.1723%), one invocation
+        [keel-zen5] denominator: openblas 116.10 GFLOP/s (why=fma-bound, class=fma, Dgemm ran 4x16/avx512 at 6.250 insns/FMA, roofline n/a (why=fma-bound) against a 143.90 GFLOP/s peak)
+        [keel-zen5] plain OpenBLAS is the denominator (why=fma-bound), so the amended and unmodified ratios are the same number
+  [32mPASS[0m  [keel-zen5] Dgemm at 2048^3 is 76.0% of its openblas denominator, 74.5% net of CI (>= 60%; plain OpenBLAS 76.0%, 74.5% net of CI)
+        [keel-zen4] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+        [keel-zen4] distro=ubuntu go=go1.27.0 libopenblas=/usr/lib/x86_64-linux-gnu/libopenblas.so
+        [keel-zen4] building the openblas-tagged harness natively from git archive HEAD (43ad90c)
+        [keel-zen4] coretype sweep, best of 10 at -benchtime=1s:
+          [keel-zen4] OPENBLAS_CORETYPE=default -> corename=Cooperlake, 55.22 GFLOP/s
+          [keel-zen4] OPENBLAS_CORETYPE=Zen -> corename=Zen, 51.70 GFLOP/s
+          [keel-zen4] OPENBLAS_CORETYPE=Haswell -> corename=Haswell, 51.58 GFLOP/s
+          [keel-zen4] OPENBLAS_CORETYPE=SkylakeX -> corename=SkylakeX, 54.51 GFLOP/s
+          [keel-zen4] OPENBLAS_CORETYPE=Cooperlake -> corename=Cooperlake, 54.73 GFLOP/s
+          [keel-zen4] OPENBLAS_CORETYPE=SapphireRapids -> corename=Cooperlake, 54.70 GFLOP/s
+        [keel-zen4] no cross-family winner beyond drift: the best family the library did not already choose is SkylakeX (OPENBLAS_CORETYPE=SkylakeX) at 54.51 GFLOP/s against the default's 55.22, a difference of -0.71 GFLOP/s inside a measured same-family drift of 0.52
+        [keel-zen4] the reference therefore runs UNPINNED, the way the library runs itself (corename=Cooperlake, 55.22 GFLOP/s) — the pin is an intervention justified by a measured effect, and there is none here (#35)
+        [keel-zen4] openblas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY Cooperlake MAX_THREADS=64 corename=Cooperlake threads=1 procs=192 | gomaxprocs: 1
+        [keel-zen4] reference kernel family: cooperlake (on the AVX2-or-better allowlist, unpinned and matching the sweep's unpinned candidate)
+        [keel-zen4] peak series GFLOP/s: head 58.52, middle 58.55, tail 58.504999999999995 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-zen4] the peak series is bounded in every window and not ordered: neither of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.0509% against a 0.0768% floor, middle->tail +0.0764% against a 0.0831% floor), so the windows are ties and a tie is not an order (#6, 2026-08-20)
+        [keel-zen4] keel 53.98 GFLOP/s +/- 3.7% [51.89, 54.04] D=1.034 (span 3.98% / interval 3.8533%) vs OpenBLAS 54.71 GFLOP/s +/- 0.0% [54.7, 54.71] D=1 (span 0.02% / interval 0.0183%), one invocation
+        [keel-zen4] denominator: openblas 54.71 GFLOP/s (why=fma-bound, class=fma, Dgemm ran 4x16/avx512 at 6.250 insns/FMA, roofline n/a (why=fma-bound) against a 58.55 GFLOP/s peak)
+        [keel-zen4] plain OpenBLAS is the denominator (why=fma-bound), so the amended and unmodified ratios are the same number
+  [32mPASS[0m  [keel-zen4] Dgemm at 2048^3 is 98.7% of its openblas denominator, 94.9% net of CI (>= 60%; plain OpenBLAS 98.7%, 94.9% net of CI)
+        [keel-skx] governor=none (no cpufreq interface — a virtualized guest does not own the knob)
+        [keel-skx] distro=ubuntu go=go1.27.0 libopenblas=/usr/lib/x86_64-linux-gnu/libopenblas.so
+        [keel-skx] building the openblas-tagged harness natively from git archive HEAD (43ad90c)
+        [keel-skx] coretype sweep, best of 10 at -benchtime=1s:
+          [keel-skx] OPENBLAS_CORETYPE=default -> corename=SkylakeX, 89.58 GFLOP/s
+          [keel-skx] OPENBLAS_CORETYPE=Zen -> corename=Zen, 47.53 GFLOP/s
+          [keel-skx] OPENBLAS_CORETYPE=Haswell -> corename=Haswell, 46.82 GFLOP/s
+          [keel-skx] OPENBLAS_CORETYPE=SkylakeX -> corename=SkylakeX, 86.90 GFLOP/s
+          [keel-skx] OPENBLAS_CORETYPE=Cooperlake -> corename=Cooperlake, 89.69 GFLOP/s
+          [keel-skx] OPENBLAS_CORETYPE=SapphireRapids -> corename=SkylakeX, 87.46 GFLOP/s
+        [keel-skx] no cross-family winner beyond drift: the best family the library did not already choose is Cooperlake (OPENBLAS_CORETYPE=Cooperlake) at 89.69 GFLOP/s against the default's 89.58, a difference of +0.11 GFLOP/s inside a measured same-family drift of 2.68
+        [keel-skx] the reference therefore runs UNPINNED, the way the library runs itself (corename=SkylakeX, 89.58 GFLOP/s) — the pin is an intervention justified by a measured effect, and there is none here (#35)
+        [keel-skx] openblas: OpenBLAS 0.3.26 NO_LAPACKE DYNAMIC_ARCH NO_AFFINITY SkylakeX MAX_THREADS=64 corename=SkylakeX threads=1 procs=72 | gomaxprocs: 1
+        [keel-skx] reference kernel family: skylakex (on the AVX2-or-better allowlist, unpinned and matching the sweep's unpinned candidate)
+        [keel-skx] peak series GFLOP/s: head 104.7, middle 104.75, tail 104.6 (three invocations either side of the sweep; §5 rule 5's substitute instrument, no governor on this host)
+  [32mPASS[0m  [keel-skx] the peak series is bounded in every window and not ordered: neither of 2 adjacent steps resolves a decline above the resolution-plus-jitter floor its own intervals set (sec/op head->middle -0.0752% against a 0.3852% floor, middle->tail +0.1605% against a 0.3420% floor), so the windows are ties and a tie is not an order (#6, 2026-08-20)
+        [keel-skx] keel 34.49 GFLOP/s +/- 1.6% [33.9, 35.06] D=1.247 (span 3.36% / interval 2.6964%) vs OpenBLAS 88.85 GFLOP/s +/- 1.2% [87.75, 89.53] D=1.085 (span 2.00% / interval 1.8458%), one invocation
+        [keel-skx] denominator: roofline 45.86 GFLOP/s (why=issue-capped, class=issue, Dgemm ran 2x16/avx512 at 4.625 insns/FMA, roofline 43.8% of a 104.75 GFLOP/s peak)
+        [keel-skx] amended (issue-capped): 75.2%, 73.8% net of CI | plain OpenBLAS: 38.8%, 37.9% net of CI
+  [32mPASS[0m  [keel-skx] Dgemm at 2048^3 is 75.2% of its roofline denominator, 73.8% net of CI (>= 60%; plain OpenBLAS 38.8%, 37.9% net of CI)
+  [32mPASS[0m  every gate host cleared 60% of its own single-thread OpenBLAS (3/3)
+
+-- stated assumptions (trusted, not verified; not verdicts) --
+        each line below is a precondition with no read-back mechanism, so it
+        carries no verdict. What the certificate asserts, it asserts ON these.
+          - the configured host set is the fleet this gate is meant to measure: .keel-hosts (or $KEEL_REMOTE_HOSTS) is the only statement of that intent, so there is no second source to check it against
+          - each name reaches the machine it is meant to reach: every witness of a host's identity — cpuinfo, the CPU model that enters the record, the hostname itself — is reported BY the host under test, so a name pointed at the wrong machine reports consistently about the wrong machine
+
+gate-p3 tally: 55 PASS / 0 FAIL / 0 UNMEASURED / 0 BASELINE / 0 REPORTED
+gate-p3: GREEN

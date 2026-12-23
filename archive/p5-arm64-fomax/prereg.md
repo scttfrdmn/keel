@@ -528,3 +528,47 @@ float64 pair's r1 and r2 in one chain on one frozen tree (`archive/p5-f64-balanc
 **Nothing lands from r3.** It is a judged run: the README is not re-derived from it. One run
 cannot found a baseline (§5 rule 16), so V3 Sdot stays `new`.
 
+
+## r3 result (`43ad90c`, 2026-12-23, judged sizes, go1.27.5): all six predictions held
+
+**Run.** The three RUNs ran 04:45–12:34 UTC (2h43m + 1h27m + 3h38m, about $108) inside
+`p5chain-43ad90c`, between the amd64 float64 pair's r1 and r2
+(`archive/p5-f64-balanced/prereg.md`).
+- Every fleet was verified down, by its teardown and by a separate `spawn list`.
+- Files: `judged-r3-<RUN>-43ad90c.log` with their sub-gate logs, the per-host `bench-gate-p5-…`
+  files, and V3's candidate TSVs.
+
+| RUN | gate-p2 | gate-p4 | gate-p3 | gate-p5 |
+|---|---|---|---|---|
+| f32-v1v2 | GREEN 27/0 | GREEN 65/0 | GREEN 30/0, 3 REPORTED | GREEN: 55 PASS / 0 FAIL / 0 UNMEASURED / 0 BASELINE / 2 REPORTED |
+| f32-v3 | GREEN 24/0 | GREEN 62/0 | GREEN 26/0, 2 REPORTED | GREEN: 41 PASS / 0 FAIL / 0 UNMEASURED / 0 BASELINE / 1 REPORTED |
+| f64 | GREEN 30/0 | GREEN 68/0 | GREEN 34/0, 4 REPORTED | GREEN: 69 PASS / 0 FAIL / 0 UNMEASURED / 0 BASELINE / 3 REPORTED |
+
+1. **Races: held, 54 of 54.**
+   - V1 picked `fo2` 22 of 22, by 3.83–4.04%.
+   - V2 picked `fo` 14 of 14, with `fo2` between 0.19% behind and 0.50% ahead, inside the 1% margin.
+   - V3 picked `fo` 18 of 18, with `fo2` at 96.27–99.92% of `fo`.
+2. **gate-p2: held.** It is GREEN with 0 FAIL on every RUN. The largest family line is 100.3%
+   (f32-v1v2 and f64), and 100.0% on V3.
+3. **Ceilings: held.**
+   - The 1T ceilings are V1 81.26/40.62, V2 84.4/42.21 and V3 103.2/51.59, each within 0.06% of r2.
+   - V1's 8T ceilings are 574.2 (inside its 561.5–592.8 hull) and 288.5 (inside 280–290). V2's are
+     674.1/337.4, and V3's are 823.9/412.2.
+4. **gate-p5 verdicts: held.**
+   - **Shares:** all 24 judged shares PASS: V1 and V2 at both elements (8 + 8), and V3 for the first
+     time (4 + 4).
+   - **L1:** every host reads "6 held, 0 first-sight", except V3 float32, which reads "5 held, 1
+     first-sight" (Sdot). On V1 and V3 float64, Ddot and Daxpy at n=1048576 are "disjoint but
+     inside the same-claim band", and are printed rather than absorbed.
+   - **Criterion 9:** PASS on all six host-element pairs.
+   - **Headline:** f32-v3's headline criterion judges V3 (1/1) and passes.
+   - **Tally:** no FAIL and no UNMEASURED. REPORTED is the sub-tier L1 lines only.
+5. **At-risk rows: all held.**
+   - V3 Saxpy n=1048576 read a median of 11.69 (11.63 net of CI), against a registered 11.67.
+   - V1 Strsm read 52.2%, against a registered 50.90.
+   - V3 Dnrm2 n=1048576 read a median of 16.51 (16.46 net), against a registered 16.23.
+6. **V3 Sdot:** r3 draws 14.80 net (14.90 median), between the earlier 15.62 and 14.27. It stays
+   `new`: nothing lands from r3.
+
+**Not REFUTED.** No FAIL, no UNMEASURED and no RED sub-gate. As planned, nothing lands from r3.
+V3's float32 witness candidate is not landed.

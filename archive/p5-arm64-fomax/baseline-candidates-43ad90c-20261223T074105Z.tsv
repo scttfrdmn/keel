@@ -1,0 +1,2 @@
+# candidate rows proposed by gate-p5; landing them is a reviewed commit act (#6)
+Neoverse-V3	rate/Sdot/n=1048576	fomax	14.8	net-of-CI lower bound of this run, GFLOP/s; the bar is a RUN whose upper bound falls below this (#56, CI-disjointness)	build/bench-gate-p5-43ad90c-keel-gvt5-20261223T074105Z-1.txt	2026-12-23	first sight of rate/Sdot/n=1048576: no row and no witness predating this criterion (#169)

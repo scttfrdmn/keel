@@ -2664,3 +2664,31 @@ has happened since.
 
 **Net 0 shell:** the new term folds into the existing comment.
 
+## The amd64 float64 pair lands over a refuted identity prediction (#209, 2026-12-23)
+
+**Decided by me under Scott's 2026-12-21 approval of the plan, which included the landing.** It is put
+to him on #209 to overrule.
+
+**The prediction and the landing test different things.** The REFUTED clause ("an identity row moves
+more than 2%") predicted which rows the partition would leave alone. Landing tests whether each row's
+two draws are one claim, under #178's same-claim rule (spread ≤ `README_TOL`, 5%). Every landed row
+passes that, the widest at 3.47%. A refuted prediction is reported as refuted
+(`archive/p5-f64-balanced/prereg.md`). It does not reach back into the data.
+
+**What the refutation showed.**
+- **Five of the six misses repeat values f64init's own pair drew.** On Skylake-SP, the 1-thread rows
+  read at two values about 3% apart in both pairs. The README's pooled median sat at the lower value,
+  so a draw at the upper value read +3.2–3.6%.
+- **The cause was the 2% band.** It was narrower than the reference rows' own published intervals
+  (Skylake-SP Dgemm 1T: [33.74, 34.82], 3.2% wide). A per-row identity band has to be at least the
+  published row's own interval, or it is measuring noise. criterion 9 already applies that
+  interval-not-point rule (#116, #163), and the prediction table did not.
+- **The sixth, Zen 4 Dtrsm 8T at −2.0 / −2.1%, stays open.** Both new draws sit below both old ones,
+  which happens by chance 1 time in 6.
+
+**Within the plan:**
+- Zen 5 Dsymm is not re-landed, because a NOISE-LIMITED draw is not a candidate, by f64init's
+  precedent.
+- Zen 4 Dsyrk is not founded from its two clean draws, because they come from different pairs.
+- Both are named in the registry's grounds column: Zen 5 Dsymm in its own row, and Zen 4 Dsyrk, which has no
+  row, in every other Zen 4 row.

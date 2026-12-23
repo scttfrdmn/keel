@@ -1,0 +1,3 @@
+# candidate rows proposed by gate-p5; landing them is a reviewed commit act (#6)
+AMD EPYC 9R45	f64init	43ad90c	2026-12-23	keel-zen5	build/bench-gate-p5-43ad90c-keel-zen5-20261223T125415Z-1.txt
+AMD EPYC 9R14	f64init	43ad90c	2026-12-23	keel-zen4	build/bench-gate-p5-43ad90c-keel-zen4-20261223T125415Z-2.txt

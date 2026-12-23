@@ -9,6 +9,17 @@ While the major version is 0, minor versions may contain breaking changes.
 ## [Unreleased]
 
 ### Changed
+- **The 27 amd64 float64 README rows are re-derived after the balanced partition** (#209). Each row is pooled over a judged
+  pair at `43ad90c` (`archive/p5-f64-balanced/`), which supersedes f64init's founding pair on amd64. Dgemm / Dsymm 8T rise
+  +8.9% / +9.7% (Zen 5), +7.6% / +7.9% (Zen 4) and +11.5% / +11.4% (Skylake-SP).
+  - **Baselines:** five Dgemm/Dsymm shares are re-landed, and Zen 5 and Zen 4 Dtrsm are founded. Zen 5's witness row
+    lands. Zen 5 Dsymm keeps 48.80, because its r2 draw was NOISE-LIMITED. Zen 4 Dsyrk stays `new`, and Zen 4's
+    witness stays held.
+  - **The pre-registration was REFUTED on its identity clause.** Six row-instances outside Dgemm/Dsymm 8T moved more
+    than 2%. Five of them repeat values f64init's own pair drew, inside the published rows' intervals. The sixth,
+    Zen 4 Dtrsm 8T at −2.0 / −2.1%, is unexplained.
+  - **arm64's r3,** the first run judged against the landed `fomax` / `fomax64` rows, is GREEN on all three RUNs
+    (`archive/p5-arm64-fomax/`).
 - **The 54 arm64 README rows are re-derived over eras `fomax` and `fomax64`, both now closed** (#210, #37). Each row is pooled
   over the founding pair r1b (`ac8a91f`) and r2 (`8fa6516`), `archive/p5-arm64-fomax/`. Neoverse-V1's 18 rows now divide by
   the 81.25 / 40.61 GFLOP/s the raced ceiling measures, not 78.15 / 39.06. V1 Sgemm 1T reads 71.7% of peak, not 75.4%.
